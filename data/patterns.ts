@@ -27,12 +27,12 @@ export const patterns: PatternEntry[] = [
     byAuthor: true,
   },
   {
-    slug: "loop-breakpoint",
-    name: "Loop Breakpoint",
-    seoTitle: "Loop Breakpoint",
+    slug: "gearbox",
+    name: "Gearbox",
+    seoTitle: "Gearbox",
     summary:
-      "A behavioral design pattern for evaluating each instruction before an agent loop advances.",
-    href: "/design-patterns/loop-breakpoint",
+      "A behavioral design pattern for changing how an agent loop advances while it is running.",
+    href: "/design-patterns/gearbox",
     byAuthor: true,
   },
   {

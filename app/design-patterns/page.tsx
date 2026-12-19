@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "LLM gateway",
     "behavior policy",
     "rule engine",
-    "loop breakpoint",
+    "gearbox",
     "loop checkpoints",
     "version control",
     "agent loop",

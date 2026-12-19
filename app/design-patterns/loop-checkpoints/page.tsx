@@ -665,13 +665,13 @@ const again = agent.redo()`}
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
             <li>
               <span className="text-ink">
-                <Link href="/design-patterns/loop-breakpoint" className={textLink}>
-                  Loop Breakpoint
+                <Link href="/design-patterns/gearbox" className={textLink}>
+                  Gearbox
                 </Link>.
               </span>{" "}
-              Exposes an instruction before it runs, so the agent can evaluate
-              it. A checkpoint records the request or the result. A loop can
-              set a breakpoint and, once the instruction is known or has
+              Decides whether the pending instruction runs now or waits. A
+              checkpoint records the request or the result. A loop can hold an
+              instruction in a waiting gear and, once it is known or has
               finished, append a checkpoint.
             </li>
             <li>

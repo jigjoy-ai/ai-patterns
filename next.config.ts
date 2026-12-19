@@ -46,6 +46,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/design-patterns/loop-breakpoint",
+        destination: "/design-patterns/gearbox",
+        permanent: true,
+      },
+      {
         source: "/patterns/agent-checkpoints",
         destination: "/design-patterns/loop-checkpoints",
         permanent: true,
