@@ -20,7 +20,7 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 | --- | --- | --- |
 | [Loop Checkpoints](https://www.aipatterns.io/design-patterns/loop-checkpoints) | Behavioral | Gives AI agents version control over their execution, so they can recover their state. |
 | [Behavior Policy](https://www.aipatterns.io/design-patterns/behavior-policy) | Behavioral | Lets an AI agent switch between behaviors at runtime as its context changes. |
-| [Loop Breakpoint](https://www.aipatterns.io/design-patterns/loop-breakpoint) | Behavioral | Evaluates each instruction before an agent loop advances. |
+| [Gearbox](https://www.aipatterns.io/design-patterns/gearbox) | Behavioral | Changes how an agent loop advances while it is running. |
 | [Multi-provider LLM Gateway](https://www.aipatterns.io/design-patterns/multi-provider-llm-gateway) | Integration | Provides a uniform interface for invoking language models from different providers. |
 
 ## Agent Glossary
