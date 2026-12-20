@@ -674,6 +674,7 @@ const again = agent.redo()`}
               that are done. Checkpoints let the agent move back and forth
               through that list.
             </li>
+            {/* Gearbox is hidden for now. Restore this item when it is published.
             <li>
               <span className="text-ink">
                 <Link href="/design-patterns/gearbox" className={textLink}>
@@ -685,6 +686,7 @@ const again = agent.redo()`}
               instruction in a waiting gear and, once it is known or has
               finished, append a checkpoint.
             </li>
+            */}
             <li>
               <span className="text-ink">Command.</span> Encapsulates an
               operation and can provide a way to undo that operation&apos;s

@@ -257,11 +257,10 @@ export default function BacklogPage() {
           <p className="mt-4">
             Between starting and running, the instruction in progress just
             sits there as data. That gap is where loop engineering happens: a
-            person can approve it, another agent can take the loop over, or a{" "}
-            <Link href="/design-patterns/gearbox" className={textLink}>
-              Gearbox
-            </Link>{" "}
-            can decide whether it runs now or waits.
+            person can approve it, or another agent can take the loop over.
+            {/* Gearbox is hidden for now. When it is published, end the
+                sentence with: ", or a <Link href="/design-patterns/gearbox">
+                Gearbox</Link> can decide whether it runs now or waits." */}
           </p>
           <p className="mt-4">
             The backlog can grow. A todo list would let the agent keep the
@@ -419,6 +418,7 @@ loop.done.at(-1) // the edit_file call, with its result`}
               person takes over the Loop. The backlog shows them what is in
               progress and what is already done.
             </li>
+            {/* Gearbox is hidden for now. Restore this item when it is published.
             <li>
               <span className="text-ink">
                 <Link href="/design-patterns/gearbox" className={textLink}>
@@ -429,6 +429,7 @@ loop.done.at(-1) // the edit_file call, with its result`}
               Builds on the backlog. Backlog holds the instruction in progress,
               and Gearbox decides when it runs.
             </li>
+            */}
           </ul>
 
           <SectionHeading id="conclusion">Conclusion</SectionHeading>
@@ -439,9 +440,11 @@ loop.done.at(-1) // the edit_file call, with its result`}
           </p>
           <p className="mt-4">
             Once the loop can be seen, it can be shared. A person can check the
-            next instruction, another agent can take over, and a Gearbox can
-            decide when the loop moves. All of it works without changing how the
-            model or the tools are called.
+            next instruction and another agent can take over. All of it works
+            without changing how the model or the tools are called.
+            {/* Gearbox is hidden for now. When it is published, use: "A person
+                can check the next instruction, another agent can take over, and
+                a Gearbox can decide when the loop moves." */}
           </p>
 
           <SectionHeading id="sources">References</SectionHeading>

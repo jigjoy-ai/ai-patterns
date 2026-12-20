@@ -23,7 +23,6 @@ export const metadata: Metadata = {
     "pattern language for AI agents",
     "agent loop",
     "agent harness",
-    "gearbox pattern",
     "backlog pattern",
     "loop checkpoints",
     "behavior policy",
