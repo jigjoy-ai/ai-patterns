@@ -36,6 +36,15 @@ export const patterns: PatternEntry[] = [
     byAuthor: true,
   },
   {
+    slug: "backlog",
+    name: "Backlog",
+    seoTitle: "Backlog (Loop Backlog)",
+    summary:
+      "A behavioral design pattern that keeps an agent's instructions in a backlog, so the loop can be seen and steered while it runs.",
+    href: "/design-patterns/backlog",
+    byAuthor: true,
+  },
+  {
     slug: "multi-provider-llm-gateway",
     name: "Multi-provider LLM Gateway",
     seoTitle: "Multi-provider LLM Gateway",
