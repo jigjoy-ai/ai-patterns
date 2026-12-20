@@ -39,6 +39,7 @@ export const metadata: Metadata = {
     "human in the loop",
     "AI agents",
     "Mozaik Agent",
+    "handmade agent harness",
     "behavioral design pattern",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
