@@ -22,7 +22,7 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 | [Behavior Policy](https://www.aipatterns.io/design-patterns/behavior-policy) | Behavioral | Lets an AI agent switch between behaviors at runtime as its context changes. |
 | [Gearbox](https://www.aipatterns.io/design-patterns/gearbox) | Behavioral | Changes how an agent loop advances while it is running. |
 | [Backlog](https://www.aipatterns.io/design-patterns/backlog) | Behavioral | Keeps an agent's instructions in a backlog, so the loop can be seen and steered while it runs. Also known as Loop Backlog. |
-| [Multi-provider LLM Gateway](https://www.aipatterns.io/design-patterns/multi-provider-llm-gateway) | Integration | Provides a uniform interface for invoking language models from different providers. |
+| [LLM Gateway](https://www.aipatterns.io/design-patterns/llm-gateway) | Integration | Provides a uniform interface for invoking language models from different providers. |
 
 ## Agent Glossary
 

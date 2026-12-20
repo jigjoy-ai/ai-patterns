@@ -45,11 +45,11 @@ export const patterns: PatternEntry[] = [
     byAuthor: true,
   },
   {
-    slug: "multi-provider-llm-gateway",
-    name: "Multi-provider LLM Gateway",
-    seoTitle: "Multi-provider LLM Gateway",
+    slug: "llm-gateway",
+    name: "LLM Gateway",
+    seoTitle: "LLM Gateway",
     summary:
       "An integration pattern that provides a uniform interface for invoking language models from different providers.",
-    href: "/design-patterns/multi-provider-llm-gateway",
+    href: "/design-patterns/llm-gateway",
   },
 ];
