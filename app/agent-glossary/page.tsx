@@ -7,19 +7,27 @@ import { SiteFooter } from "@/components/site-footer";
 import { defaultOgImage, site } from "@/lib/site";
 
 const TITLE = "Agent Glossary";
+const SEO_TITLE = "Agent Glossary: AI Agent Concepts Explained";
+const SEO_DESCRIPTION =
+  "Plain explanations of the concepts behind AI agents: the agent loop, agent harness, context window, tool calls and more.";
 const DESCRIPTION =
   "A growing collection of concise explanations for the concepts behind AI agents.";
 const canonical = "/agent-glossary";
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  title: { absolute: SEO_TITLE },
+  description: SEO_DESCRIPTION,
   keywords: [
-    "AI agents",
     "agent glossary",
-    "LLM context",
-    "AI system patterns",
-    "Miodrag Vilotijević",
+    "AI agent glossary",
+    "AI agent concepts",
+    "agent loop",
+    "agent harness",
+    "context window",
+    "tool call",
+    "system prompt",
+    "model context protocol",
+    "AI agents",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
   creator: site.author.name,
@@ -31,8 +39,8 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     url: canonical,
     siteName: site.name,
     locale: "en_US",
@@ -41,8 +49,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     creator: site.twitter,
     images: [defaultOgImage],
   },
@@ -55,8 +63,8 @@ export default function GlossaryPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "DefinedTermSet",
-          name: TITLE,
-          description: DESCRIPTION,
+          name: SEO_TITLE,
+          description: SEO_DESCRIPTION,
           url: `${site.url}${canonical}`,
         }}
       />
