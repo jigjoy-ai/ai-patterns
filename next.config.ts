@@ -47,7 +47,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/design-patterns/loop-breakpoint",
-        destination: "/design-patterns/gearbox",
+        destination: "/design-patterns/backlog",
         permanent: true,
       },
       {

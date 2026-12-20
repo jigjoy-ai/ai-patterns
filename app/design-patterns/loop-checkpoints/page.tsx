@@ -665,6 +665,16 @@ const again = agent.redo()`}
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
             <li>
               <span className="text-ink">
+                <Link href="/design-patterns/backlog" className={textLink}>
+                  Backlog
+                </Link>.
+              </span>{" "}
+              Keeps the instruction in progress and the list of instructions
+              that are done. Checkpoints let the agent move back and forth
+              through that list.
+            </li>
+            <li>
+              <span className="text-ink">
                 <Link href="/design-patterns/gearbox" className={textLink}>
                   Gearbox
                 </Link>.
