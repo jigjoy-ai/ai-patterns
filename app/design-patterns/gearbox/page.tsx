@@ -21,13 +21,13 @@ const textLink =
 const thumbnailUrl = "/design-patterns/gearbox/thumbnail.png";
 const ogImageUrl = "/design-patterns/gearbox/thumbnail-og.png";
 const thumbnailAlt =
-  "A gearbox with Manual, Cruise and Conditional slots steers an agent loop. The loop keeps a pending instruction and cycles between inference and tool calls.";
+  "A gearbox with Manual, Cruise and Conditional slots steers an agent loop. The loop holds the instruction in progress and cycles between inference and tool calls.";
 const classDiagramUrl = "/design-patterns/gearbox/class-diagram.png";
 const classDiagramAlt =
   "Class diagram of the Gearbox pattern. Gearbox reads Loop and holds an active GearboxMode. CruiseControlMode, ManualMode and ConditionalMode implement the GearboxMode interface.";
 const sequenceDiagramUrl = "/design-patterns/gearbox/sequence-diagram.png";
 const sequenceDiagramAlt =
-  "Sequence diagram of one steering decision. The harness sets the pending instruction on the Loop and asks the Gearbox to steer. The Gearbox reads the pending instruction, asks the active mode to decide, and returns a loop directive. The harness either runs the instruction or keeps it pending.";
+  "Sequence diagram of one steering decision. The harness starts working on the next instruction and asks the Gearbox to steer. The Gearbox reads the instruction in progress, asks the active mode to decide, and returns a loop directive. The harness either runs the instruction and finishes it, or holds it in progress.";
 
 export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
@@ -218,7 +218,11 @@ export default function GearboxPage() {
             Keep the next instruction on the{" "}
             <span className="text-ink">Loop</span> and give a{" "}
             <span className="text-ink">Gearbox</span> control over when it
-            runs.
+            runs. The Loop comes from the{" "}
+            <Link href="/design-patterns/backlog" className={textLink}>
+              Backlog
+            </Link>{" "}
+            pattern, which keeps the loop&apos;s instructions as data.
           </p>
           <p className="mt-4">
             The Gearbox has two operations. Use <InlineCode>shift()</InlineCode>{" "}
@@ -264,7 +268,7 @@ export default function GearboxPage() {
             rows={[
               [
                 "Loop",
-                "Holds the pending instruction, such as an inference request or a tool call.",
+                "Holds the instruction in progress, such as an inference request or a tool call, and the instructions that are done.",
               ],
               [
                 "Gearbox",
@@ -321,18 +325,42 @@ export default function GearboxPage() {
             >
               runnable example
             </a>{" "}
-            in TypeScript. The Loop holds the pending instruction.
+            in TypeScript. The Loop is a{" "}
+            <Link href="/design-patterns/backlog" className={textLink}>
+              Backlog
+            </Link>
+            : it holds the instruction in progress and the ones that are done.
           </p>
           <CodeBlock>
-            {`type Instruction =
-  | { type: "inference"; name: "inference"; text: string }
-  | { type: "tool_call"; name: string; args: string }
+            {`abstract class Instruction<Params = unknown, Result = unknown> {
+  readonly parameters: Params
+  result?: Result
+
+  constructor(parameters: Params) {
+    this.parameters = parameters
+  }
+
+  abstract run(): Promise<Result>
+}
+
+class Inference extends Instruction<InferenceParams, InferenceResult> { /* calls the model */ }
+class ToolCall extends Instruction<ToolCallParams, ToolCallResult> { /* calls a tool */ }
 
 class Loop {
-  pendingInstruction?: Instruction
+  inProgress?: Instruction
+  done: Instruction[] = []
 
-  setPendingInstruction(instruction: Instruction) {
-    this.pendingInstruction = instruction
+  startWorking(instruction: Instruction) {
+    if (this.inProgress) throw new Error("Another instruction is in progress")
+    this.inProgress = instruction
+  }
+
+  finish(result: unknown) {
+    const instruction = this.inProgress
+    if (!instruction) throw new Error("No instruction is in progress")
+    instruction.result = result
+    this.done.push(instruction)
+    this.inProgress = undefined
   }
 }`}
           </CodeBlock>
@@ -352,9 +380,12 @@ const CruiseControlMode: GearboxMode = () => "execute"
 const ManualMode: GearboxMode = input =>
   input === "advance" ? "execute" : "wait"
 
+const editsAFile = (instruction: Instruction) =>
+  instruction instanceof ToolCall && instruction.parameters.name === "edit_file"
+
 // Run automatically, but stop before a tool call that edits a file
 const ConditionalMode: GearboxMode = (input, next) =>
-  input === "advance" || next.name !== "edit_file" ? "execute" : "wait"`}
+  input === "advance" || !editsAFile(next) ? "execute" : "wait"`}
           </CodeBlock>
           <p className="mt-4">
             The Gearbox holds the current mode. <InlineCode>shift()</InlineCode>{" "}
@@ -373,7 +404,7 @@ const ConditionalMode: GearboxMode = (input, next) =>
   }
 
   steer(loop: Loop, input: SteeringInput): LoopDirective {
-    const next = loop.pendingInstruction
+    const next = loop.inProgress
     return next ? this.mode(input, next) : "wait"
   }
 }`}
@@ -394,12 +425,12 @@ gearbox.steer(loop, "advance") // "execute"
           </CodeBlock>
           <p className="mt-4">
             Shift to Manual. The step in progress finishes, and the agent waits
-            with the next instruction pending.
+            with the next instruction in progress.
           </p>
           <CodeBlock>
             {`gearbox = gearbox.shift(ManualMode)
 
-loop.setPendingInstruction(editConfig)
+loop.startWorking(editConfig)
 gearbox.steer(loop, "instruction_completed") // "wait"
 
 // ⏸ waiting  tool_call  edit_file(config.json)`}
@@ -453,6 +484,17 @@ gearbox.steer(loop, "advance") // "execute"
 
           <SectionHeading id="related-patterns">Related patterns</SectionHeading>
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
+            <li>
+              <span className="text-ink">
+                <Link href="/design-patterns/backlog" className={textLink}>
+                  Backlog
+                </Link>
+                .
+              </span>{" "}
+              Keeps the loop&apos;s instructions as data: the one in progress
+              and the ones that are done. Backlog gives the next instruction a
+              place to wait, and Gearbox decides when it runs.
+            </li>
             <li>
               <span className="text-ink">Strategy.</span> Provides a way to
               implement interchangeable modes. Each mode encapsulates a
