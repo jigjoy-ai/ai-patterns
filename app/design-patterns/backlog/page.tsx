@@ -38,12 +38,12 @@ export const metadata: Metadata = {
   keywords: [
     "backlog pattern",
     "loop backlog",
-    "loop breakpoint",
     "agent loop",
     "human in the loop",
     "loop handoff",
     "AI agents",
     "Mozaik Agent",
+    "handmade agent harness",
     "behavioral design pattern",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
