@@ -28,12 +28,12 @@ export const metadata: Metadata = {
   creator: site.author.name,
   publisher: site.name,
   keywords: [
-    "pattern language",
-    "AI agents",
+    "pattern language for AI agents",
+    "design patterns for AI agents",
     "agent harness",
-    "design patterns",
     "agentic systems",
-    "Agent Glossary",
+    "agent glossary",
+    "AI agents",
   ],
   alternates: {
     canonical: "/",
