@@ -3,7 +3,7 @@ export const site = {
   url: "https://www.aipatterns.io",
   title: "A Pattern Language for AI Agents",
   description:
-    "A movement of engineers who spot recurring problems in building AI agents and harnesses, and shape solutions others can reuse.",
+    "A movement of engineers who spot recurring problems in building AI agents and harnesses, and shape them into design patterns others can reuse.",
   twitter: "@Mijuraaa",
   // The person credited as author of the site's pages.
   author: {

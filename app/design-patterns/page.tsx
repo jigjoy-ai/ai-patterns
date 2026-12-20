@@ -8,28 +8,27 @@ import { patterns } from "@/data/patterns";
 import { defaultOgImage, site } from "@/lib/site";
 
 const TITLE = "Design Patterns";
-const DESCRIPTION = "A growing collection of design patterns for AI systems.";
+const SEO_TITLE = "Design Patterns for AI Agents";
+const SEO_DESCRIPTION =
+  "A growing collection of design patterns for AI agents, part of A Pattern Language for AI Agents.";
+const DESCRIPTION = "A growing collection of design patterns for AI agents.";
 const canonical = "/design-patterns";
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  title: { absolute: SEO_TITLE },
+  description: SEO_DESCRIPTION,
   keywords: [
-    "a pattern language for ai agents",
-    "agentic systems",
-    "AI system patterns",
-    "design patterns",
-    "LLM gateway",
-    "behavior policy",
-    "rule engine",
-    "gearbox",
-    "backlog pattern",
-    "loop backlog",
-    "loop checkpoints",
-    "version control",
+    "design patterns for AI agents",
+    "agentic design patterns",
+    "pattern language for AI agents",
     "agent loop",
+    "agent harness",
+    "gearbox pattern",
+    "backlog pattern",
+    "loop checkpoints",
+    "behavior policy",
+    "LLM gateway",
     "AI agents",
-    "Miodrag Vilotijević",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
   creator: site.author.name,
@@ -41,8 +40,8 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     url: canonical,
     siteName: site.name,
     locale: "en_US",
@@ -51,8 +50,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     creator: site.twitter,
     images: [defaultOgImage],
   },
@@ -65,8 +64,8 @@ export default function PatternsPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: TITLE,
-          description: DESCRIPTION,
+          name: SEO_TITLE,
+          description: SEO_DESCRIPTION,
           url: `${site.url}${canonical}`,
           hasPart: patterns.map((entry) => ({
             "@type": "TechArticle",
