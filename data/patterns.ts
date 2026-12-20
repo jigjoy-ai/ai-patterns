@@ -26,15 +26,19 @@ export const patterns: PatternEntry[] = [
     href: "/design-patterns/behavior-policy",
     byAuthor: true,
   },
-  {
-    slug: "gearbox",
-    name: "Gearbox",
-    seoTitle: "Gearbox",
-    summary:
-      "A behavioral design pattern for changing how an agent loop advances while it is running.",
-    href: "/design-patterns/gearbox",
-    byAuthor: true,
-  },
+  // Gearbox is hidden until Backlog is published and promoted.
+  // Its page lives in app/design-patterns/_gearbox, which Next.js does not route.
+  // To publish it again, uncomment this entry, rename the folder back to
+  // "gearbox" and remove the temporary redirect in next.config.ts.
+  // {
+  //   slug: "gearbox",
+  //   name: "Gearbox",
+  //   seoTitle: "Gearbox",
+  //   summary:
+  //     "A behavioral design pattern for changing how an agent loop advances while it is running.",
+  //   href: "/design-patterns/gearbox",
+  //   byAuthor: true,
+  // },
   {
     slug: "backlog",
     name: "Backlog",

@@ -560,13 +560,13 @@ return await command.invoke(input)`}
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
             <li>
               <span className="text-ink">
-                <Link href="/design-patterns/gearbox" className={textLink}>
-                  Gearbox
+                <Link href="/design-patterns/backlog" className={textLink}>
+                  Backlog
                 </Link>
                 .
               </span>{" "}
-              Holds a pending instruction until the active mode lets it run.
-              Behavior Policy can use that pause to decide how the agent should
+              Keeps the instruction in progress before it runs. Behavior
+              Policy can use that moment to decide how the agent should
               respond.
             </li>
             <li>
@@ -606,11 +606,11 @@ return await command.invoke(input)`}
           </p>
           <p className="mt-4">
             Related pattern:{" "}
-            <Link href="/design-patterns/gearbox" className={textLink}>
-              Gearbox
+            <Link href="/design-patterns/backlog" className={textLink}>
+              Backlog
             </Link>{" "}
-            — the steering point at which an agent can consult its rules
-            before the next instruction runs.
+            — the point before the next instruction runs, at which an agent
+            can consult its rules.
           </p>
         </div>
 
