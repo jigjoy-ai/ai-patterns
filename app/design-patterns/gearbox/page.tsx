@@ -40,7 +40,6 @@ export const metadata: Metadata = {
     "human in the loop",
     "AI agents",
     "Mozaik Agent",
-    "handmade agent harness",
     "design patterns for AI agents",
     "pattern language for AI agents",
   ],
