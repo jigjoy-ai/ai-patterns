@@ -312,26 +312,61 @@ export default function GearboxPage() {
 
           <SectionHeading id="implementation">Implementation</SectionHeading>
           <p className="mt-4">
-            This TypeScript example shows the switch between continuous and
-            step-by-step execution. Each mode is a function. Both modes can
-            decide from the input alone.
+            The code below comes from a{" "}
+            <a
+              href="https://github.com/Mijura/gearbox-pattern"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={textLink}
+            >
+              runnable example
+            </a>{" "}
+            in TypeScript. The Loop holds the pending instruction.
+          </p>
+          <CodeBlock>
+            {`type Instruction =
+  | { type: "inference"; name: "inference"; text: string }
+  | { type: "tool_call"; name: string; args: string }
+
+class Loop {
+  pendingInstruction?: Instruction
+
+  setPendingInstruction(instruction: Instruction) {
+    this.pendingInstruction = instruction
+  }
+}`}
+          </CodeBlock>
+          <p className="mt-4">
+            Each mode answers one question: run the pending instruction now, or
+            wait?
           </p>
           <CodeBlock>
             {`type SteeringInput = "advance" | "instruction_completed"
 type LoopDirective = "execute" | "wait"
 type GearboxMode = (input: SteeringInput, next: Instruction) => LoopDirective
 
+// Always run the next instruction
 const CruiseControlMode: GearboxMode = () => "execute"
 
+// Run only when someone says advance
 const ManualMode: GearboxMode = input =>
-  input === "advance" ? "execute" : "wait"`}
+  input === "advance" ? "execute" : "wait"
+
+// Run automatically, but stop before a tool call that edits a file
+const ConditionalMode: GearboxMode = (input, next) =>
+  input === "advance" || next.name !== "edit_file" ? "execute" : "wait"`}
           </CodeBlock>
           <p className="mt-4">
-            The Gearbox delegates only when the Loop has a pending instruction.
+            The Gearbox holds the current mode. <InlineCode>shift()</InlineCode>{" "}
+            swaps it and <InlineCode>steer()</InlineCode> asks it.
           </p>
           <CodeBlock>
             {`class Gearbox {
-  constructor(readonly mode: GearboxMode) {}
+  readonly mode: GearboxMode
+
+  constructor(mode: GearboxMode) {
+    this.mode = mode
+  }
 
   shift(mode: GearboxMode) {
     return new Gearbox(mode)
@@ -346,55 +381,48 @@ const ManualMode: GearboxMode = input =>
 
           <SectionHeading id="example">Example</SectionHeading>
           <p className="mt-4">
-            Both agents from the problem start in Cruise Control, so each one
-            runs on its own.
+            The agent starts in Cruise Control and runs at its own tempo.
           </p>
           <CodeBlock>
-            {`let gearbox = new Gearbox(CruiseControlMode)`}
-          </CodeBlock>
-          <p className="mt-4">
-            The backend agent starts building the orders endpoint and lets the
-            frontend agent know. The frontend agent shouldn&apos;t stop
-            completely. It can still work on the layout and the styles. It
-            only needs to hold back anything that calls the orders endpoint. So
-            its harness shifts into a mode that waits on exactly that.
-          </p>
-          <CodeBlock>
-            {`const WaitForOrdersApi: GearboxMode = (input, next) =>
-  callsOrdersApi(next) ? "wait" : "execute"
+            {`let gearbox = new Gearbox(CruiseControlMode)
 
-gearbox = gearbox.shift(WaitForOrdersApi)`}
+gearbox.steer(loop, "advance") // "execute"
+
+// ▶ inference  "The test fails. Let me read it."
+// ▶ tool_call  read_file(test/orders.test.ts)
+// ▶ inference  "The timeout in config.json is too short."`}
           </CodeBlock>
           <p className="mt-4">
-            <InlineCode>callsOrdersApi</InlineCode> is a check the harness
-            provides. It looks at the pending instruction and tells whether it
-            touches the orders endpoint.
-          </p>
-          <p className="mt-4">
-            The frontend agent keeps going. Its file reads and style edits
-            don&apos;t call the endpoint, so they run as before. Then the model
-            asks to write the code that fetches the orders. The harness puts
-            that tool call on the Loop, and the Gearbox holds it.
+            Shift to Manual. The step in progress finishes, and the agent waits
+            with the next instruction pending.
           </p>
           <CodeBlock>
-            {`loop.setPendingInstruction(writeOrdersClient)
+            {`gearbox = gearbox.shift(ManualMode)
 
-gearbox.steer(loop, "instruction_completed") // "wait"`}
+loop.setPendingInstruction(editConfig)
+gearbox.steer(loop, "instruction_completed") // "wait"
+
+// ⏸ waiting  tool_call  edit_file(config.json)`}
+          </CodeBlock>
+          <p className="mt-4">Each advance runs exactly one instruction.</p>
+          <CodeBlock>
+            {`gearbox.steer(loop, "advance") // "execute"
+
+// ▶ tool_call  edit_file(config.json)
+// ⏸ waiting  inference  "Let me run the tests again."`}
           </CodeBlock>
           <p className="mt-4">
-            Meanwhile the backend agent carries on. When the endpoint is ready,
-            it sends a message to the frontend agent. The frontend
-            agent&apos;s harness shifts back to Cruise Control and advances.
+            Shift back to Cruise Control and advance once. The agent runs the
+            instruction it was holding, then everything after it.
           </p>
           <CodeBlock>
             {`gearbox = gearbox.shift(CruiseControlMode)
-gearbox.steer(loop, "advance") // "execute"`}
+gearbox.steer(loop, "advance") // "execute"
+
+// ▶ inference  "Let me run the tests again."
+// ▶ tool_call  run_tests(npm test)
+// ▶ inference  "Tests pass. Done."`}
           </CodeBlock>
-          <p className="mt-4">
-            The tool call that runs is the same one the model wrote before the
-            wait. Nobody had to ask the model again. From here, both agents
-            work side by side once more.
-          </p>
 
           <SectionHeading id="consequences">Consequences</SectionHeading>
           <p className="mt-4">
@@ -485,6 +513,18 @@ gearbox.steer(loop, "advance") // "execute"`}
             work concurrently, and Gearbox came from letting one agent wait for
             another without losing its place. The snippets illustrate the
             design independently of the framework API.
+          </p>
+          <p className="mt-4">
+            Example:{" "}
+            <a
+              href="https://github.com/Mijura/gearbox-pattern"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={textLink}
+            >
+              Gearbox pattern example
+            </a>{" "}
+            — a runnable TypeScript version of the code on this page.
           </p>
         </div>
 
