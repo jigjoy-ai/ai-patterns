@@ -1434,10 +1434,10 @@ export default function TheBriefHistoryOfSoftwareArchitecture() {
             </li>
             <li>
               <Link
-                href="/design-patterns/multi-provider-llm-gateway"
+                href="/design-patterns/llm-gateway"
                 className={textLink}
               >
-                Multi-provider LLM Gateway
+                LLM Gateway
               </Link>{" "}
               — providing a unified interface for interacting with different
               language model providers.

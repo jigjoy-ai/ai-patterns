@@ -46,6 +46,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/design-patterns/multi-provider-llm-gateway",
+        destination: "/design-patterns/llm-gateway",
+        permanent: true,
+      },
+      {
         source: "/design-patterns/loop-breakpoint",
         destination: "/design-patterns/backlog",
         permanent: true,

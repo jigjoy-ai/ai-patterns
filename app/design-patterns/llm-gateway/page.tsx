@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 import { FavoriteQuote } from "@/components/favorite-quote";
 
 const entry = patterns.find(
-  (item) => item.slug === "multi-provider-llm-gateway",
+  (item) => item.slug === "llm-gateway",
 )!;
 const TITLE = entry.name;
 const DESCRIPTION = entry.summary;
@@ -19,12 +19,12 @@ const canonical = entry.href;
 
 const textLink =
   "text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink";
-const thumbnailUrl = "/design-patterns/multi-provider-llm-gateway/thumbnail.png";
+const thumbnailUrl = "/design-patterns/llm-gateway/thumbnail.png";
 const thumbnailAlt =
   "A client sends an inference request to an LLM gateway, which routes it to OpenAI, Anthropic, or Gemini.";
-const imageUrl = "/design-patterns/multi-provider-llm-gateway/class-diagram.png";
+const imageUrl = "/design-patterns/llm-gateway/class-diagram.png";
 const imageAlt =
-  "Class diagram of the multi-provider LLM gateway. DefaultInferenceRunner implements InferenceRunner, selects GenerativeModel instances, and validates requests with InferenceRequestValidator. Each GenerativeModel has one InferenceEndpoint. OpenAIResponses and AnthropicMessages implement InferenceEndpoint, which delegates translation to InferenceEndpointMapper.";
+  "Class diagram of the LLM gateway. DefaultInferenceRunner implements InferenceRunner, selects GenerativeModel instances, and validates requests with InferenceRequestValidator. Each GenerativeModel has one InferenceEndpoint. OpenAIResponses and AnthropicMessages implement InferenceEndpoint, which delegates translation to InferenceEndpointMapper.";
 
 export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
@@ -95,7 +95,7 @@ function SectionHeading({
   );
 }
 
-export default function MultiProviderLlmGatewayPage() {
+export default function LlmGatewayPage() {
   return (
     <>
       <JsonLd
