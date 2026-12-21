@@ -559,16 +559,21 @@ gearbox.steer(loop, "advance") // "execute"
             design independently of the framework API.
           </p>
           <p className="mt-4">
-            Example:{" "}
+            Implementation:{" "}
             <a
-              href="https://github.com/Mijura/gearbox-pattern"
+              href="https://github.com/jigjoy-ai/mozaik-agent"
               target="_blank"
               rel="noopener noreferrer"
               className={textLink}
             >
-              Gearbox pattern example
+              Mozaik Agent
             </a>{" "}
-            — a runnable TypeScript version of the code on this page.
+            implements Gearbox together with{" "}
+            <Link href="/design-patterns/backlog" className={textLink}>
+              Backlog
+            </Link>
+            . The two go hand in hand: Backlog holds the next instruction, and
+            Gearbox decides when the loop moves on to it.
           </p>
         </div>
 
