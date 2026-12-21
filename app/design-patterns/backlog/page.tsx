@@ -427,7 +427,16 @@ loop.done.at(-1) // the edit_file call, with its result`}
                 .
               </span>{" "}
               Builds on the backlog. Backlog holds the instruction in progress,
-              and Gearbox decides when it runs.
+              and Gearbox decides when it runs. The two work as a pair, and{" "}
+              <a
+                href="https://github.com/jigjoy-ai/mozaik-agent"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={textLink}
+              >
+                Mozaik Agent
+              </a>{" "}
+              uses both.
             </li>
           </ul>
 
@@ -456,14 +465,6 @@ loop.done.at(-1) // the edit_file call, with its result`}
             </a>{" "}
             models the loop this way. Backlog was first published on this site
             as the Loop Breakpoint pattern.
-          </p>
-          <p className="mt-4">
-            Mozaik Agent also uses{" "}
-            <Link href="/design-patterns/gearbox" className={textLink}>
-              Gearbox
-            </Link>
-            . The two work as a pair: Backlog keeps the agent&apos;s next step
-            ready, and Gearbox decides when the agent takes it.
           </p>
         </div>
 

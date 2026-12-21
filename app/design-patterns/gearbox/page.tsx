@@ -495,7 +495,17 @@ gearbox.steer(loop, "advance") // "execute"
               </span>{" "}
               Keeps the loop&apos;s instructions as data: the one in progress
               and the ones that are done. Backlog gives the next instruction a
-              place to wait, and Gearbox decides when it runs.
+              place to wait, and Gearbox decides when it runs. The two work as a
+              pair, and{" "}
+              <a
+                href="https://github.com/jigjoy-ai/mozaik-agent"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={textLink}
+              >
+                Mozaik Agent
+              </a>{" "}
+              uses both.
             </li>
             <li>
               <span className="text-ink">Strategy.</span> Provides a way to
@@ -557,23 +567,6 @@ gearbox.steer(loop, "advance") // "execute"
             work concurrently, and Gearbox came from letting one agent wait for
             another without losing its place. The snippets illustrate the
             design independently of the framework API.
-          </p>
-          <p className="mt-4">
-            Implementation:{" "}
-            <a
-              href="https://github.com/jigjoy-ai/mozaik-agent"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={textLink}
-            >
-              Mozaik Agent
-            </a>{" "}
-            implements Gearbox together with{" "}
-            <Link href="/design-patterns/backlog" className={textLink}>
-              Backlog
-            </Link>
-            . The two go hand in hand: Backlog holds the next instruction, and
-            Gearbox decides when the loop moves on to it.
           </p>
         </div>
 
