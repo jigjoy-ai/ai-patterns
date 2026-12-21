@@ -46,12 +46,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        // Temporary while Gearbox is hidden. Remove when it is published again.
-        source: "/design-patterns/gearbox",
-        destination: "/design-patterns/backlog",
-        permanent: false,
-      },
-      {
         source: "/design-patterns/multi-provider-llm-gateway",
         destination: "/design-patterns/llm-gateway",
         permanent: true,
