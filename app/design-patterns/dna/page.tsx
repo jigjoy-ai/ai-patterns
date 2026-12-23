@@ -197,8 +197,9 @@ export default function DnaPage() {
         <div className="mt-10 text-[15px] leading-relaxed text-ink/80">
           <SectionHeading id="intent" className="mt-0">Intent</SectionHeading>
           <p className="mt-4">
-            Let an agent change its behavior at runtime by mutating its genes, while
-            code makes sure that the behavior is always followed.
+            Make agent behavior enforced by code and swappable at runtime: the model
+            can&apos;t skip it, and you can change it without restarting or
+            redeploying the agent.
           </p>
 
           <SectionHeading id="problem">Problem</SectionHeading>
