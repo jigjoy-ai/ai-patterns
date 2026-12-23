@@ -62,7 +62,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/patterns/behavior-rules",
-        destination: "/design-patterns/behavior-policy",
+        destination: "/design-patterns/dna",
+        permanent: true,
+      },
+      {
+        source: "/design-patterns/behavior-policy",
+        destination: "/design-patterns/dna",
         permanent: true,
       },
       {

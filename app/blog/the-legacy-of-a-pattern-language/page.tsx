@@ -1427,10 +1427,10 @@ export default function TheBriefHistoryOfSoftwareArchitecture() {
               execution.
             </li>
             <li>
-              <Link href="/design-patterns/behavior-policy" className={textLink}>
-                Behavior Policy
+              <Link href="/design-patterns/dna" className={textLink}>
+                DNA
               </Link>{" "}
-              — enabling agents to change their behavior at runtime.
+              — hardcoded rules that an agent can&apos;t skip.
             </li>
             <li>
               <Link

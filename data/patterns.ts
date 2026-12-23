@@ -18,12 +18,12 @@ export const patterns: PatternEntry[] = [
     byAuthor: true,
   },
   {
-    slug: "behavior-policy",
-    name: "Behavior Policy",
-    seoTitle: "Behavior Policy",
+    slug: "dna",
+    name: "DNA",
+    seoTitle: "DNA Pattern for AI Agents",
     summary:
-      "A behavioral design pattern that lets an AI agent switch between behaviors at runtime as its context changes.",
-    href: "/design-patterns/behavior-policy",
+      "A behavioral design pattern that hardcodes an agent's rules, so the model can't skip them and they change only through mutation.",
+    href: "/design-patterns/dna",
     byAuthor: true,
   },
   {
