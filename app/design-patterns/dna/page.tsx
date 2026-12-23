@@ -18,16 +18,16 @@ const canonical = entry.href;
 
 const textLink =
   "text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink";
-const thumbnailUrl = "/design-patterns/dna/thumbnail.png";
-const ogImageUrl = "/design-patterns/dna/thumbnail-og.png";
+const thumbnailUrl = "/design-patterns/dna/mutation.png";
+const ogImageUrl = "/design-patterns/dna/mutation-og.png";
 const thumbnailAlt =
-  "A situation, the file is protected, activates one gene in a DNA helix. The active gene leads to a behavior: wait for approval.";
+  "A DNA helix whose agent applies the edit goes through a mutation. One gene is changed, and the agent now waits for approval.";
 const classDiagramUrl = "/design-patterns/dna/class-diagram.png";
 const classDiagramAlt =
   "Class diagram of the DNA pattern. An agent carries DNA. The DNA contains genes, and each gene has a dominance and refers to an activator, a translator, and a behavior.";
-const sequenceDiagramUrl = "/design-patterns/dna/sequence-diagram.png";
+const sequenceDiagramUrl = "/design-patterns/dna/mutation-sequence.png";
 const sequenceDiagramAlt =
-  "Sequence diagram of one check. The harness asks the DNA engine to express a gene for the situation. The engine asks every activator, lets the translator of the dominant gene prepare the input, and performs its behavior. The harness carries out the returned directive and asks again in the new situation.";
+  "Sequence diagram of one check. The harness asks the DNA engine to express a gene for the situation. The engine asks every activator, lets the translator of the dominant gene prepare the input, and performs its behavior. The harness carries out the returned directive. It then mutates a gene, and the same call returns a different behavior.";
 
 export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
@@ -36,7 +36,8 @@ export const metadata: Metadata = {
     "agent DNA",
     "DNA pattern",
     "epigenetics for AI agents",
-    "deterministic agent rules",
+    "runtime agent behavior",
+    "mutation",
     "agent safeguards",
     "agent guardrails",
     "rule engine",
@@ -103,6 +104,10 @@ function SectionHeading({
       {children}
     </h2>
   );
+}
+
+function InlineCode({ children }: { children: React.ReactNode }) {
+  return <code className="font-mono text-[13px] text-ink">{children}</code>;
 }
 
 function Table({
@@ -190,62 +195,69 @@ export default function DnaPage() {
         </figure>
 
         <div className="mt-10 text-[15px] leading-relaxed text-ink/80">
-          <SectionHeading id="intent" className="mt-0">
-            Intent
-          </SectionHeading>
+          <SectionHeading id="intent" className="mt-0">Intent</SectionHeading>
           <p className="mt-4">
-            Hardcode the rules an agent must follow as genes in its DNA. The model can&apos;t skip them, and they change only through mutation.
+            Let an agent change its behavior at runtime by mutating its genes, while
+            code makes sure that the behavior is always followed.
           </p>
 
           <SectionHeading id="problem">Problem</SectionHeading>
           <p className="mt-4">
-            We give agents rules through{" "}
-            <Link href="/agent-glossary/agent-skills" className={textLink}>
-              skills
-            </Link>{" "}
-            and prompts. A skill can say: &ldquo;Never edit a protected file
-            without approval.&rdquo;
+            There are two common ways to give an agent its behavior, and each one
+            is missing something:
           </p>
+          <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
+            <li>
+              <span className="text-ink"><Link href="/agent-glossary/agent-skills" className={textLink}>
+                  Skills
+                </Link>{" "}
+                and prompts are easy to change, but not reliable.</span>{" "}
+              The model is probabilistic. It can leave a rule out, or hallucinate
+              that it already followed it.
+            </li>
+            <li>
+              <span className="text-ink">Code is reliable, but hard to change.</span>{" "}
+              The model can&apos;t skip an <InlineCode>if</InlineCode> statement,
+              but the behavior stays fixed until someone edits the code and
+              deploys it again.
+            </li>
+          </ul>
           <p className="mt-4">
-            But a skill is only text, and the model is probabilistic. Most of the
-            time it follows the rule. Sometimes it leaves it out, or
-            hallucinates that the approval was already given. Then the protected
-            file is changed, and nothing stopped it.
-          </p>
-          <p className="mt-4">
-            Writing the rule in capital letters makes a mistake less likely, but
-            still possible. For some rules, &ldquo;most of the time&rdquo; is
-            not enough.
+            Agents work in situations that change. A release starts, or another
+            agent joins the project, and the right behavior is suddenly a
+            different one.
           </p>
           <p className="mt-4">
             <span className="text-ink">
-              How can you give an agent rules that it can&apos;t skip?
+              How can an agent&apos;s behavior be reliable and still change at
+              runtime?
             </span>
           </p>
 
           <SectionHeading id="solution">Solution</SectionHeading>
           <p className="mt-4">
-            Take the rules that must always hold out of the prompt and hardcode
-            them. Each rule becomes a <span className="text-ink">gene</span>,
-            and all the genes together are the agent&apos;s{" "}
-            <span className="text-ink">DNA</span>. The harness checks the DNA
-            before every step you want to guard, so the model doesn&apos;t
-            decide whether a rule applies.
+            Describe the behavior as data and let code enforce it. Each rule is a{" "}
+            <span className="text-ink">gene</span>, and all the genes together
+            are the agent&apos;s <span className="text-ink">DNA</span>. The
+            harness checks the DNA before every step you want to guard, so the
+            model can&apos;t skip a gene. And because the DNA is data, you can
+            change it while the agent runs.
           </p>
           <p className="mt-4">
             A gene has three parts:
           </p>
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
             <li>
-              <span className="text-ink">Activator.</span> Decides if the gene
-              is active in this situation.
+              <span className="text-ink">Activator.</span>{" "}
+              Decides if the gene is active in this situation.
             </li>
             <li>
-              <span className="text-ink">Translator.</span> Maps the situation
-              to the input the behavior needs.
+              <span className="text-ink">Translator.</span>{" "}
+              Maps the situation to the input the behavior needs.
             </li>
             <li>
-              <span className="text-ink">Behavior.</span> What the agent does.
+              <span className="text-ink">Behavior.</span>{" "}
+              What the agent does.
             </li>
           </ul>
           <p className="mt-4">
@@ -253,18 +265,36 @@ export default function DnaPage() {
             <span className="text-ink">dominance</span> is expressed, which
             means its behavior is performed.
           </p>
+          <SectionHeading id="mutation">Mutation</SectionHeading>
           <p className="mt-4">
-            The agent still adapts. Cells in your body carry the same DNA, yet a
-            nerve cell and a skin cell behave differently, because different
-            genes are active in them. In the same way, the situation switches an
-            agent&apos;s genes on and off while its DNA stays the same.
+            A mutation is a change to the DNA. There are three kinds:
           </p>
-          <h3 className="mt-6 text-[15px] text-ink">Mutation</h3>
+          <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
+            <li>
+              <span className="text-ink">Change a gene.</span>{" "}
+              A release starts, so edits wait for approval instead of being
+              applied.
+            </li>
+            <li>
+              <span className="text-ink">Add a gene.</span>{" "}
+              A second agent joins the project, so the first one learns to check
+              if a file has changed.
+            </li>
+            <li>
+              <span className="text-ink">Remove a gene.</span>{" "}
+              The second agent leaves, so that check is no longer needed.
+            </li>
+          </ul>
           <p className="mt-4">
-            The only way to change the behavior is to change the DNA: add,
-            change, or remove a gene. That is a mutation. It is a change in
-            code, so you can review it, test it, and see it in the history. The
-            agent can&apos;t mutate its own DNA unless you allow it.
+            The next time the harness checks the DNA, the agent behaves in the new
+            way. You don&apos;t restart the agent, deploy anything, or hope that
+            the model reads a new instruction.
+          </p>
+          <p className="mt-4">
+            You decide who can mutate the DNA: a person, the harness, or the agent
+            itself through a tool you give it. Some genes should stay locked. If
+            the agent could remove the gene that asks for approval, that gene
+            would protect nothing.
           </p>
 
           <SectionHeading id="structure">Structure</SectionHeading>
@@ -279,8 +309,7 @@ export default function DnaPage() {
           </figure>
           <p className="mt-4">
             A gene refers to its activator, translator, and behavior by name.
-            That keeps the DNA plain data that you can read, review, and
-            version.
+            That keeps the DNA plain data, which is what makes it easy to mutate.
           </p>
 
           <SectionHeading id="participants">Participants</SectionHeading>
@@ -296,10 +325,10 @@ export default function DnaPage() {
                 "Situation",
                 "The facts that matter now: the state, the context, and the event that just happened.",
               ],
-              ["DNA", "All the genes the agent carries. Changes only through mutation."],
+              ["DNA", "All the genes the agent carries. A mutation changes it at runtime."],
               [
                 "Gene",
-                "One hardcoded rule. Its dominance decides which gene is expressed when several are active.",
+                "One rule, enforced by code. Its dominance decides which gene is expressed when several are active.",
               ],
               ["Activator", "Decides if the gene is active in this situation."],
               [
@@ -327,13 +356,13 @@ export default function DnaPage() {
               src={sequenceDiagramUrl}
               alt={sequenceDiagramAlt}
               width={1680}
-              height={1090}
+              height={1182}
               className="h-auto w-full rounded-lg"
             />
           </figure>
           <p className="mt-4">
-            When a person approves the edit, the situation is new, so the
-            harness checks the DNA again.
+            After a mutation, the harness makes the same call and gets a
+            different behavior.
           </p>
 
           <SectionHeading id="implementation">Implementation</SectionHeading>
@@ -441,9 +470,7 @@ class ReconsiderEdit implements BehaviorContract<EditInput, EditDirective> {
 }`}
           </CodeBlock>
 
-          <h3 className="mt-8 text-[15px] text-ink">
-            5. Compose the DNA
-          </h3>
+          <h3 className="mt-8 text-[15px] text-ink">5. Compose the DNA</h3>
           <CodeBlock>
             {`const dna: DnaDefinition = {
     genes: [
@@ -458,24 +485,14 @@ class ReconsiderEdit implements BehaviorContract<EditInput, EditDirective> {
             behavior: "wait-for-approval",
             dominance: 10,
         },
-        {
-            activator: "revision-changed",
-            translator: "edit-input",
-            behavior: "reconsider-edit",
-            dominance: 20,
-        },
     ],
 }`}
           </CodeBlock>
           <p className="mt-4">
-            An outdated edit is the most dominant. If it also needs approval,
-            the agent reconsiders it first, so nobody is asked to approve a
-            change that is already out of date.
+            Edits are applied, unless the file needs approval. The gene with the
+            higher dominance wins.
           </p>
-
-          <h3 className="mt-8 text-[15px] text-ink">
-            6. Express the gene before the step
-          </h3>
+          <h3 className="mt-8 text-[15px] text-ink">6. Express a gene before the step</h3>
           <CodeBlock>
             {`const edit = {
     path: "src/orders.ts",
@@ -488,53 +505,98 @@ await expressGene(dna, edit)
 // { type: "apply-edit", path: "src/orders.ts" }
 
 await expressGene(dna, { ...edit, needsApproval: true })
-// { type: "wait-for-approval", path: "src/orders.ts" }
+// { type: "wait-for-approval", path: "src/orders.ts" }`}
+          </CodeBlock>
+          <p className="mt-4">
+            The harness carries out the directive: it writes the file, or waits for
+            a person. If a gene names something that isn&apos;t registered, the
+            engine throws an error, so a typo never switches a rule off
+            silently.
+          </p>
+          <h3 className="mt-8 text-[15px] text-ink">7. Mutate the DNA</h3>
+          <p className="mt-4">
+            The agent is still running. A release starts, so you{" "}
+            <span className="text-ink">change a gene</span>:
+          </p>
+          <CodeBlock>
+            {`const editGene = dna.genes[0]
+editGene.behavior = "wait-for-approval"
 
-await expressGene(dna, { ...edit, needsApproval: true, currentRevision: "18" })
+await expressGene(dna, edit)
+// { type: "wait-for-approval", path: "src/orders.ts" }`}
+          </CodeBlock>
+          <p className="mt-4">
+            It is the same agent and the same edit, but a different behavior. When
+            the release is over, you change it back:
+          </p>
+          <CodeBlock>
+            {`editGene.behavior = "apply-edit"
+
+await expressGene(dna, edit)
+// { type: "apply-edit", path: "src/orders.ts" }`}
+          </CodeBlock>
+          <p className="mt-4">
+            Then a second agent joins and changes the same file. You{" "}
+            <span className="text-ink">add a gene</span> for outdated edits:
+          </p>
+          <CodeBlock>
+            {`dna.genes.push({
+    activator: "revision-changed",
+    translator: "edit-input",
+    behavior: "reconsider-edit",
+    dominance: 20,
+})
+
+await expressGene(dna, { ...edit, currentRevision: "18" })
 // { type: "reconsider-edit", path: "src/orders.ts" }`}
           </CodeBlock>
           <p className="mt-4">
-            The harness carries out the directive: it writes the file, waits for
-            a person, or gives the latest contents back to the model. If a gene
-            names something that isn&apos;t registered, the engine throws an
-            error. A safeguard should never be skipped silently.
+            When the second agent leaves, you{" "}
+            <span className="text-ink">remove the gene</span>:
+          </p>
+          <CodeBlock>
+            {`dna.genes = dna.genes.filter((gene) => gene.activator !== "revision-changed")`}
+          </CodeBlock>
+          <p className="mt-4">
+            A new gene can use any activator, translator, or behavior that is
+            registered. They are the building blocks, and a mutation combines
+            them in a new way.
           </p>
 
           <SectionHeading id="example">Example</SectionHeading>
           <p className="mt-4">
-            A coding agent has been refactoring a project for two hours. It needs
-            to change the payment settings, a protected file. A skill told it to
-            ask for approval, but that was a long time ago, and the model calls
-            the edit tool directly.
+            A coding agent has been refactoring a project for two hours, and it
+            applies its edits by itself. Then the team starts a release.
           </p>
           <p className="mt-4">
-            It doesn&apos;t matter that the model forgot. The gene for protected
-            files is active, so the harness holds the edit and asks a person.
-            After the approval, the gene is no longer active and the same edit
-            goes through.
+            With a skill, someone would tell the agent to stop editing without
+            approval, and hope that it remembers. With DNA, the harness mutates
+            one gene. The agent&apos;s next edit waits for a person, even if the
+            model knows nothing about the release.
           </p>
           <p className="mt-4">
-            Later the team decides that a small change to the settings no longer
-            needs approval. They don&apos;t rewrite a prompt and hope. They
-            mutate the gene, test it, and merge the change.
+            After the release, the gene is changed back and the agent continues on
+            its own. It never stopped running.
           </p>
 
           <SectionHeading id="consequences">Consequences</SectionHeading>
           <h3 className="mt-6 text-[15px] text-ink">Benefits</h3>
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
             <li>
-              <span className="text-ink">Rules don&apos;t depend on the model.</span>{" "}
-              The model can forget a rule or hallucinate, and the rule still
-              holds.
+              <span className="text-ink">Behavior changes at runtime.</span>{" "}
+              A mutation takes effect at the next check, without a restart.
             </li>
             <li>
-              <span className="text-ink">Behavior changes on purpose.</span>{" "}
-              Every change is a mutation that you can review and undo.
+              <span className="text-ink">Behavior is reliable.</span>{" "}
+              The model can forget or hallucinate, and the active gene still
+              applies.
             </li>
             <li>
-              <span className="text-ink">
-                Decisions can be tested directly.
-              </span>{" "}
+              <span className="text-ink">Rich behavior from small parts.</span>{" "}
+              The same activators and behaviors can be combined in many ways.
+            </li>
+            <li>
+              <span className="text-ink">Decisions can be tested directly.</span>{" "}
               A test can describe a situation and check the directive without
               calling a model.
             </li>
@@ -542,39 +604,28 @@ await expressGene(dna, { ...edit, needsApproval: true, currentRevision: "18" })
           <h3 className="mt-6 text-[15px] text-ink">Liabilities</h3>
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
             <li>
-              <span className="text-ink">
-                A gene protects only where the harness checks it.
-              </span>{" "}
+              <span className="text-ink">A gene works only where the harness checks it.</span>{" "}
               If the agent can also change files through a shell command, that
               path needs the same check.
             </li>
             <li>
-              <span className="text-ink">
-                The agent must not be able to edit its own DNA by accident.
-              </span>{" "}
-              A coding agent can write files, so keep the DNA outside the files
-              it can change, or require approval for them.
+              <span className="text-ink">Mutations need rules too.</span>{" "}
+              Decide who can mutate what, lock the genes that protect something,
+              and keep a history, so you know why the agent behaved the way it
+              did.
             </li>
             <li>
-              <span className="text-ink">
-                The situation must include the relevant facts.
-              </span>{" "}
+              <span className="text-ink">The situation must include the relevant facts.</span>{" "}
               If the harness records only the file path, no gene can recognize
-              that the file is protected.
+              that the file needs approval.
             </li>
             <li>
-              <span className="text-ink">Hardcoded means less flexible.</span>{" "}
-              A gene handles only the situations you described. It won&apos;t
-              guess what you meant.
+              <span className="text-ink">Genes can overlap.</span>{" "}
+              Dominance makes the order explicit, but someone still has to choose
+              it.
             </li>
             <li>
-              <span className="text-ink">Genes can overlap.</span> Dominance
-              makes the order explicit, but someone still has to choose it.
-            </li>
-            <li>
-              <span className="text-ink">
-                Facts can change after the check.
-              </span>{" "}
+              <span className="text-ink">Facts can change after the check.</span>{" "}
               For a shared file, the write itself must also check the expected
               revision.
             </li>
@@ -583,19 +634,20 @@ await expressGene(dna, { ...edit, needsApproval: true, currentRevision: "18" })
           <SectionHeading id="applicability">Applicability</SectionHeading>
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
             <li>
-              <span className="text-ink">Use DNA</span> for rules that must
-              always hold: approvals, spending limits, protected files, or who
-              the agent may contact.
+              <span className="text-ink">Use DNA</span>{" "}
+              when behavior must be followed every time and also change while the
+              agent runs: approvals, spending limits, or how agents work
+              together.
             </li>
             <li>
-              <span className="text-ink">Use a skill</span> for knowledge and
-              judgment, such as how to write a good migration.
+              <span className="text-ink">Use a skill</span>{" "}
+              for knowledge and judgment, such as how to write a good migration.
+            </li>
+            <li>
+              <span className="text-ink">Use plain code</span>{" "}
+              for a rule that never changes.
             </li>
           </ul>
-          <p className="mt-4">
-            The two work together. A skill can explain why a file is protected,
-            and DNA makes sure the agent waits.
-          </p>
 
           <SectionHeading id="related-patterns">
             Related patterns
@@ -634,9 +686,10 @@ await expressGene(dna, { ...edit, needsApproval: true, currentRevision: "18" })
 
           <SectionHeading id="conclusion">Conclusion</SectionHeading>
           <p className="mt-4">
-            A skill tells the agent what it should do. DNA defines what it will
-            do. The model stays free to think, the rules stay fixed, and only a
-            mutation can change them.
+            A skill can change, but the model can skip it. Code can&apos;t be
+            skipped, but it is hard to change. DNA gives you both: genes that
+            are always followed, and mutations that change them while the agent
+            runs.
           </p>
 
           <SectionHeading id="sources">References</SectionHeading>
