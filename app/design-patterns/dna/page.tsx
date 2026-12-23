@@ -35,7 +35,6 @@ export const metadata: Metadata = {
   keywords: [
     "agent DNA",
     "DNA pattern",
-    "epigenetics for AI agents",
     "runtime agent behavior",
     "mutation",
     "agent safeguards",
@@ -180,7 +179,7 @@ export default function DnaPage() {
         </h1>
         <AuthorTag className="mt-4" />
         <p className="mt-6 text-[13px] text-muted italic">
-          Also known as Epigenetics. {DESCRIPTION}
+          {DESCRIPTION}
         </p>
 
         <figure className="mt-10">
