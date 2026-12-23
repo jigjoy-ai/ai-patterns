@@ -237,12 +237,15 @@ export default function DnaPage() {
 
           <SectionHeading id="solution">Solution</SectionHeading>
           <p className="mt-4">
-            Describe the behavior as data and let code enforce it. Each rule is a{" "}
-            <span className="text-ink">gene</span>, and all the genes together
-            are the agent&apos;s <span className="text-ink">DNA</span>. The
-            harness checks the DNA before every step you want to guard, so the
-            model can&apos;t skip a gene. And because the DNA is data, you can
-            change it while the agent runs.
+            Give the agent a list of rules. Each rule is a{" "}
+            <span className="text-ink">gene</span>, and the whole list is the
+            agent&apos;s <span className="text-ink">DNA</span>.
+          </p>
+          <p className="mt-4">
+            Before the agent does something important, such as editing a file,
+            the harness checks the list. The model doesn&apos;t do the check, so
+            it can&apos;t skip a rule. To change how the agent behaves, you
+            change the list, even while the agent is running.
           </p>
           <p className="mt-4">
             A gene has three parts:
