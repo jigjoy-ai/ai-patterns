@@ -22,7 +22,7 @@ export const patterns: PatternEntry[] = [
     name: "DNA",
     seoTitle: "DNA Pattern for AI Agents",
     summary:
-      "A behavioral design pattern that enables an agent to change its behavior at runtime through mutation.",
+      "A behavioral design pattern that enables an agent to change its behavior at runtime.",
     href: "/design-patterns/dna",
     byAuthor: true,
   },
