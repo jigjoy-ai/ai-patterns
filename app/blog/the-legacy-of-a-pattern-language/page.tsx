@@ -1430,7 +1430,7 @@ export default function TheBriefHistoryOfSoftwareArchitecture() {
               <Link href="/design-patterns/dna" className={textLink}>
                 DNA
               </Link>{" "}
-              — hardcoded rules that an agent can&apos;t skip.
+              — enabling agents to change their behavior at runtime.
             </li>
             <li>
               <Link
