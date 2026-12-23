@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     "gearbox pattern",
     "backlog pattern",
     "loop checkpoints",
-    "behavior policy",
+    "DNA pattern",
     "LLM gateway",
     "AI agents",
   ],
