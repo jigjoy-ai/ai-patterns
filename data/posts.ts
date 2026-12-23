@@ -14,6 +14,18 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "when-a-human-joins-the-chat",
+    title: "Our AI Agent Sells Cars on WhatsApp. Then a Salesperson Joins the Chat.",
+    href: "/blog/when-a-human-joins-the-chat",
+    description:
+      "We tried 2 ways to handle a human in the chat. Silence killed chats. Waiting made customers wait. The third way fixed both, and we named it Gearbox.",
+    image: "/blog/when-a-human-joins-the-chat/thumbnail-og.png",
+    imageAlt:
+      "Diagram: the bot's reply goes through a gear; in cruise it is sent to the customer, with the team in the chat it becomes a draft they can send, edit or drop, or that goes out by itself once they are quiet",
+    publishedAt: "2026-12-23T12:00:00.000Z",
+    author: authors.todorovic,
+  },
+  {
     slug: "agents-build-their-own-tools",
     title: "Your Agent Can Build Its Own Tools. It Just Doesn't Keep Them.",
     href: "/blog/agents-build-their-own-tools",
