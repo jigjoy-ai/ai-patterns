@@ -18,10 +18,10 @@ const canonical = entry.href;
 
 const textLink =
   "text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink";
-const thumbnailUrl = "/design-patterns/dna/update.png";
-const ogImageUrl = "/design-patterns/dna/update-og.png";
+const thumbnailUrl = "/design-patterns/dna/mutation.png";
+const ogImageUrl = "/design-patterns/dna/mutation-og.png";
 const thumbnailAlt =
-  "A DNA helix whose agent applies the edit gets an update. One behavior is changed, and the agent now waits for approval.";
+  "A DNA helix whose agent applies the edit goes through a mutation. One behavior is changed, and the agent now waits for approval.";
 const classDiagramUrl = "/design-patterns/dna/structure.png";
 const classDiagramAlt =
   "Class diagram of the DNA pattern. An agent carries DNA. The DNA contains behavior definitions. Each one has a dominance and refers to a behavior, an activator, and a translator.";
