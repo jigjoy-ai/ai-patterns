@@ -13,6 +13,8 @@ import { FavoriteQuote } from "@/components/favorite-quote";
 const entry = patterns.find((item) => item.slug === "skills-over-mcp")!;
 const TITLE = entry.name;
 const DESCRIPTION = entry.summary;
+const META_DESCRIPTION =
+  "Learn the Skills over MCP pattern: publish agent skills on an MCP server so AI agents can discover, load, and verify SKILL.md files when a task needs them.";
 const canonical = entry.href;
 
 const textLink =
@@ -30,14 +32,18 @@ const sequenceDiagramAlt =
 
 export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
-  description: DESCRIPTION,
+  description: META_DESCRIPTION,
   keywords: [
     "skills over MCP",
     "agent skills",
+    "MCP skills",
     "MCP skills extension",
+    "MCP server",
     "SEP-2640",
     "SKILL.md",
     "Model Context Protocol",
+    "AI agent design patterns",
+    "share skills between AI agents",
     "AI agents",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
@@ -51,7 +57,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: entry.seoTitle,
-    description: DESCRIPTION,
+    description: META_DESCRIPTION,
     url: canonical,
     siteName: site.name,
     locale: "en_US",
@@ -68,7 +74,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: entry.seoTitle,
-    description: DESCRIPTION,
+    description: META_DESCRIPTION,
     creator: site.twitter,
     images: [
       {
