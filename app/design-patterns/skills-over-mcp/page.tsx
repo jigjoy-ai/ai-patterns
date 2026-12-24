@@ -357,10 +357,13 @@ export default function SkillsOverMcpPage() {
               skills-over-mcp-agent
             </a>
             , a small OpenAI agent with no skills of its own that connects to
-            this demo server. Ask it for the MCP glossary, and it loads the{" "}
-            <code className="font-mono text-[13px] text-ink">mcp-glossary</code>{" "}
-            skill from the server and answers by following it. Its README
-            explains how to run both locally.
+            this demo server. Ask it to write release notes for v1.2.0, and it
+            loads the{" "}
+            <code className="font-mono text-[13px] text-ink">
+              release-notes-writer
+            </code>{" "}
+            skill and its template from the server and answers by following
+            them. Its README explains how to run both locally.
           </p>
           <SectionHeading id="consequences">Consequences</SectionHeading>
           <p className="mt-4">
