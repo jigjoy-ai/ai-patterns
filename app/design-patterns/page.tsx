@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     "DNA pattern",
     "LLM gateway",
     "Capability pattern",
+    "Skills over MCP",
     "AI agents",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],

@@ -24,6 +24,7 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 | [Backlog](https://www.aipatterns.io/design-patterns/backlog) | Collaboration | Keeps an agent's instructions in a shared backlog, so people and other agents can see them, steer them, or take them over. Also known as Loop Backlog. |
 | [Gateway](https://www.aipatterns.io/design-patterns/llm-gateway) | Integration | Provides a uniform interface for invoking language models from different providers. Also known as LLM Gateway. |
 | [Capability](https://www.aipatterns.io/design-patterns/capability) | Integration | Represents each model feature as a separate object that can be added to a request. |
+| [Skills over MCP](https://www.aipatterns.io/design-patterns/skills-over-mcp) | Integration | Publishes agent skills on an MCP server, so agents can discover and load them when needed. |
 
 ## Agent Glossary
 
