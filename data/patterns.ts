@@ -22,12 +22,12 @@ export const patternSections: PatternSection[] = [
 
 export const patterns: PatternEntry[] = [
   {
-    slug: "loop-checkpoints",
-    name: "Loop Checkpoints",
-    seoTitle: "Loop Checkpoints",
+    slug: "loop-checkpoint",
+    name: "Checkpoint",
+    seoTitle: "Checkpoint (Loop Checkpoint)",
     summary:
       "A recovery pattern that gives AI agents version control over their execution.",
-    href: "/design-patterns/loop-checkpoints",
+    href: "/design-patterns/loop-checkpoint",
     section: "recovery",
     byAuthor: true,
   },
@@ -63,11 +63,20 @@ export const patterns: PatternEntry[] = [
   },
   {
     slug: "llm-gateway",
-    name: "LLM Gateway",
-    seoTitle: "LLM Gateway",
+    name: "Gateway",
+    seoTitle: "Gateway (LLM Gateway)",
     summary:
       "An integration pattern that provides a uniform interface for invoking language models from different providers.",
     href: "/design-patterns/llm-gateway",
+    section: "integration",
+  },
+  {
+    slug: "capability",
+    name: "Capability",
+    seoTitle: "Capability Pattern for LLM Requests",
+    summary:
+      "An integration pattern that represents each model feature as a separate object that can be added to a request.",
+    href: "/design-patterns/capability",
     section: "integration",
   },
 ];

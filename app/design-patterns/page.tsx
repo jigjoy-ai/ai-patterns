@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     "loop checkpoints",
     "DNA pattern",
     "LLM gateway",
+    "Capability pattern",
     "AI agents",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
