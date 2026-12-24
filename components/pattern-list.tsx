@@ -1,30 +1,49 @@
 import Link from "next/link";
 import { AuthorTag } from "@/components/author-tag";
-import { patterns } from "@/data/patterns";
+import { patterns, patternSections } from "@/data/patterns";
 
 export function PatternList() {
-  const entries = [...patterns].sort((a, b) => a.name.localeCompare(b.name));
+  const groups = patternSections
+    .map((section) => ({
+      section,
+      entries: patterns
+        .filter((entry) => entry.section === section.slug)
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    }))
+    .filter((group) => group.entries.length > 0);
 
-  if (entries.length === 0) {
+  if (groups.length === 0) {
     return null;
   }
 
   return (
-    <dl className="mt-10 flex flex-col gap-3">
-      {entries.map((entry) => (
-        <div key={entry.slug} className="text-[15px] leading-relaxed">
-          <dt className="inline">
-            <Link
-              href={entry.href}
-              className="font-bold text-white underline decoration-white/25 underline-offset-4 hover:decoration-white"
-            >
-              {entry.name}
-            </Link>
-            {entry.byAuthor ? <AuthorTag className="ml-2" /> : null}
-          </dt>
-          <dd className="inline text-muted"> — {entry.summary}</dd>
-        </div>
+    <div className="mt-10 flex flex-col gap-10">
+      {groups.map((group) => (
+        <section key={group.section.slug} aria-labelledby={group.section.slug}>
+          <h2
+            id={group.section.slug}
+            className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted"
+          >
+            {group.section.title}
+          </h2>
+          <dl className="mt-4 flex flex-col gap-3">
+            {group.entries.map((entry) => (
+              <div key={entry.slug} className="text-[15px] leading-relaxed">
+                <dt className="inline">
+                  <Link
+                    href={entry.href}
+                    className="font-bold text-white underline decoration-white/25 underline-offset-4 hover:decoration-white"
+                  >
+                    {entry.name}
+                  </Link>
+                  {entry.byAuthor ? <AuthorTag className="ml-2" /> : null}
+                </dt>
+                <dd className="inline text-muted"> — {entry.summary}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       ))}
-    </dl>
+    </div>
   );
 }
