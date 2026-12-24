@@ -1414,7 +1414,7 @@ export default function TheBriefHistoryOfSoftwareArchitecture() {
           </p>
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
             <li>
-              <Link href="/design-patterns/loop-checkpoints" className={textLink}>
+              <Link href="/design-patterns/loop-checkpoint" className={textLink}>
                 Loop Checkpoints
               </Link>{" "}
               — version control for agent execution and state recovery.

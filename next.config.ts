@@ -57,7 +57,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/patterns/agent-checkpoints",
-        destination: "/design-patterns/loop-checkpoints",
+        destination: "/design-patterns/loop-checkpoint",
         permanent: true,
       },
       {

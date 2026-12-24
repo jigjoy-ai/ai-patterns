@@ -103,6 +103,7 @@ export default function LlmGatewayPage() {
           "@context": "https://schema.org",
           "@type": "TechArticle",
           headline: TITLE,
+          alternativeHeadline: "LLM Gateway",
           description: DESCRIPTION,
           url: `${site.url}${canonical}`,
           author: {
@@ -126,7 +127,7 @@ export default function LlmGatewayPage() {
           {TITLE}
         </h1>
         <p className="mt-6 text-[13px] text-muted italic">
-          {DESCRIPTION}
+          Also known as LLM Gateway. {DESCRIPTION}
         </p>
 
         <figure className="mt-10">
@@ -358,53 +359,45 @@ export default function LlmGatewayPage() {
           </p>
 
           <SectionHeading id="consequences">Consequences</SectionHeading>
+          <p className="mt-4">
+            Every client shares one contract. That contract provides
+            uniformity, and it is also what every client has to wait on when a
+            provider changes.
+          </p>
           <h3 className="mt-6 text-[15px] text-ink">Benefits</h3>
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
             <li>
-              <span className="text-ink">Reduced coupling.</span> Agent logic
-              depends on an inference contract rather than individual provider
-              SDKs.
+              <span className="text-ink">Uniform interface.</span> Clients use
+              the same requests and results for every provider, and agent logic
+              does not depend on provider SDKs.
             </li>
             <li>
-              <span className="text-ink">Localized variation.</span> Provider
-              protocol changes are concentrated in endpoints and mappers.
-            </li>
-            <li>
-              <span className="text-ink">Explicit compatibility.</span>{" "}
-              Capability validation identifies unsupported requests before
-              provider invocation.
-            </li>
-            <li>
-              <span className="text-ink">Extensibility and testability.</span>{" "}
-              Additional endpoints and test doubles can satisfy the same
-              interface.
+              <span className="text-ink">Ease of integration.</span> Clients
+              integrate once, and changing models is mostly a change of model
+              name. The complexity of provider protocols does not disappear;
+              it moves into endpoints and mappers.
             </li>
           </ul>
           <h3 className="mt-6 text-[15px] text-ink">Liabilities</h3>
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
             <li>
+              <span className="text-ink">Feature lag.</span> Clients cannot use
+              a new provider capability until the gateway supports it. Some
+              capabilities have no equivalent in other providers, so the
+              gateway must either omit them or add provider-specific options
+              to the common contract.
+            </li>
+            <li>
+              <span className="text-ink">Maintenance bottleneck.</span> Every
+              provider change passes through the gateway&apos;s contract,
+              mappers, or capability specifications. The pace of that
+              maintenance limits all clients.
+            </li>
+            <li>
               <span className="text-ink">Incomplete substitutability.</span> A
-              common interface cannot guarantee equivalent model behavior, tool
-              semantics, or output quality.
-            </li>
-            <li>
-              <span className="text-ink">Translation complexity.</span> Context
-              items and provider features may lack exact equivalents; mappings
-              require deliberate handling of these differences.
-            </li>
-            <li>
-              <span className="text-ink">Maintenance burden.</span> Adapters
-              and capability specifications must track provider changes.
-            </li>
-            <li>
-              <span className="text-ink">Abstraction leakage.</span> Native
-              errors, raw response data, and streaming events can reintroduce
-              provider dependencies into clients.
-            </li>
-            <li>
-              <span className="text-ink">Additional indirection.</span> Model
-              resolution, validation, and mapping add components that require
-              testing and diagnosis.
+              uniform interface does not make models interchangeable. The same
+              request can produce different behavior and output quality on
+              different models.
             </li>
           </ul>
 
@@ -437,6 +430,21 @@ export default function LlmGatewayPage() {
               changing provider adapters.
             </li>
           </ul>
+
+          <SectionHeading id="alternative">Alternative</SectionHeading>
+          <p className="mt-4">
+            <Link href="/design-patterns/capability" className={textLink}>
+              Capability
+            </Link>{" "}
+            addresses feature lag by making each model feature a separate object
+            that is added to a request. A new feature does not change a shared
+            contract, but clients depend on the provider whose capabilities they
+            use.
+          </p>
+          <p className="mt-4">
+            Prefer the gateway when a uniform interface matters most. Prefer
+            Capability when early access to model features does.
+          </p>
 
           <SectionHeading id="sources">Sources</SectionHeading>
           <p className="mt-4">
