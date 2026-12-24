@@ -79,4 +79,13 @@ export const patterns: PatternEntry[] = [
     href: "/design-patterns/capability",
     section: "integration",
   },
+  {
+    slug: "skills-over-mcp",
+    name: "Skills over MCP",
+    seoTitle: "Skills over MCP Pattern for AI Agents",
+    summary:
+      "An integration pattern that publishes agent skills on an MCP server, so agents can discover and load them when needed.",
+    href: "/design-patterns/skills-over-mcp",
+    section: "integration",
+  },
 ];
