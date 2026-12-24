@@ -22,13 +22,13 @@ const thumbnailAlt =
   "Reasoning effort, prompt caching, and a new feature are separate capabilities that a request builder combines into one request.";
 const imageUrl = "/design-patterns/capability/class-diagram.png";
 const imageAlt =
-  "Class diagram of the Capability pattern. RequestBuilder composes any number of Capability objects and builds an AnthropicRequest. ReasoningEffort, PromptCaching, and WithoutThinking implement Capability.";
+  "Class diagram of the Capability Builder pattern. RequestBuilder composes any number of Capability objects and builds an AnthropicRequest. ReasoningEffort, PromptCaching, and WithoutThinking implement Capability.";
 
 export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
   description: DESCRIPTION,
   keywords: [
-    "Capability pattern",
+    "Capability Builder pattern",
     "model capabilities",
     "LLM request builder",
     "specification pattern",
@@ -473,15 +473,15 @@ class WithoutThinking implements Capability<AnthropicRequest> {
           <SectionHeading id="alternative">Alternative</SectionHeading>
           <p className="mt-4">
             <Link href="/design-patterns/llm-gateway" className={textLink}>
-              Gateway
+              LLM Gateway
             </Link>{" "}
             places all providers behind one common request. Clients can change
             providers more easily, but a new feature has to wait until the
             common contract supports it.
           </p>
           <p className="mt-4">
-            Prefer the gateway when a uniform interface matters most. Prefer
-            Capability when early access to model features does.
+            Prefer LLM Gateway when a uniform interface matters most. Prefer
+            Capability Builder when early access to model features does.
           </p>
 
           <SectionHeading id="related-patterns">

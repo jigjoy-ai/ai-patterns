@@ -63,8 +63,8 @@ export const patterns: PatternEntry[] = [
   },
   {
     slug: "llm-gateway",
-    name: "Gateway",
-    seoTitle: "Gateway (LLM Gateway)",
+    name: "LLM Gateway",
+    seoTitle: "LLM Gateway Pattern for AI Agents",
     summary:
       "An integration pattern that provides a uniform interface for invoking language models from different providers.",
     href: "/design-patterns/llm-gateway",
@@ -72,8 +72,8 @@ export const patterns: PatternEntry[] = [
   },
   {
     slug: "capability",
-    name: "Capability",
-    seoTitle: "Capability Pattern for LLM Requests",
+    name: "Capability Builder",
+    seoTitle: "Capability Builder Pattern for LLM Requests",
     summary:
       "An integration pattern that represents each model feature as a separate object that can be added to a request.",
     href: "/design-patterns/capability",

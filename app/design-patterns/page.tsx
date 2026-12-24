@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "loop checkpoints",
     "DNA pattern",
     "LLM gateway",
-    "Capability pattern",
+    "Capability Builder pattern",
     "Skills over MCP",
     "AI agents",
   ],

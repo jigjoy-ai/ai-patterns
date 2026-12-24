@@ -103,7 +103,6 @@ export default function LlmGatewayPage() {
           "@context": "https://schema.org",
           "@type": "TechArticle",
           headline: TITLE,
-          alternativeHeadline: "LLM Gateway",
           description: DESCRIPTION,
           url: `${site.url}${canonical}`,
           author: {
@@ -127,7 +126,7 @@ export default function LlmGatewayPage() {
           {TITLE}
         </h1>
         <p className="mt-6 text-[13px] text-muted italic">
-          Also known as LLM Gateway. {DESCRIPTION}
+          {DESCRIPTION}
         </p>
 
         <figure className="mt-10">
@@ -434,7 +433,7 @@ export default function LlmGatewayPage() {
           <SectionHeading id="alternative">Alternative</SectionHeading>
           <p className="mt-4">
             <Link href="/design-patterns/capability" className={textLink}>
-              Capability
+              Capability Builder
             </Link>{" "}
             addresses feature lag by making each model feature a separate object
             that is added to a request. A new feature does not change a shared
@@ -442,8 +441,8 @@ export default function LlmGatewayPage() {
             use.
           </p>
           <p className="mt-4">
-            Prefer the gateway when a uniform interface matters most. Prefer
-            Capability when early access to model features does.
+            Prefer LLM Gateway when a uniform interface matters most. Prefer
+            Capability Builder when early access to model features does.
           </p>
 
           <SectionHeading id="sources">Sources</SectionHeading>
