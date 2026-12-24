@@ -346,6 +346,22 @@ export default function SkillsOverMcpPage() {
             </code>
             .
           </p>
+          <p className="mt-4">
+            Here is the host:{" "}
+            <a
+              href="https://github.com/Mijura/skills-over-mcp-agent"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={textLink}
+            >
+              skills-over-mcp-agent
+            </a>
+            , a small OpenAI agent with no skills of its own that connects to
+            this demo server. Ask it for the MCP glossary, and it loads the{" "}
+            <code className="font-mono text-[13px] text-ink">mcp-glossary</code>{" "}
+            skill from the server and answers by following it. Its README
+            explains how to run both locally.
+          </p>
           <SectionHeading id="consequences">Consequences</SectionHeading>
           <p className="mt-4">
             The main benefit is loose coupling. With skills on the filesystem,
@@ -417,22 +433,6 @@ export default function SkillsOverMcpPage() {
           <p className="mt-4">
             For one agent in one repository, a local skills folder is simpler.
           </p>
-          <SectionHeading id="example">Example</SectionHeading>
-          <p className="mt-4">
-            <a
-              href="https://github.com/Mijura/skills-over-mcp-agent"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={textLink}
-            >
-              skills-over-mcp-agent
-            </a>{" "}
-            is a small OpenAI agent with no skills of its own that connects to
-            Ola&apos;s demo server. Ask it for the MCP glossary, and it loads the{" "}
-            <code className="font-mono text-[13px] text-ink">mcp-glossary</code>{" "}
-            skill from the server and answers by following it. Its README
-            explains how to run both locally.
-          </p>
           <SectionHeading id="related-patterns">
             Related patterns
           </SectionHeading>
@@ -440,7 +440,7 @@ export default function SkillsOverMcpPage() {
             <li>
               <span className="text-ink">
                 <Link href="/design-patterns/llm-gateway" className={textLink}>
-                  Gateway
+                  LLM Gateway
                 </Link>
                 .
               </span>{" "}
