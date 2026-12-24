@@ -176,9 +176,9 @@ export default function BacklogPage() {
         </h1>
         <AuthorTag className="mt-4" />
         <p className="mt-6 text-[13px] text-muted italic">
-          Also known as Loop Backlog. A behavioral design pattern that keeps an
-          agent&apos;s instructions in a backlog, so the loop can be seen and
-          steered while it runs.
+          Also known as Loop Backlog. A collaboration pattern that keeps an
+          agent&apos;s instructions in a shared backlog, so people and other
+          agents can see them, steer them, or take them over.
         </p>
 
         <figure className="mt-10">

@@ -1,11 +1,24 @@
+export type PatternSection = {
+  slug: string;
+  title: string;
+};
+
 export type PatternEntry = {
   slug: string;
   name: string;
   seoTitle: string;
   summary: string;
   href: string;
+  section: string;
   byAuthor?: boolean;
 };
+
+export const patternSections: PatternSection[] = [
+  { slug: "behavior", title: "Behavior" },
+  { slug: "collaboration", title: "Collaboration" },
+  { slug: "recovery", title: "Recovery" },
+  { slug: "integration", title: "Integration" },
+];
 
 export const patterns: PatternEntry[] = [
   {
@@ -13,8 +26,9 @@ export const patterns: PatternEntry[] = [
     name: "Loop Checkpoints",
     seoTitle: "Loop Checkpoints",
     summary:
-      "A behavioral design pattern that gives AI agents version control over their execution.",
+      "A recovery pattern that gives AI agents version control over their execution.",
     href: "/design-patterns/loop-checkpoints",
+    section: "recovery",
     byAuthor: true,
   },
   {
@@ -24,6 +38,7 @@ export const patterns: PatternEntry[] = [
     summary:
       "A behavioral design pattern that enables an agent to change its behavior at runtime.",
     href: "/design-patterns/dna",
+    section: "behavior",
     byAuthor: true,
   },
   {
@@ -33,6 +48,7 @@ export const patterns: PatternEntry[] = [
     summary:
       "A behavioral design pattern for changing how an agent loop advances while it is running.",
     href: "/design-patterns/gearbox",
+    section: "behavior",
     byAuthor: true,
   },
   {
@@ -40,8 +56,9 @@ export const patterns: PatternEntry[] = [
     name: "Backlog",
     seoTitle: "Backlog (Loop Backlog)",
     summary:
-      "A behavioral design pattern that keeps an agent's instructions in a backlog, so the loop can be seen and steered while it runs.",
+      "A collaboration pattern that keeps an agent's instructions in a shared backlog, so people and other agents can see them, steer them, or take them over.",
     href: "/design-patterns/backlog",
+    section: "collaboration",
     byAuthor: true,
   },
   {
@@ -51,5 +68,6 @@ export const patterns: PatternEntry[] = [
     summary:
       "An integration pattern that provides a uniform interface for invoking language models from different providers.",
     href: "/design-patterns/llm-gateway",
+    section: "integration",
   },
 ];
