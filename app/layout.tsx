@@ -66,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geist.variable} ${geistMono.variable} scheme-dark`}
     >
-      <body className="min-h-dvh antialiased" suppressHydrationWarning>
+      <body className="flex min-h-dvh flex-col antialiased" suppressHydrationWarning>
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -96,8 +96,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             ],
           }}
         />
-        <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-6 py-8 sm:px-8 lg:px-10 lg:py-10">
-          <SiteHeader />
+        <SiteHeader />
+        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 pb-8 sm:px-8 lg:px-10 lg:pb-10">
           <SiteColumns>{children}</SiteColumns>
         </div>
         <ImageLightbox />

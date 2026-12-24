@@ -20,6 +20,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps linked sections clear of the sticky header. */
+  scroll-padding-top: 5rem;
   color-scheme: dark;
 }
 
@@ -39,6 +41,44 @@ button:focus-visible,
 input:focus-visible {
   outline: 1px solid var(--ink);
   outline-offset: 3px;
+}
+
+/* The negative top hides part of the top padding on scroll, so the bar gets
+   slimmer. The negative margin cancels the bottom padding and the border. */
+.site-header {
+  position: sticky;
+  top: -1rem;
+  z-index: 10;
+  margin-bottom: calc(-1rem - 1px);
+  padding: 2rem 0 1rem;
+  border-bottom: 1px solid var(--line);
+  background: rgb(9 9 11 / 0.8);
+  backdrop-filter: blur(12px);
+}
+
+@media (min-width: 64rem) {
+  .site-header {
+    top: -1.5rem;
+    padding-top: 2.5rem;
+  }
+}
+
+/* Where the browser supports it, the bar is invisible at the top of the page
+   and appears on scroll. */
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: site-header-bar linear both;
+    animation-timeline: scroll();
+    animation-range: 0 80px;
+  }
+}
+
+@keyframes site-header-bar {
+  from {
+    border-color: transparent;
+    background: transparent;
+    backdrop-filter: blur(0);
+  }
 }
 
 .card-link {
