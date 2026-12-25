@@ -14,7 +14,7 @@ export type PatternEntry = {
 };
 
 export const patternSections: PatternSection[] = [
-  { slug: "agent-control", title: "Agent Control" },
+  { slug: "agent-operations", title: "Agent Operations" },
   { slug: "behavior", title: "Behavior" },
   { slug: "collaboration", title: "Collaboration" },
   { slug: "recovery", title: "Recovery" },
@@ -47,9 +47,9 @@ export const patterns: PatternEntry[] = [
     name: "Gearbox",
     seoTitle: "Gearbox",
     summary:
-      "An agent control pattern for changing how an agent loop advances while it is running.",
+      "An operational pattern for changing how an agent loop advances while it is running.",
     href: "/design-patterns/gearbox",
-    section: "agent-control",
+    section: "agent-operations",
     emerging: true,
   },
   {
