@@ -432,8 +432,8 @@ export default function LlmGatewayPage() {
 
           <SectionHeading id="alternative">Alternative</SectionHeading>
           <p className="mt-4">
-            <Link href="/design-patterns/capability" className={textLink}>
-              Capability Builder
+            <Link href="/design-patterns/request-builder" className={textLink}>
+              Request Builder
             </Link>{" "}
             addresses feature lag by making each model feature a separate object
             that is added to a request. A new feature does not change a shared
@@ -442,7 +442,7 @@ export default function LlmGatewayPage() {
           </p>
           <p className="mt-4">
             Prefer LLM Gateway when a uniform interface matters most. Prefer
-            Capability Builder when early access to model features does.
+            Request Builder when early access to model features does.
           </p>
 
           <SectionHeading id="sources">Sources</SectionHeading>

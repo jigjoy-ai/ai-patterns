@@ -71,12 +71,12 @@ export const patterns: PatternEntry[] = [
     section: "integration",
   },
   {
-    slug: "capability",
-    name: "Capability Builder",
-    seoTitle: "Capability Builder Pattern for LLM Requests",
+    slug: "request-builder",
+    name: "Request Builder",
+    seoTitle: "Request Builder Pattern for LLM Requests",
     summary:
       "An integration pattern that represents each model feature as a separate object that can be added to a request.",
-    href: "/design-patterns/capability",
+    href: "/design-patterns/request-builder",
     section: "integration",
   },
   {
