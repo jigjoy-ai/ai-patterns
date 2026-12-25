@@ -14,6 +14,18 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "what-is-a-design-pattern",
+    title: "What Is a Design Pattern?",
+    href: "/blog/what-is-a-design-pattern",
+    description:
+      "How recurring problems, meaningful names, and Domain-Driven Design bring structure to complex systems.",
+    image: "/blog/what-is-a-design-pattern/thumbnail-og.png",
+    imageAlt:
+      "An empty design pattern card, laid out like a medicine label, with blank fields for name, problem, solution, use when, do not use when, benefits and side effects",
+    publishedAt: "2026-12-25T21:00:00.000Z",
+    author: authors.vilotijevic,
+  },
+  {
     slug: "when-a-human-joins-the-chat",
     title: "Our AI Agent Sells Cars on WhatsApp. Then a Salesperson Joins the Chat.",
     href: "/blog/when-a-human-joins-the-chat",
