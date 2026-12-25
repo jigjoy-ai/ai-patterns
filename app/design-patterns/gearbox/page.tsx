@@ -172,7 +172,7 @@ export default function GearboxPage() {
         </h1>
         <EmergingTag className="mt-4" />
         <p className="mt-6 text-[13px] text-muted italic">
-          A behavioral design pattern for changing how an agent loop advances
+          An agent control pattern for changing how an agent loop advances
           while it is running.
         </p>
 
