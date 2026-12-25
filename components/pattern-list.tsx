@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AuthorTag } from "@/components/author-tag";
+import { EmergingTag } from "@/components/emerging-tag";
 import { patterns, patternSections } from "@/data/patterns";
 
 export function PatternList() {
@@ -18,6 +18,9 @@ export function PatternList() {
 
   return (
     <div className="mt-10 flex flex-col gap-10">
+      <p className="text-[13px] text-muted">
+        <EmergingTag /> — looking for its form
+      </p>
       {groups.map((group) => (
         <section key={group.section.slug} aria-labelledby={group.section.slug}>
           <h2
@@ -36,7 +39,7 @@ export function PatternList() {
                   >
                     {entry.name}
                   </Link>
-                  {entry.byAuthor ? <AuthorTag className="ml-2" /> : null}
+                  {entry.emerging ? <EmergingTag className="ml-2" /> : null}
                 </dt>
                 <dd className="inline text-muted"> — {entry.summary}</dd>
               </div>

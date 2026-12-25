@@ -10,7 +10,7 @@ export type PatternEntry = {
   summary: string;
   href: string;
   section: string;
-  byAuthor?: boolean;
+  emerging?: boolean;
 };
 
 export const patternSections: PatternSection[] = [
@@ -29,7 +29,7 @@ export const patterns: PatternEntry[] = [
       "A recovery pattern that gives AI agents version control over their execution.",
     href: "/design-patterns/loop-checkpoint",
     section: "recovery",
-    byAuthor: true,
+    emerging: true,
   },
   {
     slug: "dna",
@@ -39,7 +39,7 @@ export const patterns: PatternEntry[] = [
       "A behavioral design pattern that enables an agent to change its behavior at runtime.",
     href: "/design-patterns/dna",
     section: "behavior",
-    byAuthor: true,
+    emerging: true,
   },
   {
     slug: "gearbox",
@@ -49,7 +49,7 @@ export const patterns: PatternEntry[] = [
       "A behavioral design pattern for changing how an agent loop advances while it is running.",
     href: "/design-patterns/gearbox",
     section: "behavior",
-    byAuthor: true,
+    emerging: true,
   },
   {
     slug: "backlog",
@@ -59,7 +59,7 @@ export const patterns: PatternEntry[] = [
       "A collaboration pattern that keeps an agent's instructions in a shared backlog, so people and other agents can see them, steer them, or take them over.",
     href: "/design-patterns/backlog",
     section: "collaboration",
-    byAuthor: true,
+    emerging: true,
   },
   {
     slug: "llm-gateway",
@@ -78,6 +78,7 @@ export const patterns: PatternEntry[] = [
       "An integration pattern that represents each model feature as a separate object that can be added to a request.",
     href: "/design-patterns/request-builder",
     section: "integration",
+    emerging: true,
   },
   {
     slug: "skills-over-mcp",
