@@ -23,12 +23,15 @@ export function PatternList() {
       </p>
       {groups.map((group) => (
         <section key={group.section.slug} aria-labelledby={group.section.slug}>
-          <h2
-            id={group.section.slug}
-            className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted"
-          >
-            {group.section.title}
-          </h2>
+          <div className="flex items-center gap-2">
+            <h2
+              id={group.section.slug}
+              className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted"
+            >
+              {group.section.title}
+            </h2>
+            {group.section.emerging ? <EmergingTag /> : null}
+          </div>
           <dl className="mt-4 flex flex-col gap-3">
             {group.entries.map((entry) => (
               <div key={entry.slug} className="text-[15px] leading-relaxed">

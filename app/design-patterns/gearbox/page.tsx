@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { CodeBlock } from "@/components/code-block";
-import { EmergingTag } from "@/components/emerging-tag";
 import { JsonLd } from "@/components/json-ld";
 import { NewsletterSignup } from "@/components/newsletter-signup";
 import { SiteFooter } from "@/components/site-footer";
@@ -170,7 +169,6 @@ export default function GearboxPage() {
         <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
           {TITLE}
         </h1>
-        <EmergingTag className="mt-4" />
         <p className="mt-6 text-[13px] text-muted italic">
           An operational pattern for changing how an agent loop advances
           while it is running.
