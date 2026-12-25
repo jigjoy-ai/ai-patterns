@@ -10,25 +10,25 @@ import { patterns } from "@/data/patterns";
 import { site } from "@/lib/site";
 import { FavoriteQuote } from "@/components/favorite-quote";
 
-const entry = patterns.find((item) => item.slug === "capability")!;
+const entry = patterns.find((item) => item.slug === "request-builder")!;
 const TITLE = entry.name;
 const DESCRIPTION = entry.summary;
 const canonical = entry.href;
 
 const textLink =
   "text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink";
-const thumbnailUrl = "/design-patterns/capability/thumbnail.png";
+const thumbnailUrl = "/design-patterns/request-builder/thumbnail.png";
 const thumbnailAlt =
   "Reasoning effort, prompt caching, and a new feature are separate capabilities that a request builder combines into one request.";
-const imageUrl = "/design-patterns/capability/class-diagram.png";
+const imageUrl = "/design-patterns/request-builder/class-diagram.png";
 const imageAlt =
-  "Class diagram of the Capability Builder pattern. RequestBuilder composes any number of Capability objects and builds an AnthropicRequest. ReasoningEffort, PromptCaching, and WithoutThinking implement Capability.";
+  "Class diagram of the Request Builder pattern. RequestBuilder composes any number of Capability objects and builds an AnthropicRequest. ReasoningEffort, PromptCaching, and WithoutThinking implement Capability.";
 
 export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
   description: DESCRIPTION,
   keywords: [
-    "Capability Builder pattern",
+    "Request Builder pattern",
     "model capabilities",
     "LLM request builder",
     "specification pattern",
@@ -93,7 +93,7 @@ function SectionHeading({
   );
 }
 
-export default function CapabilityPage() {
+export default function RequestBuilderPage() {
   return (
     <>
       <JsonLd
@@ -481,7 +481,7 @@ class WithoutThinking implements Capability<AnthropicRequest> {
           </p>
           <p className="mt-4">
             Prefer LLM Gateway when a uniform interface matters most. Prefer
-            Capability Builder when early access to model features does.
+            Request Builder when early access to model features does.
           </p>
 
           <SectionHeading id="related-patterns">
