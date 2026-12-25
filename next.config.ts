@@ -67,7 +67,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/a-pattern-language-for-ai-agents",
-        destination: "/design-patterns",
+        destination: "/patterns",
         permanent: true,
       },
       {
@@ -76,13 +76,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/patterns",
-        destination: "/design-patterns",
+        source: "/design-patterns",
+        destination: "/patterns",
         permanent: true,
       },
       {
-        source: "/patterns/:path*",
-        destination: "/design-patterns/:path*",
+        source: "/patterns/:path+",
+        destination: "/design-patterns/:path+",
         permanent: true,
       },
     ];
