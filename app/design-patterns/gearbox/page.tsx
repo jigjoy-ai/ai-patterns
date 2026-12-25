@@ -170,7 +170,7 @@ export default function GearboxPage() {
           {TITLE}
         </h1>
         <p className="mt-6 text-[13px] text-muted italic">
-          An operational pattern for changing how an agent loop advances
+          An operational design pattern for changing how an agent loop advances
           while it is running.
         </p>
 

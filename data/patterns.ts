@@ -48,7 +48,7 @@ export const patterns: PatternEntry[] = [
     name: "Gearbox",
     seoTitle: "Gearbox",
     summary:
-      "An operational pattern for changing how an agent loop advances while it is running.",
+      "An operational design pattern for changing how an agent loop advances while it is running.",
     href: "/design-patterns/gearbox",
     section: "operations",
   },
