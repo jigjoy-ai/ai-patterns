@@ -77,7 +77,7 @@ export default function Home() {
           <p className="mt-3 text-[13px] text-muted italic">
             A growing collection of{" "}
             <Link
-              href="/design-patterns"
+              href="/patterns"
               className="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
             >
               design patterns

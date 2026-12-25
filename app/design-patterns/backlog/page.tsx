@@ -160,14 +160,14 @@ export default function BacklogPage() {
             url: site.author.url,
           },
           image: `${site.url}${ogImageUrl}`,
-          isPartOf: `${site.url}/design-patterns`,
+          isPartOf: `${site.url}/patterns`,
         }}
       />
       <article>
         <Breadcrumb
           items={[
             { label: "Homepage", href: "/" },
-            { label: "Design Patterns", href: "/design-patterns" },
+            { label: "Patterns", href: "/patterns" },
             { label: TITLE, href: canonical },
           ]}
         />
@@ -469,7 +469,7 @@ loop.done.at(-1) // the edit_file call, with its result`}
         </div>
 
         <p className="mt-16">
-          <Link href="/design-patterns" className={`text-[15px] ${textLink}`}>
+          <Link href="/patterns" className={`text-[15px] ${textLink}`}>
             Back to patterns
           </Link>
         </p>

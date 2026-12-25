@@ -155,14 +155,14 @@ export default function SkillsOverMcpPage() {
             url: site.author.url,
           },
           image: `${site.url}${thumbnailUrl}`,
-          isPartOf: `${site.url}/design-patterns`,
+          isPartOf: `${site.url}/patterns`,
         }}
       />
       <article>
         <Breadcrumb
           items={[
             { label: "Homepage", href: "/" },
-            { label: "Design Patterns", href: "/design-patterns" },
+            { label: "Patterns", href: "/patterns" },
             { label: TITLE, href: canonical },
           ]}
         />
@@ -525,7 +525,7 @@ export default function SkillsOverMcpPage() {
         </div>
 
         <p className="mt-16">
-          <Link href="/design-patterns" className={`text-[15px] ${textLink}`}>
+          <Link href="/patterns" className={`text-[15px] ${textLink}`}>
             Back to patterns
           </Link>
         </p>

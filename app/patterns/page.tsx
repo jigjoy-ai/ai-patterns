@@ -12,7 +12,7 @@ const SEO_TITLE = "Design Patterns for AI Agents";
 const SEO_DESCRIPTION =
   "A growing collection of design patterns for AI agents, part of A Pattern Language for AI Agents.";
 const DESCRIPTION = "A growing collection of design patterns for AI agents.";
-const canonical = "/design-patterns";
+const canonical = "/patterns";
 
 export const metadata: Metadata = {
   title: { absolute: SEO_TITLE },
@@ -82,8 +82,8 @@ export default function PatternsPage() {
           items={[
             { label: "Homepage", href: "/" },
             {
-              label: "Design Patterns",
-              href: "/design-patterns",
+              label: "Patterns",
+              href: "/patterns",
             },
           ]}
         />

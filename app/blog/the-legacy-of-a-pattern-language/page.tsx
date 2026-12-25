@@ -1871,7 +1871,7 @@ export default function TheBriefHistoryOfSoftwareArchitecture() {
               </a>
             </li>
             <li>
-              <Link href="/design-patterns" className={textLink}>
+              <Link href="/patterns" className={textLink}>
                 Design Patterns — Miodrag Vilotijević
               </Link>
             </li>

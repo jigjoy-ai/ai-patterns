@@ -14,7 +14,7 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 
 ## Design Patterns
 
-[Browse all patterns →](https://www.aipatterns.io/design-patterns)
+[Browse all patterns →](https://www.aipatterns.io/patterns)
 
 | Pattern | Type | Summary |
 | --- | --- | --- |
