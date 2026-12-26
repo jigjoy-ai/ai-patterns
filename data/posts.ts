@@ -105,7 +105,7 @@ export const posts: Post[] = [
     title: "Domain Distillation: Rethinking AI Agent Architecture",
     href: "/blog/domain-distillation",
     description:
-      "How we went from a monolithic multi-agent runtime to an interruptible agent harness and a network connecting AI agents across machines.",
+      "How we went from a monolithic multi-agent runtime to an Agent Processor and a network connecting AI agents across machines.",
     image: "/blog/domain-distillation/thumbnail-og.png",
     imageAlt:
       "A dense monolith of many concepts distilled into two clean domains, each keeping one essential concept",

@@ -526,7 +526,8 @@ export default function DomainDistillation() {
           </p>
 
           <p className="mt-4">
-            <span className="text-ink">Mozaik Processor</span> is an interruptible agent harness. It
+            <span className="text-ink">Mozaik Processor</span> is an Agent Processor
+            for controlling, executing, and recovering AI agent loops. It
             provides the abstractions for building agents and controlling
             inference and tool execution through breakpoints.
           </p>
@@ -551,12 +552,12 @@ export default function DomainDistillation() {
           </p>
 
           <p className="mt-4">
-            An agent doesn&apos;t necessarily need to be built with our harness
+            An agent doesn&apos;t necessarily need to be built with our processor
             to communicate through our network.
           </p>
 
           <p className="mt-4">
-            And an agent built with our harness doesn&apos;t need a distributed
+            And an agent built with our processor doesn&apos;t need a distributed
             network to be useful.
           </p>
 
@@ -740,7 +741,7 @@ export default function DomainDistillation() {
                 rel="noopener noreferrer"
                 className={textLink}
               >
-                Mozaik Processor — An Interruptible Agent Harness
+                Mozaik Processor — An Agent Processor for controlling, executing, and recovering AI agent loops
               </a>
             </li>
             <li>
