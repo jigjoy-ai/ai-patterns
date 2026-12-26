@@ -526,7 +526,7 @@ export default function DomainDistillation() {
           </p>
 
           <p className="mt-4">
-            <span className="text-ink">Mozaik Agent</span> is an interruptible agent harness. It
+            <span className="text-ink">Mozaik Processor</span> is an interruptible agent harness. It
             provides the abstractions for building agents and controlling
             inference and tool execution through breakpoints.
           </p>
@@ -539,7 +539,7 @@ export default function DomainDistillation() {
           <figure className="my-8">
             <Image
               src="/blog/domain-distillation/distilling-the-runtime.png"
-              alt="The original Mozaik runtime, which combined agent execution, communication, and coordination, splits into Mozaik Agent for loops and breakpoints and Mozaik Network for messaging and cross-machine connectivity."
+              alt="The original Mozaik runtime, which combined agent execution, communication, and coordination, splits into Mozaik Processor for loops and breakpoints and Mozaik Network for messaging and cross-machine connectivity."
               width={1680}
               height={686}
               className="h-auto w-full rounded-lg"
@@ -740,7 +740,7 @@ export default function DomainDistillation() {
                 rel="noopener noreferrer"
                 className={textLink}
               >
-                Mozaik Agent — An Interruptible Agent Harness
+                Mozaik Processor — An Interruptible Agent Harness
               </a>
             </li>
             <li>

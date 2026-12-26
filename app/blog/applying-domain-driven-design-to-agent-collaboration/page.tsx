@@ -376,7 +376,7 @@ export default function ApplyingDomainDrivenDesignToAgentCollaboration() {
           <figure className="my-8">
             <Image
               src="/blog/applying-domain-driven-design-to-agent-collaboration/mozaik-runtime.png"
-              alt="The original Mozaik runtime splits into Mozaik Agent for loops and breakpoints and Mozaik Network for messaging across machines"
+              alt="The original Mozaik runtime splits into Mozaik Processor for loops and breakpoints and Mozaik Network for messaging across machines"
               width={1680}
               height={686}
               className="h-auto w-full rounded-lg"
@@ -385,7 +385,7 @@ export default function ApplyingDomainDrivenDesignToAgentCollaboration() {
 
           <p className="mt-4">
             So we decided to enable this and split our runtime into two parts:
-            Mozaik Agent and Mozaik Network. Using it, developers can connect
+            Mozaik Processor and Mozaik Network. Using it, developers can connect
             agents even from different machines and enable them to act together.
           </p>
 

@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     "human in the loop",
     "loop handoff",
     "AI agents",
-    "Mozaik Agent",
+    "Mozaik Processor",
     "design patterns for AI agents",
     "pattern language for AI agents",
   ],
@@ -434,7 +434,7 @@ loop.done.at(-1) // the edit_file call, with its result`}
                 rel="noopener noreferrer"
                 className={textLink}
               >
-                Mozaik Agent
+                Mozaik Processor
               </a>{" "}
               uses both.
             </li>
@@ -461,7 +461,7 @@ loop.done.at(-1) // the edit_file call, with its result`}
               rel="noopener noreferrer"
               className={textLink}
             >
-              Mozaik Agent
+              Mozaik Processor
             </a>{" "}
             models the loop this way. Backlog was first published on this site
             as the Loop Breakpoint pattern.
