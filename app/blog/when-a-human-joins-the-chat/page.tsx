@@ -250,7 +250,7 @@ const SUPERVISED = { type: "conditional", stopAt: { type: "tool", name: "send_re
             <li>When the salesperson clicks Send, or 10 minutes pass, the loop moves one step and shifts back to cruise.</li>
           </ul>
           <p className="mt-4">
-            We run it on <a href="https://github.com/jigjoy-ai/mozaik-agent" target="_blank" rel="noopener noreferrer" className={textLink}>Mozaik</a>, our open-source agent harness.
+            We run it on <a href="https://github.com/jigjoy-ai/mozaik-agent" target="_blank" rel="noopener noreferrer" className={textLink}>Mozaik Processor</a>, an Agent Processor for controlling, executing, and recovering AI agent loops.
           </p>
           <SectionHeading id="next">What&apos;s next</SectionHeading>
           <p className="mt-4">

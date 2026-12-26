@@ -167,7 +167,7 @@ export default function SteerBeforeDontCensorAfter() {
             <span className="text-ink">A rule gate.</span> Same place, but the decision was code, not a model: an inquiry, a handoff or a reply stops at a breakpoint, a few rules decide whether it goes. Neutral on average, because it rarely fired. Where it did, 3.92 became 3.17.
           </p>
           <p className="mt-4">
-            <span className="text-ink">Mozaik DNA with regex behaviors.</span> Then I built it properly on our harness: every step the model proposes is an instruction on the loop, and before it runs, the DNA is checked against it: 15 behaviors. Each one&apos;s activator was a regex over the customer&apos;s words or the draft reply, and could reject the step, rewrite a tool&apos;s input or edit the text. It did exactly what I asked. Replies that broke a rule fell from 11.5% to 2.0%. And where a behavior fired, the score fell from 3.87 to 2.92.
+            <span className="text-ink">Mozaik DNA with regex behaviors.</span> Then I built it properly on our processor: every step the model proposes is an instruction on the loop, and before it runs, the DNA is checked against it: 15 behaviors. Each one&apos;s activator was a regex over the customer&apos;s words or the draft reply, and could reject the step, rewrite a tool&apos;s input or edit the text. It did exactly what I asked. Replies that broke a rule fell from 11.5% to 2.0%. And where a behavior fired, the score fell from 3.87 to 2.92.
           </p>
           <p className="mt-4">
             <span className="text-ink">The same DNA, tightened.</span> Narrower patterns, two behaviors removed. The DNA now fired on only 25 of 459 replies, and those were still worse: 3.64 to 2.96.

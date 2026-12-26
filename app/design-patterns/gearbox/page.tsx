@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     "autonomous agent loop",
     "human in the loop",
     "AI agents",
-    "Mozaik Agent",
+    "Mozaik Processor",
     "design patterns for AI agents",
     "pattern language for AI agents",
   ],
@@ -501,7 +501,7 @@ gearbox.steer(loop, "advance") // "execute"
                 rel="noopener noreferrer"
                 className={textLink}
               >
-                Mozaik Agent
+                Mozaik Processor
               </a>{" "}
               uses both.
             </li>
@@ -550,7 +550,7 @@ gearbox.steer(loop, "advance") // "execute"
               rel="noopener noreferrer"
               className={textLink}
             >
-              Mozaik Agent
+              Mozaik Processor
             </a>{" "}
             and{" "}
             <a
