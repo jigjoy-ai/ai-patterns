@@ -429,7 +429,7 @@ loop.done.at(-1) // the edit_file call, with its result`}
               Builds on the backlog. Backlog holds the instruction in progress,
               and Gearbox decides when it runs. The two work as a pair, and{" "}
               <a
-                href="https://github.com/jigjoy-ai/mozaik-agent"
+                href="https://github.com/jigjoy-ai/mozaik"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={textLink}
@@ -456,7 +456,7 @@ loop.done.at(-1) // the edit_file call, with its result`}
           <SectionHeading id="sources">References</SectionHeading>
           <p className="mt-4">
             <a
-              href="https://github.com/jigjoy-ai/mozaik-agent"
+              href="https://github.com/jigjoy-ai/mozaik"
               target="_blank"
               rel="noopener noreferrer"
               className={textLink}
