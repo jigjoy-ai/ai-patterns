@@ -496,7 +496,7 @@ gearbox.steer(loop, "advance") // "execute"
               place to wait, and Gearbox decides when it runs. The two work as a
               pair, and{" "}
               <a
-                href="https://github.com/jigjoy-ai/mozaik-agent"
+                href="https://github.com/jigjoy-ai/mozaik"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={textLink}
@@ -545,7 +545,7 @@ gearbox.steer(loop, "advance") // "execute"
           <SectionHeading id="sources">References</SectionHeading>
           <p className="mt-4">
             <a
-              href="https://github.com/jigjoy-ai/mozaik-agent"
+              href="https://github.com/jigjoy-ai/mozaik"
               target="_blank"
               rel="noopener noreferrer"
               className={textLink}

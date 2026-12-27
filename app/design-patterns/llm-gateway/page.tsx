@@ -449,7 +449,7 @@ export default function LlmGatewayPage() {
           <p className="mt-4">
             Implementation reference: Mozaik{" "}
             <a
-              href="https://github.com/jigjoy-ai/mozaik/tree/v4.1.0"
+              href="https://github.com/jigjoy-ai/mozaik-network/tree/v4.1.0"
               target="_blank"
               rel="noopener noreferrer"
               className={textLink}

@@ -735,7 +735,7 @@ export default function DomainDistillation() {
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
             <li>
               <a
-                href="https://github.com/jigjoy-ai/mozaik-agent"
+                href="https://github.com/jigjoy-ai/mozaik"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={textLink}
