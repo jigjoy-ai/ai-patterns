@@ -1,5 +1,5 @@
 import { glossary, glossarySections } from "@/data/glossary";
-import { patterns, patternSections } from "@/data/patterns";
+import { patternDomains, patterns, patternTypes } from "@/data/patterns";
 import { getAllPostsByDate } from "@/data/posts";
 
 export type SearchKind = "pattern" | "term" | "article" | "page";
@@ -41,9 +41,9 @@ const items: SearchItem[] = [
     title: entry.name,
     description: entry.summary,
     href: entry.href,
-    label: sectionTitle(patternSections, entry.section),
+    label: sectionTitle(patternTypes, entry.type),
     aliases: `${entry.seoTitle} ${entry.slug}`,
-    text: "",
+    text: sectionTitle(patternDomains, entry.domain),
   })),
   ...glossary.map((entry) => ({
     kind: "term" as const,

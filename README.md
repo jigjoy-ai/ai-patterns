@@ -16,15 +16,15 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 
 [Browse all patterns →](https://www.aipatterns.io/patterns)
 
-| Pattern | Type | Summary |
-| --- | --- | --- |
-| [Checkpoint](https://www.aipatterns.io/design-patterns/loop-checkpoint) | Agent Recovery | Gives AI agents version control over their execution, so they can recover their state. Also known as Loop Checkpoint. |
-| [DNA](https://www.aipatterns.io/design-patterns/dna) | Agent Behavior | Enables an agent to change its behavior at runtime. |
-| [Gearbox](https://www.aipatterns.io/design-patterns/gearbox) | Agent Control | Changes how an agent loop advances while it is running. |
-| [Backlog](https://www.aipatterns.io/design-patterns/backlog) | Agent Collaboration | Keeps an agent's instructions in a shared backlog, so people and other agents can see them, steer them, or take them over. Also known as Loop Backlog. |
-| [LLM Gateway](https://www.aipatterns.io/design-patterns/llm-gateway) | Process Execution | Provides a uniform interface for invoking language models from different providers. |
-| [Request Builder](https://www.aipatterns.io/design-patterns/request-builder) | Process Execution | Represents each model feature as a separate object that can be added to a request. |
-| [Skills over MCP](https://www.aipatterns.io/design-patterns/skills-over-mcp) | Agent Behavior | Publishes agent skills on an MCP server, so agents can discover and load them when needed. |
+| Pattern | Type | Domain | Summary |
+| --- | --- | --- | --- |
+| [Checkpoint](https://www.aipatterns.io/design-patterns/loop-checkpoint) | Behavioral | Agent Recovery | Gives AI agents version control over their execution, so they can recover their state. Also known as Loop Checkpoint. |
+| [DNA](https://www.aipatterns.io/design-patterns/dna) | Behavioral | Agent Behavior | Enables an agent to change its behavior at runtime. |
+| [Gearbox](https://www.aipatterns.io/design-patterns/gearbox) | Behavioral | Agent Control | Changes how an agent loop advances while it is running. |
+| [Backlog](https://www.aipatterns.io/design-patterns/backlog) | Structural | Agent Collaboration | Keeps an agent's instructions in a shared backlog, so people and other agents can see them, steer them, or take them over. Also known as Loop Backlog. |
+| [LLM Gateway](https://www.aipatterns.io/design-patterns/llm-gateway) | Structural | Process Execution | Provides a uniform interface for invoking language models from different providers. |
+| [Request Builder](https://www.aipatterns.io/design-patterns/request-builder) | Creational | Process Execution | Represents each model feature as a separate object that can be added to a request. |
+| [Skills over MCP](https://www.aipatterns.io/design-patterns/skills-over-mcp) | Structural | Agent Behavior | Publishes agent skills on an MCP server, so agents can discover and load them when needed. |
 
 ## Agent Glossary
 

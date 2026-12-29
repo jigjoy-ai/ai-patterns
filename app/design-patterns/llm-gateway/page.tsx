@@ -5,6 +5,7 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { CodeBlock } from "@/components/code-block";
 import { JsonLd } from "@/components/json-ld";
 import { NewsletterSignup } from "@/components/newsletter-signup";
+import { PatternLabels } from "@/components/pattern-labels";
 import { RelatedLinks } from "@/components/related-links";
 import { SiteFooter } from "@/components/site-footer";
 import { patterns } from "@/data/patterns";
@@ -126,6 +127,7 @@ export default function LlmGatewayPage() {
         <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
           {TITLE}
         </h1>
+        <PatternLabels pattern="llm-gateway" />
         <p className="mt-6 text-[13px] text-muted italic">
           {DESCRIPTION}
         </p>

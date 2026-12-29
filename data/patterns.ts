@@ -1,4 +1,4 @@
-export type PatternSection = {
+export type PatternGroup = {
   slug: string;
   title: string;
 };
@@ -9,15 +9,27 @@ export type PatternEntry = {
   seoTitle: string;
   summary: string;
   href: string;
-  section: string;
+  /** What kind of solution it is. */
+  type: "creational" | "structural" | "behavioral";
+  /** Which subdomain of the agent harness it belongs to. */
+  domain: string;
 };
 
-export const patternSections: PatternSection[] = [
+export const patternTypes: PatternGroup[] = [
+  { slug: "creational", title: "Creational" },
+  { slug: "structural", title: "Structural" },
+  { slug: "behavioral", title: "Behavioral" },
+];
+
+/** The subdomains of the agent harness, in the same order as on its page. */
+export const patternDomains: PatternGroup[] = [
   { slug: "agent-control", title: "Agent Control" },
   { slug: "agent-behavior", title: "Agent Behavior" },
+  { slug: "agent-memory", title: "Agent Memory" },
   { slug: "agent-collaboration", title: "Agent Collaboration" },
-  { slug: "agent-recovery", title: "Agent Recovery" },
   { slug: "process-execution", title: "Process Execution" },
+  { slug: "agent-security", title: "Agent Security" },
+  { slug: "agent-recovery", title: "Agent Recovery" },
 ];
 
 export const patterns: PatternEntry[] = [
@@ -26,9 +38,10 @@ export const patterns: PatternEntry[] = [
     name: "Checkpoint",
     seoTitle: "Checkpoint (Loop Checkpoint)",
     summary:
-      "A recovery pattern that gives AI agents version control over their execution.",
+      "A behavioral design pattern that gives AI agents version control over their execution.",
     href: "/design-patterns/loop-checkpoint",
-    section: "agent-recovery",
+    type: "behavioral",
+    domain: "agent-recovery",
   },
   {
     slug: "dna",
@@ -37,51 +50,57 @@ export const patterns: PatternEntry[] = [
     summary:
       "A behavioral design pattern that enables an agent to change its behavior at runtime.",
     href: "/design-patterns/dna",
-    section: "agent-behavior",
+    type: "behavioral",
+    domain: "agent-behavior",
   },
   {
     slug: "gearbox",
     name: "Gearbox",
     seoTitle: "Gearbox",
     summary:
-      "An agent control pattern for changing how an agent loop advances while it is running.",
+      "A behavioral design pattern that changes how an agent loop advances while it is running.",
     href: "/design-patterns/gearbox",
-    section: "agent-control",
+    type: "behavioral",
+    domain: "agent-control",
   },
   {
     slug: "backlog",
     name: "Backlog",
     seoTitle: "Backlog (Loop Backlog)",
     summary:
-      "A collaboration pattern that keeps an agent's instructions in a shared backlog, so people and other agents can see them, steer them, or take them over.",
+      "A structural design pattern that keeps an agent's instructions in a shared backlog, so people and other agents can see them, steer them, or take them over.",
     href: "/design-patterns/backlog",
-    section: "agent-collaboration",
+    type: "structural",
+    domain: "agent-collaboration",
   },
   {
     slug: "llm-gateway",
     name: "LLM Gateway",
     seoTitle: "LLM Gateway Pattern for AI Agents",
     summary:
-      "A process execution pattern that provides a uniform interface for invoking language models from different providers.",
+      "A structural design pattern that provides a uniform interface for invoking language models from different providers.",
     href: "/design-patterns/llm-gateway",
-    section: "process-execution",
+    type: "structural",
+    domain: "process-execution",
   },
   {
     slug: "request-builder",
     name: "Request Builder",
     seoTitle: "Request Builder Pattern for LLM Requests",
     summary:
-      "A process execution pattern that represents each model feature as a separate object that can be added to a request.",
+      "A creational design pattern that represents each model feature as a separate object that can be added to a request.",
     href: "/design-patterns/request-builder",
-    section: "process-execution",
+    type: "creational",
+    domain: "process-execution",
   },
   {
     slug: "skills-over-mcp",
     name: "Skills over MCP",
     seoTitle: "Skills over MCP Pattern for AI Agents",
     summary:
-      "A behavioral design pattern that publishes agent skills on an MCP server, so agents can discover and load them when needed.",
+      "A structural design pattern that publishes agent skills on an MCP server, so agents can discover and load them when needed.",
     href: "/design-patterns/skills-over-mcp",
-    section: "agent-behavior",
+    type: "structural",
+    domain: "agent-behavior",
   },
 ];
