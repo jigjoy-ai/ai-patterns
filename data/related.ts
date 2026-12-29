@@ -54,6 +54,7 @@ const termsByTerm: Record<string, string[]> = {
 const termsByPattern: Record<string, string[]> = {
   gearbox: ["agent", "loop", "harness", "tool-call"],
   backlog: ["agent", "loop", "harness", "tool-call"],
+  process: ["harness", "inference", "tool-call", "programmatic-tool-calling"],
   "loop-checkpoint": ["loop", "tool-call"],
   dna: ["agent", "harness", "skills"],
   "llm-gateway": ["model", "inference"],

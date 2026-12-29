@@ -28,10 +28,10 @@ const inProgressImageAlt =
   "The agent starts working on an instruction. The instruction in progress then runs as an inference or a tool call.";
 const classDiagramUrl = "/design-patterns/backlog/class-diagram.png";
 const classDiagramAlt =
-  "Class diagram of the Backlog pattern. Harness reads and writes Loop and runs Instruction. Loop has inProgress and done, with startWorking(instruction) and finish(result), and contains Instruction. Instruction holds its parameters and result and has run(). Inference and ToolCall extend Instruction.";
+  "Class diagram of the Backlog pattern. Harness reads and writes Loop and starts or rejects Process. Loop has inProgress and done, with startWorking(process) and finish(process), and contains Process. Process holds its instruction and status and has start(), reject(reason) and kill().";
 const sequenceDiagramUrl = "/design-patterns/backlog/sequence-diagram.png";
 const sequenceDiagramAlt =
-  "Sequence diagram of one step. The harness starts working on an instruction. Before anything runs, anyone can read, hold or hand off the instruction in progress. The harness then runs the instruction and finishes it with the result.";
+  "Sequence diagram of one step. The harness starts working on a process. While it is waiting, anyone can read it, reject it or hand it off. The harness then starts the process and, once it is done, finishes it.";
 
 export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
@@ -196,10 +196,7 @@ export default function BacklogPage() {
             Intent
           </SectionHeading>
           <p className="mt-4">
-            Keep the agent&apos;s instructions in a backlog: the one in
-            progress and the ones that are done. The loop becomes data the rest
-            of the system can read, hold or hand off, separate from the code
-            that runs each instruction.
+            Keep the agent&apos;s instructions in a backlog: the ones in progress and the ones that are done. The loop becomes data the rest of the system can read, hold or hand off, separate from the code that runs each instruction.
           </p>
 
           <SectionHeading id="problem">Problem</SectionHeading>
@@ -211,7 +208,7 @@ export default function BacklogPage() {
           <p className="mt-4">
             So there is nothing to point at. A person can&apos;t look at the
             tool call the agent is about to make. Another agent can&apos;t take
-            over halfway. If the process stops, the step the model already
+            over halfway. If the program stops, the step the model already
             chose is gone.
           </p>
           <p className="mt-4">
@@ -224,24 +221,27 @@ export default function BacklogPage() {
           <SectionHeading id="solution">Solution</SectionHeading>
           <p className="mt-4">
             Give the loop a backlog, like a team keeps for its work. The{" "}
-            <span className="text-ink">Loop</span> holds the instruction{" "}
-            <span className="text-ink">in progress</span> and the list of
-            instructions that are <span className="text-ink">done</span>, each
-            with its result.
+            <span className="text-ink">Loop</span> holds what is{" "}
+            <span className="text-ink">in progress</span> and what is{" "}
+            <span className="text-ink">done</span>. Each instruction in it is a{" "}
+            <Link href="/design-patterns/process" className={textLink}>
+              Process
+            </Link>
+            , so it has a status and can be started, rejected or killed.
           </p>
-          <p className="mt-4">Each instruction moves through the backlog:</p>
+          <p className="mt-4">Each process moves through the backlog:</p>
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
             <li>
-              <span className="text-ink">Start working.</span> The instruction
-              becomes the one in progress. Nothing runs yet.
+              <span className="text-ink">Start working.</span> The process
+              is in progress, but still waiting. Nothing runs yet.
             </li>
             <li>
-              <span className="text-ink">Run.</span> The instruction runs
-              itself: an inference calls the model, a tool call calls a tool.
+              <span className="text-ink">Run.</span> Start the process: an
+              inference calls the model, a tool call calls a tool.
             </li>
             <li>
-              <span className="text-ink">Finish.</span> Record the result and
-              move the instruction to done.
+              <span className="text-ink">Finish.</span> When the process
+              has ended, move it to done with its output.
             </li>
           </ul>
           <figure className="my-8">
@@ -254,13 +254,17 @@ export default function BacklogPage() {
             />
           </figure>
           <p className="mt-4">
-            Between starting and running, the instruction in progress just
-            sits there as data. That gap is where loop engineering happens: a
-            person can approve it, another agent can take the loop over, or a{" "}
+            While a process is waiting, it just sits there as data. That gap is
+            where loop engineering happens: a person can approve or reject it,
+            another agent can take the loop over, or a{" "}
             <Link href="/design-patterns/gearbox" className={textLink}>
               Gearbox
             </Link>{" "}
             can decide whether it runs now or waits.
+          </p>
+          <p className="mt-4">
+            More than one process can be in progress. Tests can run in the
+            background while an edit waits for approval.
           </p>
           <p className="mt-4">
             The backlog can grow. A todo list would let the agent keep the
@@ -274,7 +278,7 @@ export default function BacklogPage() {
               src={classDiagramUrl}
               alt={classDiagramAlt}
               width={1680}
-              height={1336}
+              height={1086}
               className="h-auto w-full rounded-lg"
             />
           </figure>
@@ -285,81 +289,56 @@ export default function BacklogPage() {
             rows={[
               [
                 "Loop",
-                "Keeps the backlog: the instruction in progress and the instructions that are done. Allows only one instruction in progress at a time.",
+                "Keeps the backlog: the processes in progress and the processes that are done.",
               ],
               [
-                "Instruction",
-                "One instruction: its parameters and, once it has run, its result. It knows how to run itself through run().",
-              ],
-              [
-                "Inference, ToolCall",
-                "The two kinds of instruction. Inference calls the model and ToolCall calls a tool.",
+                "Process",
+                "One instruction and its status. It can be started, rejected or killed.",
               ],
               [
                 "Harness",
-                "Moves each instruction through start working, run and finish.",
+                "Moves each process through start working, run and finish.",
               ],
             ]}
           />
 
           <SectionHeading id="collaborations">Collaborations</SectionHeading>
           <p className="mt-4">
-            The harness starts working on the next instruction. Until it runs,
-            anyone can read it. When it runs, the harness finishes it with the
-            result.
+            The harness starts working on the next process. Until it runs, anyone
+            can read it or reject it. Once it has ended, the harness finishes
+            it.
           </p>
           <figure className="my-8">
             <Image
               src={sequenceDiagramUrl}
               alt={sequenceDiagramAlt}
               width={1680}
-              height={696}
+              height={697}
               className="h-auto w-full rounded-lg"
             />
           </figure>
 
           <SectionHeading id="implementation">Implementation</SectionHeading>
           <p className="mt-4">
-            An instruction holds its parameters and its result, and knows how
-            to run.
+            The Loop keeps the backlog. Process comes from the{" "}
+            <Link href="/design-patterns/process" className={textLink}>
+              Process
+            </Link>{" "}
+            pattern.
           </p>
           <CodeBlock>
-            {`abstract class Instruction<Params = unknown, Result = unknown> {
-  readonly parameters: Params
-  result?: Result
-
-  constructor(parameters: Params) {
-    this.parameters = parameters
-  }
-
-  abstract run(): Promise<Result>
-}
-
-class Inference extends Instruction<InferenceParams, InferenceResult> {
-  async run() { /* calls the model */ }
-}
-
-class ToolCall extends Instruction<ToolCallParams, ToolCallResult> {
-  async run() { /* calls a tool */ }
-}`}
-          </CodeBlock>
-          <p className="mt-4">The Loop keeps the backlog.</p>
-          <CodeBlock>
             {`class Loop {
-  inProgress?: Instruction
-  done: Instruction[] = []
+  inProgress: Process[] = []
+  done: Process[] = []
 
-  startWorking(instruction: Instruction) {
-    if (this.inProgress) throw new Error("Another instruction is in progress")
-    this.inProgress = instruction
+  startWorking(process: Process) {
+    this.inProgress.push(process)
   }
 
-  finish(result: unknown) {
-    const instruction = this.inProgress
-    if (!instruction) throw new Error("No instruction is in progress")
-    instruction.result = result
-    this.done.push(instruction)
-    this.inProgress = undefined
+  finish(process: Process) {
+    if (!process.endedAt) throw new Error("The process has not ended")
+    this.inProgress = this.inProgress.filter(item => item !== process)
+    this.done.push(process)
   }
 }`}
           </CodeBlock>
@@ -367,22 +346,26 @@ class ToolCall extends Instruction<ToolCallParams, ToolCallResult> {
           <SectionHeading id="example">Example</SectionHeading>
           <p className="mt-4">
             The model asks to edit <InlineCode>config.json</InlineCode>. The
-            harness starts working on that tool call.
+            harness starts working on a process for that tool call.
           </p>
           <CodeBlock>
-            {`const editConfig = new ToolCall({ name: "edit_file", args: { path: "config.json" } })
+            {`const editConfig = new ToolCallProcess(
+  { input: { name: "edit_file", args: { path: "config.json" } } },
+  machine,
+)
 
 loop.startWorking(editConfig)
 
 // Nothing has run yet. Anyone can read it:
-loop.inProgress // the edit_file call`}
+loop.inProgress // [the edit_file process]
+editConfig.status // "waiting"`}
           </CodeBlock>
-          <p className="mt-4">When it is time, the harness runs it and finishes it.</p>
+          <p className="mt-4">When it is time, the harness starts it and then finishes it.</p>
           <CodeBlock>
-            {`const result = await editConfig.run()
+            {`await editConfig.start()
 
-loop.finish(result)
-loop.done.at(-1) // the edit_file call, with its result`}
+loop.finish(editConfig)
+loop.done.at(-1) // the edit_file process, with its output`}
           </CodeBlock>
 
           <SectionHeading id="consequences">Consequences</SectionHeading>
@@ -392,9 +375,9 @@ loop.done.at(-1) // the edit_file call, with its result`}
             backlog without touching the code that calls the model or the tools.
           </p>
           <p className="mt-4">
-            The harness must keep the backlog consistent: one instruction in
-            progress at a time, and a plan for an instruction that started but
-            never finished. If two parties can work on the same Loop, they need
+            The harness must keep the backlog consistent: every process
+            that ends must be finished, and there must be a plan for one that
+            started but never ended. If two parties can work on the same Loop, they need
             to agree on who goes next.
           </p>
 
@@ -402,16 +385,26 @@ loop.done.at(-1) // the edit_file call, with its result`}
           <p className="mt-4">
             Use Backlog when something other than the loop itself needs to see
             or steer it: a person approving instructions, a debugger, another
-            agent taking over, or a process that must resume after a restart. A
+            agent taking over, or an agent that must resume after a restart. A
             short agent that always runs straight through doesn&apos;t need it.
           </p>
 
           <SectionHeading id="related-patterns">Related patterns</SectionHeading>
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
             <li>
+              <span className="text-ink">
+                <Link href="/design-patterns/process" className={textLink}>
+                  Process
+                </Link>
+                .
+              </span>{" "}
+              Gives every instruction a status and the same controls. Backlog
+              keeps the processes of one loop together.
+            </li>
+            <li>
               <span className="text-ink">Human-in-the-Loop (HITL).</span> A
-              person reviews the instruction in progress and approves or changes
-              it before it runs.
+              person reviews a waiting process and approves or rejects it before
+              it runs.
             </li>
             <li>
               <span className="text-ink">Loop Handoff.</span> Another agent or a
@@ -425,8 +418,8 @@ loop.done.at(-1) // the edit_file call, with its result`}
                 </Link>
                 .
               </span>{" "}
-              Builds on the backlog. Backlog holds the instruction in progress,
-              and Gearbox decides when it runs. The two work as a pair, and{" "}
+              Builds on the backlog. Backlog holds the next step, and Gearbox
+              decides when it runs. The two work as a pair, and{" "}
               <a
                 href="https://github.com/jigjoy-ai/mozaik"
                 target="_blank"
