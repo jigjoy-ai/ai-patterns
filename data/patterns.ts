@@ -74,6 +74,16 @@ export const patterns: PatternEntry[] = [
     domain: "agent-collaboration",
   },
   {
+    slug: "process",
+    name: "Process",
+    seoTitle: "Process (Agent Process)",
+    summary:
+      "A structural design pattern that wraps every agent instruction in a process, so inference, tool calls and scripts can be seen, stopped and measured in the same way.",
+    href: "/design-patterns/process",
+    type: "structural",
+    domain: "process-execution",
+  },
+  {
     slug: "llm-gateway",
     name: "LLM Gateway",
     seoTitle: "LLM Gateway Pattern for AI Agents",
