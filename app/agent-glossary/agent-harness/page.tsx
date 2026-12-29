@@ -15,9 +15,44 @@ const DESCRIPTION = entry.seoDescription;
 const canonical = entry.href;
 const thumbnailUrl = `${canonical}/thumbnail-og.png`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
-const imageUrl = "/agent-glossary/agent-harness/agent-harness.png";
+const imageUrl = "/agent-glossary/agent-harness/agent-harness-domains.png";
 const imageAlt =
-  "Diagram of an agent harness: the model sits outside the harness and connects through a gateway to the agent loop at its center. Around the loop are skills, context, memory, sub-agents, tools, hooks, sandbox, verify, traces, and evals.";
+  "Diagram of the agent harness domain. Agent Control, the core domain, is in the center. Around it are seven supporting subdomains: Agent Behavior, Agent Memory, Agent Collaboration, Model Inference, Environment and Execution, Agent Security, and Agent Recovery.";
+
+const subdomains = [
+  {
+    name: "Agent Control",
+    text: "decides what runs next, and whether it runs, waits, or stops.",
+  },
+  {
+    name: "Agent Behavior",
+    text: "shapes how the agent acts, through instructions, tools, and skills.",
+  },
+  {
+    name: "Agent Memory",
+    text: "keeps what the agent learned and finds it again when needed.",
+  },
+  {
+    name: "Agent Collaboration",
+    text: "lets agents and people communicate, share work, and hand it over.",
+  },
+  {
+    name: "Model Inference",
+    text: "connects to LLM providers, chooses the model, and streams its output.",
+  },
+  {
+    name: "Environment and Execution",
+    text: "is where the work runs: a local machine, the cloud, or a sandbox.",
+  },
+  {
+    name: "Agent Security",
+    text: "sets what the agent is allowed to do and access.",
+  },
+  {
+    name: "Agent Recovery",
+    text: "helps the agent continue after something fails.",
+  },
+];
 
 const linkClass =
   "text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink";
@@ -32,7 +67,9 @@ export const metadata: Metadata = {
     "LLM harness",
     "agent loop",
     "agent memory",
-    "tool execution",
+    "agent harness architecture",
+    "agent control",
+    "core domain",
     "AI agents",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
@@ -117,24 +154,27 @@ export default function AgentHarnessPage() {
           </figure>
 
           <p className="mb-6">
-            The model only generates content from the context it receives. The
-            harness is everything around it: it drives the{" "}
-            <Link href="/agent-glossary/agent-loop" className={linkClass}>
-              agent loop
-            </Link>
-            , assembles the{" "}
-            <Link href="/agent-glossary/context" className={linkClass}>
-              context
-            </Link>{" "}
-            for each inference request, and decides what happens with the
-            model&apos;s output.
+            In Domain-Driven Design, a domain is the problem area that software
+            is built for. The agent harness is a domain, and it can be divided
+            into smaller parts, called subdomains:
           </p>
 
+          <ul className="mb-6 list-disc space-y-2 pl-5">
+            {subdomains.map(({ name, text }) => (
+              <li key={name}>
+                <strong className="font-medium text-ink">{name}</strong> {text}
+              </li>
+            ))}
+          </ul>
+
           <p>
-            In other words, the harness handles everything the model cannot do
-            on its own: it runs tools, keeps track of what has happened, and
-            keeps the agent within its limits. The same model can behave very
-            differently depending on the harness that runs it.
+            Agent Control is the core domain because it drives the{" "}
+            <Link href="/agent-glossary/agent-loop" className={linkClass}>
+              agent loop
+            </Link>{" "}
+            and all the other parts meet there. The rest are supporting
+            subdomains: the harness needs them, but they work around the
+            decisions that Agent Control makes.
           </p>
         </div>
 

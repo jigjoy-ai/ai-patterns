@@ -9,22 +9,23 @@ import { glossary } from "@/data/glossary";
 import { site } from "@/lib/site";
 import { FavoriteQuote } from "@/components/favorite-quote";
 
-const entry = glossary.find((item) => item.slug === "code-mode")!;
+const entry = glossary.find((item) => item.slug === "programmatic-tool-calling")!;
 const TITLE = entry.term;
 const DESCRIPTION = entry.seoDescription;
 const canonical = entry.href;
 const thumbnailUrl = `${canonical}/thumbnail-og.png`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
-const imageUrl = "/agent-glossary/code-mode/code-mode.png";
+const imageUrl = "/agent-glossary/programmatic-tool-calling/programmatic-tool-calling.png";
 const imageAlt =
-  "Diagram of Code Mode: the model sends a code execution, the script runs and calls several tools, and one output goes back to the model.";
+  "Diagram of programmatic tool calling: the model sends a code execution, the script runs and calls several tools, and one output goes back to the model.";
 
 export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
   description: DESCRIPTION,
   keywords: [
-    "code mode",
     "programmatic tool calling",
+    "code mode",
+    "what is programmatic tool calling",
     "what is code mode",
     "code mode vs tool calling",
     "code execution",
@@ -71,7 +72,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function CodeModePage() {
+export default function ProgrammaticToolCallingPage() {
   return (
     <>
       <JsonLd
@@ -99,7 +100,7 @@ export default function CodeModePage() {
 
         <div className="mt-10 text-[15px] leading-relaxed text-ink/80">
           <p className="mb-6">
-            Code Mode, or programmatic tool calling, is the process in which a model writes a script that calls tools, instead of asking for each call one by one.
+            Programmatic tool calling, also known as Code Mode, is the process in which a model writes a script that calls tools, instead of asking for each call one by one.
           </p>
 
           <figure className="my-10">
@@ -140,14 +141,14 @@ export default function CodeModePage() {
               className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
             >
               tool calling
-            </Link>, every output goes back to the model before it decides on the next step. In Code Mode, the script does those steps by itself.
+            </Link>, every output goes back to the model before it decides on the next step. In programmatic tool calling, the script does those steps by itself.
           </p>
 
           <p className="mb-6">
             What it brings:
           </p>
 
-          <ul className="list-disc space-y-2 pl-5">
+          <ul className="mb-6 list-disc space-y-2 pl-5">
             <li>
               <strong className="font-medium text-ink">Faster</strong> — the model does more in one go.
             </li>
@@ -156,6 +157,19 @@ export default function CodeModePage() {
             </li>
             <li>
               <strong className="font-medium text-ink">Smaller context</strong> — the model reads the final result, not all the raw data.
+            </li>
+          </ul>
+
+          <p className="mb-6">
+            What it costs:
+          </p>
+
+          <ul className="list-disc space-y-2 pl-5">
+            <li>
+              <strong className="font-medium text-ink">Harder to debug</strong> — one script hides which tool call returned bad data. Log every tool result inside the script.
+            </li>
+            <li>
+              <strong className="font-medium text-ink">Riskier to run</strong> — on your own machine, a generated script can reach your files and credentials. Run it in a sandbox, without raw credentials, and require approval for tools that change data.
             </li>
           </ul>
         </div>
