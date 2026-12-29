@@ -5,6 +5,7 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { CodeBlock } from "@/components/code-block";
 import { JsonLd } from "@/components/json-ld";
 import { NewsletterSignup } from "@/components/newsletter-signup";
+import { RelatedLinks } from "@/components/related-links";
 import { SiteFooter } from "@/components/site-footer";
 import { patterns } from "@/data/patterns";
 import { site } from "@/lib/site";
@@ -567,6 +568,8 @@ gearbox.steer(loop, "advance") // "execute"
             design independently of the framework API.
           </p>
         </div>
+
+        <RelatedLinks pattern="gearbox" />
 
         <p className="mt-16">
           <Link href="/patterns" className={`text-[15px] ${textLink}`}>
