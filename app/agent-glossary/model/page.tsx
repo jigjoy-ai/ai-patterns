@@ -11,7 +11,7 @@ import { FavoriteQuote } from "@/components/favorite-quote";
 
 const entry = glossary.find((item) => item.slug === "model")!;
 const TITLE = entry.term;
-const DESCRIPTION = entry.definition;
+const DESCRIPTION = entry.seoDescription;
 const canonical = entry.href;
 const imageUrl = "/agent-glossary/model/model.png";
 const imageAlt =
@@ -23,12 +23,12 @@ export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
   description: DESCRIPTION,
   keywords: [
-    "model",
+    "AI model",
+    "large language model",
+    "LLM",
+    "what is an LLM",
     "transformer",
-    "tool calling",
-    "reasoning",
     "reasoning effort",
-    "streaming",
     "structured output",
     "input tokens",
     "output tokens",
@@ -81,7 +81,7 @@ export default function ModelPage() {
           "@context": "https://schema.org",
           "@type": "DefinedTerm",
           name: TITLE,
-          description: DESCRIPTION,
+          description: entry.definition,
           url: `${site.url}${canonical}`,
           image: `${site.url}${imageUrl}`,
           inDefinedTermSet: `${site.url}/agent-glossary`,

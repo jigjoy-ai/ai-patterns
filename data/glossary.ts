@@ -8,13 +8,17 @@ export type GlossaryEntry = {
   term: string;
   seoTitle: string;
   definition: string;
+  /** Meta description for search results and link previews. */
+  seoDescription: string;
   href: string;
   section: string;
 };
 
 export const glossarySections: GlossarySection[] = [
+  { slug: "fundamentals", title: "Fundamentals" },
   { slug: "agent-terms", title: "Agent Terms" },
-  { slug: "inference", title: "LLM Fundamentals" },
+  { slug: "context-structure", title: "Context Structure" },
+  { slug: "processes", title: "Processes" },
 ];
 
 export const glossary: GlossaryEntry[] = [
@@ -24,8 +28,10 @@ export const glossary: GlossaryEntry[] = [
     seoTitle: "Context",
     definition:
       "The information available to a model when generating a response.",
+    seoDescription:
+      "What is LLM context? Learn what a model sees when it generates a response, from the system prompt to tool outputs, and how it differs from memory.",
     href: "/agent-glossary/context",
-    section: "inference",
+    section: "context-structure",
   },
   {
     slug: "context-items",
@@ -33,17 +39,21 @@ export const glossary: GlossaryEntry[] = [
     seoTitle: "Context Items",
     definition:
       "The individual pieces of information that make up a model's context.",
+    seoDescription:
+      "The items that make up an LLM's context: system prompt, user prompt, reasoning, tool call, code execution, their outputs, and model answer.",
     href: "/agent-glossary/context-items",
-    section: "inference",
+    section: "context-structure",
   },
   {
     slug: "context-window",
     term: "Context Window",
     seoTitle: "Context Window",
     definition:
-      "The maximum number of tokens a model can process during generation, including input and output.",
+      "The most tokens a model can handle at once, counting both input and output.",
+    seoDescription:
+      "What is a context window? Learn how input and output tokens share one limit, and what happens when an AI agent's context gets too long.",
     href: "/agent-glossary/context-window",
-    section: "inference",
+    section: "context-structure",
   },
   {
     slug: "model",
@@ -51,53 +61,87 @@ export const glossary: GlossaryEntry[] = [
     seoTitle: "Model",
     definition:
       "A trained AI system that generates content from the context it receives.",
+    seoDescription:
+      "What is a model in an AI agent? Learn how an LLM turns context into answers and tool calls, and what reasoning and structured output add.",
     href: "/agent-glossary/model",
-    section: "inference",
+    section: "fundamentals",
   },
   {
     slug: "assistant-message",
-    term: "Assistant Message",
-    seoTitle: "Assistant Message",
+    term: "Model Answer",
+    seoTitle: "Model Answer",
     definition:
-      "A context item containing the model's final response to the user.",
+      "The model's answer to the user.",
+    seoDescription:
+      "What is a model answer, or assistant message? Learn how a model's answer to the user is stored in the context and used again in later requests.",
     href: "/agent-glossary/assistant-message",
-    section: "inference",
+    section: "context-structure",
   },
   {
     slug: "reasoning",
     term: "Reasoning",
     seoTitle: "Reasoning",
     definition:
-      "A capability of reasoning models to work through a problem before producing an answer or requesting a tool call.",
+      "The thinking a model does before it answers or asks for a tool.",
+    seoDescription:
+      "What is LLM reasoning? Learn how reasoning models work through a problem before they answer, and how reasoning effort affects speed and cost.",
     href: "/agent-glossary/reasoning",
-    section: "inference",
+    section: "context-structure",
   },
   {
     slug: "system-prompt",
     term: "System Prompt",
     seoTitle: "System Prompt",
     definition:
-      "Additional context that describes how the agent should behave.",
+      "Instructions that tell the model how to behave.",
+    seoDescription:
+      "What is a system prompt? Learn how instructions tell an AI agent how to behave, and how system messages differ from developer messages.",
     href: "/agent-glossary/system-prompt",
-    section: "inference",
+    section: "context-structure",
   },
   {
     slug: "tool-call",
     term: "Tool Call",
     seoTitle: "Tool Call",
     definition:
-      "A directive issued by a model to execute a function with specific arguments.",
+      "A context item in which the model asks to use a tool.",
+    seoDescription:
+      "What is a tool call? See what an LLM generates when it asks to use a tool: the tool's name, its arguments, and an ID that links to the output.",
     href: "/agent-glossary/tool-call",
-    section: "inference",
+    section: "context-structure",
+  },
+  {
+    slug: "code-execution",
+    term: "Code Execution",
+    seoTitle: "Code Execution",
+    definition:
+      "A context item with a script the model wrote to call tools.",
+    seoDescription:
+      "What is code execution in an LLM's context? See how a model writes one script that calls many tools, instead of making separate tool calls.",
+    href: "/agent-glossary/code-execution",
+    section: "context-structure",
+  },
+  {
+    slug: "code-execution-output",
+    term: "Code Execution Output",
+    seoTitle: "Code Execution Output",
+    definition:
+      "A context item with what the script returned after it ran.",
+    seoDescription:
+      "What is code execution output? Learn how a script returns only its final result to the model and keeps raw tool data out of the context.",
+    href: "/agent-glossary/code-execution-output",
+    section: "context-structure",
   },
   {
     slug: "user-prompt",
     term: "User Prompt",
     seoTitle: "User Prompt",
     definition:
-      "Input provided to a model by a user or an application.",
+      "What a user or an application asks the model.",
+    seoDescription:
+      "What is a user prompt? Learn how a user or an application gives input to an LLM, with an example, and what people mean by the word prompt.",
     href: "/agent-glossary/user-prompt",
-    section: "inference",
+    section: "context-structure",
   },
   {
     slug: "agent",
@@ -105,6 +149,8 @@ export const glossary: GlossaryEntry[] = [
     seoTitle: "Agent",
     definition:
       "An artificial intelligence system that can understand a goal, make decisions, use tools, and take actions to accomplish a task with minimal human intervention.",
+    seoDescription:
+      "What is an AI agent? Learn how a model, tools, and a loop work together to reach a goal with little human help.",
     href: "/agent-glossary/agent",
     section: "agent-terms",
   },
@@ -114,6 +160,8 @@ export const glossary: GlossaryEntry[] = [
     seoTitle: "Agent Loop",
     definition:
       "A repeated cycle of inference, tool execution, and feedback through which an agent works toward a goal.",
+    seoDescription:
+      "What is an agent loop? See how an AI agent repeats inference and tool calls, adds the outputs to its context, and knows when to stop.",
     href: "/agent-glossary/agent-loop",
     section: "agent-terms",
   },
@@ -123,6 +171,8 @@ export const glossary: GlossaryEntry[] = [
     seoTitle: "Agent Harness",
     definition:
       "The software that runs and manages an agent, including its loop, state, memory, and access to tools and skills.",
+    seoDescription:
+      "What is an agent harness? Learn about the software around a model that runs its loop and manages state, memory, tools, and skills.",
     href: "/agent-glossary/agent-harness",
     section: "agent-terms",
   },
@@ -132,6 +182,8 @@ export const glossary: GlossaryEntry[] = [
     seoTitle: "Agent Skills",
     definition:
       "An open format for giving agents specialized knowledge and steps to follow for specific tasks.",
+    seoDescription:
+      "What are Agent Skills? Learn how a SKILL.md file gives AI agents specialized knowledge and steps, loaded only when a task needs them.",
     href: "/agent-glossary/agent-skills",
     section: "agent-terms",
   },
@@ -141,7 +193,53 @@ export const glossary: GlossaryEntry[] = [
     seoTitle: "Model Context Protocol (MCP)",
     definition:
       "An open protocol that lets an agent discover tools, call them, and retrieve additional context from a server.",
+    seoDescription:
+      "What is MCP? Learn how the Model Context Protocol lets AI agents discover tools, call them, and get more context from a server.",
     href: "/agent-glossary/model-context-protocol",
     section: "agent-terms",
+  },
+  {
+    slug: "tool",
+    term: "Tool",
+    seoTitle: "Tool",
+    definition:
+      "A function a model can ask to use, such as searching the web or reading a file.",
+    seoDescription:
+      "What is a tool in an AI agent? Learn how a name, description, and parameters tell a model what a tool does and when to use it.",
+    href: "/agent-glossary/tool",
+    section: "fundamentals",
+  },
+  {
+    slug: "inference",
+    term: "Inference",
+    seoTitle: "Inference",
+    definition:
+      "The process in which a model reads its context and generates a response.",
+    seoDescription:
+      "What is LLM inference? Learn how a model reads its context and generates a response, and how streaming shows that response as it is written.",
+    href: "/agent-glossary/inference",
+    section: "processes",
+  },
+  {
+    slug: "tool-calling",
+    term: "Tool Calling",
+    seoTitle: "Tool Calling",
+    definition:
+      "The process in which a model asks for a tool, the application runs it, and the output goes back to the model.",
+    seoDescription:
+      "What is tool calling? Follow the four steps, from the model's request to the tool's output, and see who actually runs the tool.",
+    href: "/agent-glossary/tool-calling",
+    section: "processes",
+  },
+  {
+    slug: "code-mode",
+    term: "Code Mode",
+    seoTitle: "Code Mode",
+    definition:
+      "The process in which a model writes a script that calls tools, instead of asking for each call one by one.",
+    seoDescription:
+      "What is Code Mode? Learn how programmatic tool calling lets a model write one script that calls many tools, and what it brings to AI agents.",
+    href: "/agent-glossary/code-mode",
+    section: "processes",
   },
 ];

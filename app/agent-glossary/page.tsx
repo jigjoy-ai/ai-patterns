@@ -9,7 +9,7 @@ import { defaultOgImage, site } from "@/lib/site";
 const TITLE = "Agent Glossary";
 const SEO_TITLE = "Agent Glossary: AI Agent Concepts Explained";
 const SEO_DESCRIPTION =
-  "Plain explanations of the concepts behind AI agents: the agent loop, agent harness, context window, tool calls and more.";
+  "AI agent concepts explained in simple words, with diagrams: context, inference, tool calling, Code Mode, agent loop, agent harness, MCP, and more.";
 const DESCRIPTION =
   "A growing collection of concise explanations for the concepts behind AI agents.";
 const canonical = "/agent-glossary";
@@ -20,14 +20,17 @@ export const metadata: Metadata = {
   keywords: [
     "agent glossary",
     "AI agent glossary",
+    "AI agent terms",
+    "LLM glossary",
     "AI agent concepts",
+    "LLM context",
+    "context window",
+    "LLM inference",
+    "tool calling",
+    "code mode",
     "agent loop",
     "agent harness",
-    "context window",
-    "tool call",
-    "system prompt",
-    "model context protocol",
-    "AI agents",
+    "Model Context Protocol",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
   creator: site.author.name,

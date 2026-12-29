@@ -11,11 +11,11 @@ import { FavoriteQuote } from "@/components/favorite-quote";
 
 const entry = glossary.find((item) => item.slug === "assistant-message")!;
 const TITLE = entry.term;
-const DESCRIPTION = entry.definition;
+const DESCRIPTION = entry.seoDescription;
 const canonical = entry.href;
 const imageUrl = "/agent-glossary/assistant-message/assistant-message.png";
 const imageAlt =
-  "Diagram of a model's context with the assistant message highlighted as the final item, after the system prompt, user prompt, reasoning, tool call, tool result, code script, and script result.";
+  "Diagram of a model's context with the model answer highlighted as the final item, after the system prompt, user prompt, reasoning, tool call, tool call output, code execution, and code execution output.";
 const thumbnailUrl = `${canonical}/thumbnail-og.png`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
 
@@ -23,12 +23,12 @@ export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
   description: DESCRIPTION,
   keywords: [
-    "assistant message",
     "model answer",
+    "assistant message",
+    "assistant role",
+    "LLM response",
     "context item",
-    "tool call",
-    "conversation context",
-    "LLM",
+    "conversation history",
     "AI agents",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
@@ -78,7 +78,7 @@ export default function AssistantMessagePage() {
           "@context": "https://schema.org",
           "@type": "DefinedTerm",
           name: TITLE,
-          description: DESCRIPTION,
+          description: entry.definition,
           url: `${site.url}${canonical}`,
           image: `${site.url}${imageUrl}`,
           inDefinedTermSet: `${site.url}/agent-glossary`,
@@ -98,8 +98,8 @@ export default function AssistantMessagePage() {
 
         <div className="mt-10 text-[15px] leading-relaxed text-ink/80">
           <p className="mb-6">
-            An assistant message or{" "}
-            <strong className="font-medium text-ink">model answer</strong> is a
+            A model answer or{" "}
+            <strong className="font-medium text-ink">assistant message</strong> is a
             context item containing the model&apos;s final response to the
             user. It may provide a result, explain something, or ask for
             clarification.

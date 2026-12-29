@@ -11,11 +11,11 @@ import { FavoriteQuote } from "@/components/favorite-quote";
 
 const entry = glossary.find((item) => item.slug === "user-prompt")!;
 const TITLE = entry.term;
-const DESCRIPTION = entry.definition;
+const DESCRIPTION = entry.seoDescription;
 const canonical = entry.href;
 const imageUrl = "/agent-glossary/user-prompt/user-prompt.png";
 const imageAlt =
-  "Diagram of a model's context with the user prompt highlighted among the other context items: system prompt, reasoning, tool call, tool result, code script, script result, and assistant message.";
+  "Diagram of a model's context with the user prompt highlighted among the other context items: system prompt, reasoning, tool call, tool call output, code execution, code execution output, and model answer.";
 const thumbnailUrl = `${canonical}/thumbnail-og.png?v=2`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
 
@@ -24,10 +24,11 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     "user prompt",
+    "what is a user prompt",
+    "user message",
     "prompt",
-    "LLM",
-    "conversation history",
-    "system instructions",
+    "LLM prompt",
+    "system prompt vs user prompt",
     "AI agents",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
@@ -77,7 +78,7 @@ export default function UserPromptPage() {
           "@context": "https://schema.org",
           "@type": "DefinedTerm",
           name: TITLE,
-          description: DESCRIPTION,
+          description: entry.definition,
           url: `${site.url}${canonical}`,
           image: `${site.url}${imageUrl}`,
           inDefinedTermSet: `${site.url}/agent-glossary`,
