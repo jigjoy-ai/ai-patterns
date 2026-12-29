@@ -56,6 +56,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/agent-glossary/streaming-inference",
+        destination: "/agent-glossary/inference#streaming",
+        permanent: true,
+      },
+      {
         source: "/agent-glossary/code-mode",
         destination: "/agent-glossary/programmatic-tool-calling",
         permanent: true,

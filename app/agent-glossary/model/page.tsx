@@ -148,10 +148,10 @@ export default function ModelPage() {
               delivers the tokens of new context items through events, before
               the entire response is complete. Read more about{" "}
               <Link
-                href="/agent-glossary/streaming-inference"
+                href="/agent-glossary/inference#streaming"
                 className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
               >
-                streaming inference
+                streaming
               </Link>
               .
             </li>

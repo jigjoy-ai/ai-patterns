@@ -17,7 +17,7 @@ export const patternSections: PatternSection[] = [
   { slug: "agent-behavior", title: "Agent Behavior" },
   { slug: "agent-collaboration", title: "Agent Collaboration" },
   { slug: "agent-recovery", title: "Agent Recovery" },
-  { slug: "model-inference", title: "Model Inference" },
+  { slug: "process-execution", title: "Process Execution" },
 ];
 
 export const patterns: PatternEntry[] = [
@@ -62,18 +62,18 @@ export const patterns: PatternEntry[] = [
     name: "LLM Gateway",
     seoTitle: "LLM Gateway Pattern for AI Agents",
     summary:
-      "A model inference pattern that provides a uniform interface for invoking language models from different providers.",
+      "A process execution pattern that provides a uniform interface for invoking language models from different providers.",
     href: "/design-patterns/llm-gateway",
-    section: "model-inference",
+    section: "process-execution",
   },
   {
     slug: "request-builder",
     name: "Request Builder",
     seoTitle: "Request Builder Pattern for LLM Requests",
     summary:
-      "A model inference pattern that represents each model feature as a separate object that can be added to a request.",
+      "A process execution pattern that represents each model feature as a separate object that can be added to a request.",
     href: "/design-patterns/request-builder",
-    section: "model-inference",
+    section: "process-execution",
   },
   {
     slug: "skills-over-mcp",

@@ -18,7 +18,7 @@ const thumbnailUrl = `${canonical}/thumbnail-og.png`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
 const imageUrl = "/agent-glossary/harness/agent-harness-domains.png";
 const imageAlt =
-  "Diagram of the agent harness domain. Agent Control, the core domain, is in the center. Around it are seven supporting subdomains: Agent Behavior, Agent Memory, Agent Collaboration, Model Inference, Environment and Execution, Agent Security, and Agent Recovery.";
+  "Diagram of the agent harness domain. Agent Control, the core domain, is in the center. Around it are six supporting subdomains: Agent Behavior, Agent Memory, Agent Collaboration, Process Execution, Agent Security, and Agent Recovery.";
 
 const subdomains = [
   {
@@ -38,12 +38,8 @@ const subdomains = [
     text: "lets agents and people communicate, share work, and hand it over.",
   },
   {
-    name: "Model Inference",
-    text: "connects to LLM providers, chooses the model, and streams its output.",
-  },
-  {
-    name: "Environment and Execution",
-    text: "is where the work runs: a local machine, the cloud, or a sandbox.",
+    name: "Process Execution",
+    text: "does the work: it calls the model, and runs tools and scripts, on a local machine, in the cloud, or in a sandbox.",
   },
   {
     name: "Agent Security",
@@ -149,7 +145,7 @@ export default function AgentHarnessPage() {
               src={imageUrl}
               alt={imageAlt}
               width={1680}
-              height={1120}
+              height={868}
               className="h-auto w-full rounded-lg"
             />
           </figure>
