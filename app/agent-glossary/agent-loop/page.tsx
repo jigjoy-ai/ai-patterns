@@ -99,7 +99,7 @@ export default function AgentLoopPage() {
 
         <div className="mt-10 text-[15px] leading-relaxed text-ink/80">
           <p className="mb-6">
-            An agent loop is a repeated cycle of inference, tool execution, and
+            A loop, or <strong className="font-medium text-ink">agent loop</strong>, is a repeated cycle of inference, tool execution, and
             feedback through which an agent works toward a goal.
           </p>
 

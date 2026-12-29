@@ -16,12 +16,79 @@ export type GlossaryEntry = {
 
 export const glossarySections: GlossarySection[] = [
   { slug: "fundamentals", title: "Fundamentals" },
-  { slug: "agent-terms", title: "Agent Terms" },
   { slug: "context-structure", title: "Context Structure" },
   { slug: "processes", title: "Processes" },
 ];
 
+// Listed in reading order: each section goes from basic terms to the ones that
+// build on them.
 export const glossary: GlossaryEntry[] = [
+  {
+    slug: "model",
+    term: "Model",
+    seoTitle: "Model",
+    definition:
+      "A trained AI system that generates content from the context it receives.",
+    seoDescription:
+      "What is a model in an AI agent? Learn how an LLM turns context into answers and tool calls, and what reasoning and structured output add.",
+    href: "/agent-glossary/model",
+    section: "fundamentals",
+  },
+  {
+    slug: "tool",
+    term: "Tool",
+    seoTitle: "Tool",
+    definition:
+      "A function a model can ask to use, such as searching the web or reading a file.",
+    seoDescription:
+      "What is a tool in an AI agent? Learn how a name, description, and parameters tell a model what a tool does and when to use it.",
+    href: "/agent-glossary/tool",
+    section: "fundamentals",
+  },
+  {
+    slug: "model-context-protocol",
+    term: "Model Context Protocol (MCP)",
+    seoTitle: "Model Context Protocol (MCP)",
+    definition:
+      "An open protocol that lets an agent discover tools, call them, and retrieve additional context from a server.",
+    seoDescription:
+      "What is MCP? Learn how the Model Context Protocol lets AI agents discover tools, call them, and get more context from a server.",
+    href: "/agent-glossary/model-context-protocol",
+    section: "fundamentals",
+  },
+  {
+    slug: "agent-skills",
+    term: "Skills",
+    seoTitle: "Skills (Agent Skills)",
+    definition:
+      "An open format for giving agents specialized knowledge and steps to follow for specific tasks.",
+    seoDescription:
+      "What are skills, or Agent Skills? Learn how a SKILL.md file gives AI agents specialized knowledge and steps, loaded only when a task needs them.",
+    href: "/agent-glossary/agent-skills",
+    section: "fundamentals",
+  },
+  {
+    slug: "agent",
+    term: "Agent",
+    seoTitle: "Agent",
+    definition:
+      "An artificial intelligence system that can understand a goal, make decisions, use tools, and take actions to accomplish a task with minimal human intervention.",
+    seoDescription:
+      "What is an AI agent? Learn how a model, tools, and a loop work together to reach a goal with little human help.",
+    href: "/agent-glossary/agent",
+    section: "fundamentals",
+  },
+  {
+    slug: "agent-harness",
+    term: "Harness",
+    seoTitle: "Harness (Agent Harness)",
+    definition:
+      "The software that runs and manages an agent, including its loop, state, memory, and access to tools and skills.",
+    seoDescription:
+      "What is an agent harness? Learn its subdomains, from memory to security and recovery, and why Agent Control is the core domain.",
+    href: "/agent-glossary/agent-harness",
+    section: "fundamentals",
+  },
   {
     slug: "context",
     term: "Context",
@@ -56,25 +123,25 @@ export const glossary: GlossaryEntry[] = [
     section: "context-structure",
   },
   {
-    slug: "model",
-    term: "Model",
-    seoTitle: "Model",
+    slug: "system-prompt",
+    term: "System Prompt",
+    seoTitle: "System Prompt",
     definition:
-      "A trained AI system that generates content from the context it receives.",
+      "Instructions that tell the model how to behave.",
     seoDescription:
-      "What is a model in an AI agent? Learn how an LLM turns context into answers and tool calls, and what reasoning and structured output add.",
-    href: "/agent-glossary/model",
-    section: "fundamentals",
+      "What is a system prompt? Learn how instructions tell an AI agent how to behave, and how system messages differ from developer messages.",
+    href: "/agent-glossary/system-prompt",
+    section: "context-structure",
   },
   {
-    slug: "assistant-message",
-    term: "Model Answer",
-    seoTitle: "Model Answer",
+    slug: "user-prompt",
+    term: "User Prompt",
+    seoTitle: "User Prompt",
     definition:
-      "The model's answer to the user.",
+      "What a user or an application asks the model.",
     seoDescription:
-      "What is a model answer, or assistant message? Learn how a model's answer to the user is stored in the context and used again in later requests.",
-    href: "/agent-glossary/assistant-message",
+      "What is a user prompt? Learn how a user or an application gives input to an LLM, with an example, and what people mean by the word prompt.",
+    href: "/agent-glossary/user-prompt",
     section: "context-structure",
   },
   {
@@ -86,17 +153,6 @@ export const glossary: GlossaryEntry[] = [
     seoDescription:
       "What is LLM reasoning? Learn how reasoning models work through a problem before they answer, and how reasoning effort affects speed and cost.",
     href: "/agent-glossary/reasoning",
-    section: "context-structure",
-  },
-  {
-    slug: "system-prompt",
-    term: "System Prompt",
-    seoTitle: "System Prompt",
-    definition:
-      "Instructions that tell the model how to behave.",
-    seoDescription:
-      "What is a system prompt? Learn how instructions tell an AI agent how to behave, and how system messages differ from developer messages.",
-    href: "/agent-glossary/system-prompt",
     section: "context-structure",
   },
   {
@@ -133,81 +189,15 @@ export const glossary: GlossaryEntry[] = [
     section: "context-structure",
   },
   {
-    slug: "user-prompt",
-    term: "User Prompt",
-    seoTitle: "User Prompt",
+    slug: "assistant-message",
+    term: "Model Answer",
+    seoTitle: "Model Answer",
     definition:
-      "What a user or an application asks the model.",
+      "The model's answer to the user.",
     seoDescription:
-      "What is a user prompt? Learn how a user or an application gives input to an LLM, with an example, and what people mean by the word prompt.",
-    href: "/agent-glossary/user-prompt",
+      "What is a model answer, or assistant message? Learn how a model's answer to the user is stored in the context and used again in later requests.",
+    href: "/agent-glossary/assistant-message",
     section: "context-structure",
-  },
-  {
-    slug: "agent",
-    term: "Agent",
-    seoTitle: "Agent",
-    definition:
-      "An artificial intelligence system that can understand a goal, make decisions, use tools, and take actions to accomplish a task with minimal human intervention.",
-    seoDescription:
-      "What is an AI agent? Learn how a model, tools, and a loop work together to reach a goal with little human help.",
-    href: "/agent-glossary/agent",
-    section: "agent-terms",
-  },
-  {
-    slug: "agent-loop",
-    term: "Agent Loop",
-    seoTitle: "Agent Loop",
-    definition:
-      "A repeated cycle of inference, tool execution, and feedback through which an agent works toward a goal.",
-    seoDescription:
-      "What is an agent loop? See how an AI agent repeats inference and tool calls, adds the outputs to its context, and knows when to stop.",
-    href: "/agent-glossary/agent-loop",
-    section: "agent-terms",
-  },
-  {
-    slug: "agent-harness",
-    term: "Agent Harness",
-    seoTitle: "Agent Harness",
-    definition:
-      "The software that runs and manages an agent, including its loop, state, memory, and access to tools and skills.",
-    seoDescription:
-      "What is an agent harness? Learn its subdomains, from memory to security and recovery, and why Agent Control is the core domain.",
-    href: "/agent-glossary/agent-harness",
-    section: "agent-terms",
-  },
-  {
-    slug: "agent-skills",
-    term: "Agent Skills",
-    seoTitle: "Agent Skills",
-    definition:
-      "An open format for giving agents specialized knowledge and steps to follow for specific tasks.",
-    seoDescription:
-      "What are Agent Skills? Learn how a SKILL.md file gives AI agents specialized knowledge and steps, loaded only when a task needs them.",
-    href: "/agent-glossary/agent-skills",
-    section: "agent-terms",
-  },
-  {
-    slug: "model-context-protocol",
-    term: "Model Context Protocol (MCP)",
-    seoTitle: "Model Context Protocol (MCP)",
-    definition:
-      "An open protocol that lets an agent discover tools, call them, and retrieve additional context from a server.",
-    seoDescription:
-      "What is MCP? Learn how the Model Context Protocol lets AI agents discover tools, call them, and get more context from a server.",
-    href: "/agent-glossary/model-context-protocol",
-    section: "agent-terms",
-  },
-  {
-    slug: "tool",
-    term: "Tool",
-    seoTitle: "Tool",
-    definition:
-      "A function a model can ask to use, such as searching the web or reading a file.",
-    seoDescription:
-      "What is a tool in an AI agent? Learn how a name, description, and parameters tell a model what a tool does and when to use it.",
-    href: "/agent-glossary/tool",
-    section: "fundamentals",
   },
   {
     slug: "inference",
@@ -240,6 +230,17 @@ export const glossary: GlossaryEntry[] = [
     seoDescription:
       "What is programmatic tool calling, also known as Code Mode? Learn how a model writes one script that calls many tools, its benefits, and its trade-offs.",
     href: "/agent-glossary/programmatic-tool-calling",
+    section: "processes",
+  },
+  {
+    slug: "agent-loop",
+    term: "Loop",
+    seoTitle: "Loop (Agent Loop)",
+    definition:
+      "A repeated cycle of inference, tool execution, and feedback through which an agent works toward a goal.",
+    seoDescription:
+      "What is an agent loop? See how an AI agent repeats inference and tool calls, adds the outputs to its context, and knows when to stop.",
+    href: "/agent-glossary/agent-loop",
     section: "processes",
   },
 ];
