@@ -10,29 +10,27 @@ import { glossary } from "@/data/glossary";
 import { site } from "@/lib/site";
 import { FavoriteQuote } from "@/components/favorite-quote";
 
-const entry = glossary.find((item) => item.slug === "agent-skills")!;
+const entry = glossary.find((item) => item.slug === "loop")!;
 const TITLE = entry.term;
 const DESCRIPTION = entry.seoDescription;
 const canonical = entry.href;
 const thumbnailUrl = `${canonical}/thumbnail-og.png`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
-const imageUrl = "/agent-glossary/agent-skills/agent-skills.png";
+const imageUrl = "/agent-glossary/loop/agent-loop.png";
 const imageAlt =
-  "Diagram of agent skills: skills stored in the filesystem provide instructions and domain knowledge to an agent, in which the LLM calls tools and receives their results.";
-
-const linkClass =
-  "text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink";
+  "Diagram of an agent loop: context preparation leads to model inference, which either returns an agent response when done or requests tool calls. Tool results are appended to the context for the next cycle.";
 
 export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
   description: DESCRIPTION,
   keywords: [
-    "agent skills",
-    "what are agent skills",
-    "SKILL.md",
-    "AI agent skills",
-    "progressive disclosure",
-    "agent harness",
+    "agent loop",
+    "what is an agent loop",
+    "AI agent loop",
+    "agentic loop",
+    "inference",
+    "tool calling",
+    "tool execution",
     "AI agents",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
@@ -74,7 +72,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AgentSkillsPage() {
+export default function AgentLoopPage() {
   return (
     <>
       <JsonLd
@@ -102,8 +100,8 @@ export default function AgentSkillsPage() {
 
         <div className="mt-10 text-[15px] leading-relaxed text-ink/80">
           <p className="mb-6">
-            Skills, or <strong className="font-medium text-ink">Agent Skills</strong>, are an open format for giving agents
-            specialized knowledge and steps to follow for specific tasks.
+            A loop, or <strong className="font-medium text-ink">agent loop</strong>, is a repeated cycle of inference, tool execution, and
+            feedback through which an agent works toward a goal.
           </p>
 
           <figure className="my-10">
@@ -111,41 +109,33 @@ export default function AgentSkillsPage() {
               src={imageUrl}
               alt={imageAlt}
               width={1680}
-              height={720}
+              height={700}
               className="h-auto w-full rounded-lg"
             />
           </figure>
 
           <p className="mb-6">
-            A skill is a folder with a <code>SKILL.md</code> file at its root.
-            The file starts with a short name and description, followed by
-            instructions written in plain language. The folder can also hold
-            scripts, templates, and reference documents the agent may need
-            while doing the task.
+            Each cycle starts with an inference request. The model consumes the
+            provided context and produces an answer or requests tool execution
+            through tool calls.
           </p>
 
           <p className="mb-6">
-            Skills are loaded progressively. The{" "}
-            <Link href="/agent-glossary/agent-harness" className={linkClass}>
-              agent harness
-            </Link>{" "}
-            adds only each skill&apos;s name and description to the{" "}
-            <Link href="/agent-glossary/context" className={linkClass}>
-              context
-            </Link>
-            . When a task matches a description, the full instructions are
-            read, and supporting files are opened only when they are needed.
-            This keeps the context small while many skills stay available.
+            When tools are called, the application executes them and adds their
+            outputs to the context alongside the corresponding tool calls. This
+            feedback becomes available to the model in the next inference
+            request, allowing it to use the results and decide what to do next.
           </p>
 
           <p>
-            Because the format is open, the same skill can be shared across
-            different agents and harnesses, packaging expertise once instead
-            of repeating it in every prompt.
+            The cycle continues until the model produces an answer without
+            further tool calls, or the application stops or pauses
+            execution—for example, when a limit is reached or human input is
+            required.
           </p>
         </div>
 
-        <RelatedLinks term="agent-skills" />
+        <RelatedLinks term="loop" />
 
         <p className="mt-16">
           <Link

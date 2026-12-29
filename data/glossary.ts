@@ -57,14 +57,14 @@ export const glossary: GlossaryEntry[] = [
     section: "fundamentals",
   },
   {
-    slug: "agent-skills",
+    slug: "skills",
     term: "Skills",
     seoTitle: "Skills (Agent Skills)",
     definition:
       "An open format for giving agents specialized knowledge and steps to follow for specific tasks.",
     seoDescription:
       "What are skills, or Agent Skills? Learn how a SKILL.md file gives AI agents specialized knowledge and steps, loaded only when a task needs them.",
-    href: "/agent-glossary/agent-skills",
+    href: "/agent-glossary/skills",
     section: "fundamentals",
   },
   {
@@ -79,14 +79,14 @@ export const glossary: GlossaryEntry[] = [
     section: "fundamentals",
   },
   {
-    slug: "agent-harness",
+    slug: "harness",
     term: "Harness",
     seoTitle: "Harness (Agent Harness)",
     definition:
       "The software that runs and manages an agent, including its loop, state, memory, and access to tools and skills.",
     seoDescription:
       "What is an agent harness? Learn its subdomains, from memory to security and recovery, and why Agent Control is the core domain.",
-    href: "/agent-glossary/agent-harness",
+    href: "/agent-glossary/harness",
     section: "fundamentals",
   },
   {
@@ -233,14 +233,14 @@ export const glossary: GlossaryEntry[] = [
     section: "processes",
   },
   {
-    slug: "agent-loop",
+    slug: "loop",
     term: "Loop",
     seoTitle: "Loop (Agent Loop)",
     definition:
       "A repeated cycle of inference, tool execution, and feedback through which an agent works toward a goal.",
     seoDescription:
       "What is an agent loop? See how an AI agent repeats inference and tool calls, adds the outputs to its context, and knows when to stop.",
-    href: "/agent-glossary/agent-loop",
+    href: "/agent-glossary/loop",
     section: "processes",
   },
 ];

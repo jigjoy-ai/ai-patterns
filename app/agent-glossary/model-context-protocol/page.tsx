@@ -121,7 +121,7 @@ export default function ModelContextProtocolPage() {
 
           <p className="mb-6">
             MCP separates an agent from the systems it works with. The{" "}
-            <Link href="/agent-glossary/agent-harness" className={linkClass}>
+            <Link href="/agent-glossary/harness" className={linkClass}>
               agent harness
             </Link>{" "}
             acts as a client and connects to one or more MCP servers. Each

@@ -37,9 +37,9 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 | [Model](https://www.aipatterns.io/agent-glossary/model) | A trained AI system that generates content from the context it receives. |
 | [Tool](https://www.aipatterns.io/agent-glossary/tool) | A function a model can ask to use, such as searching the web or reading a file. |
 | [Model Context Protocol (MCP)](https://www.aipatterns.io/agent-glossary/model-context-protocol) | An open protocol that lets an agent discover tools, call them, and retrieve additional context from a server. |
-| [Skills](https://www.aipatterns.io/agent-glossary/agent-skills) | An open format for giving agents specialized knowledge and steps to follow for specific tasks. |
+| [Skills](https://www.aipatterns.io/agent-glossary/skills) | An open format for giving agents specialized knowledge and steps to follow for specific tasks. |
 | [Agent](https://www.aipatterns.io/agent-glossary/agent) | An artificial intelligence system that can understand a goal, make decisions, use tools, and take actions to accomplish a task with minimal human intervention. |
-| [Harness](https://www.aipatterns.io/agent-glossary/agent-harness) | The software that runs and manages an agent, including its loop, state, memory, and access to tools and skills. |
+| [Harness](https://www.aipatterns.io/agent-glossary/harness) | The software that runs and manages an agent, including its loop, state, memory, and access to tools and skills. |
 
 ### Context Structure
 
@@ -63,7 +63,7 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 | [Inference](https://www.aipatterns.io/agent-glossary/inference) | The process in which a model reads its context and generates a response. |
 | [Tool Calling](https://www.aipatterns.io/agent-glossary/tool-calling) | The process in which a model asks for a tool, the application runs it, and the output goes back to the model. |
 | [Programmatic Tool Calling](https://www.aipatterns.io/agent-glossary/programmatic-tool-calling) | The process in which a model writes a script that calls tools, instead of asking for each call one by one. |
-| [Loop](https://www.aipatterns.io/agent-glossary/agent-loop) | A repeated cycle of inference, tool execution, and feedback through which an agent works toward a goal. |
+| [Loop](https://www.aipatterns.io/agent-glossary/loop) | A repeated cycle of inference, tool execution, and feedback through which an agent works toward a goal. |
 
 ## About us
 
