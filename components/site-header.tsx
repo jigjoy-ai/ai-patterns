@@ -4,7 +4,7 @@ import { SiteSearch } from "@/components/site-search";
 
 const links = [
   { href: "/patterns", label: "Patterns" },
-  { href: "/agent-glossary", label: "Agent Glossary" },
+  { href: "/agent-glossary", label: "Glossary" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About us" },
 ];
