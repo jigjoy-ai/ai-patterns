@@ -15,7 +15,7 @@ const DESCRIPTION = entry.definition;
 const canonical = entry.href;
 const imageUrl = "/agent-glossary/assistant-message/assistant-message.png";
 const imageAlt =
-  "Diagram of a model's context with the assistant message highlighted as the final item, after the system prompt, user prompt, reasoning, tool call, and tool result.";
+  "Diagram of a model's context with the assistant message highlighted as the final item, after the system prompt, user prompt, reasoning, tool call, tool result, code script, and script result.";
 const thumbnailUrl = `${canonical}/thumbnail-og.png`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
 

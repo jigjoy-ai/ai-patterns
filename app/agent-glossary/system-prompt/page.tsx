@@ -15,7 +15,7 @@ const DESCRIPTION = entry.definition;
 const canonical = entry.href;
 const imageUrl = "/agent-glossary/system-prompt/system-prompt.png";
 const imageAlt =
-  "Diagram of a model's context with the system prompt highlighted among the other context items: user prompt, reasoning, tool call, tool result, and assistant message.";
+  "Diagram of a model's context with the system prompt highlighted among the other context items: user prompt, reasoning, tool call, tool result, code script, script result, and assistant message.";
 const thumbnailUrl = `${canonical}/thumbnail-og.png`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
 
