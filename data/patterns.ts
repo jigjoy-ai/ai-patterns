@@ -1,7 +1,6 @@
 export type PatternSection = {
   slug: string;
   title: string;
-  emerging?: boolean;
 };
 
 export type PatternEntry = {
@@ -11,15 +10,14 @@ export type PatternEntry = {
   summary: string;
   href: string;
   section: string;
-  emerging?: boolean;
 };
 
 export const patternSections: PatternSection[] = [
-  { slug: "operations", title: "Operations", emerging: true },
-  { slug: "behavior", title: "Behavior" },
-  { slug: "collaboration", title: "Collaboration" },
-  { slug: "recovery", title: "Recovery" },
-  { slug: "integration", title: "Integration" },
+  { slug: "agent-control", title: "Agent Control" },
+  { slug: "agent-behavior", title: "Agent Behavior" },
+  { slug: "agent-collaboration", title: "Agent Collaboration" },
+  { slug: "agent-recovery", title: "Agent Recovery" },
+  { slug: "model-inference", title: "Model Inference" },
 ];
 
 export const patterns: PatternEntry[] = [
@@ -30,8 +28,7 @@ export const patterns: PatternEntry[] = [
     summary:
       "A recovery pattern that gives AI agents version control over their execution.",
     href: "/design-patterns/loop-checkpoint",
-    section: "recovery",
-    emerging: true,
+    section: "agent-recovery",
   },
   {
     slug: "dna",
@@ -40,17 +37,16 @@ export const patterns: PatternEntry[] = [
     summary:
       "A behavioral design pattern that enables an agent to change its behavior at runtime.",
     href: "/design-patterns/dna",
-    section: "behavior",
-    emerging: true,
+    section: "agent-behavior",
   },
   {
     slug: "gearbox",
     name: "Gearbox",
     seoTitle: "Gearbox",
     summary:
-      "An operational design pattern for changing how an agent loop advances while it is running.",
+      "An agent control pattern for changing how an agent loop advances while it is running.",
     href: "/design-patterns/gearbox",
-    section: "operations",
+    section: "agent-control",
   },
   {
     slug: "backlog",
@@ -59,35 +55,33 @@ export const patterns: PatternEntry[] = [
     summary:
       "A collaboration pattern that keeps an agent's instructions in a shared backlog, so people and other agents can see them, steer them, or take them over.",
     href: "/design-patterns/backlog",
-    section: "collaboration",
-    emerging: true,
+    section: "agent-collaboration",
   },
   {
     slug: "llm-gateway",
     name: "LLM Gateway",
     seoTitle: "LLM Gateway Pattern for AI Agents",
     summary:
-      "An integration pattern that provides a uniform interface for invoking language models from different providers.",
+      "A model inference pattern that provides a uniform interface for invoking language models from different providers.",
     href: "/design-patterns/llm-gateway",
-    section: "integration",
+    section: "model-inference",
   },
   {
     slug: "request-builder",
     name: "Request Builder",
     seoTitle: "Request Builder Pattern for LLM Requests",
     summary:
-      "An integration pattern that represents each model feature as a separate object that can be added to a request.",
+      "A model inference pattern that represents each model feature as a separate object that can be added to a request.",
     href: "/design-patterns/request-builder",
-    section: "integration",
-    emerging: true,
+    section: "model-inference",
   },
   {
     slug: "skills-over-mcp",
     name: "Skills over MCP",
     seoTitle: "Skills over MCP Pattern for AI Agents",
     summary:
-      "An integration pattern that publishes agent skills on an MCP server, so agents can discover and load them when needed.",
+      "A behavioral design pattern that publishes agent skills on an MCP server, so agents can discover and load them when needed.",
     href: "/design-patterns/skills-over-mcp",
-    section: "integration",
+    section: "agent-behavior",
   },
 ];

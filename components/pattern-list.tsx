@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { EmergingTag } from "@/components/emerging-tag";
 import { patterns, patternSections } from "@/data/patterns";
 
 export function PatternList() {
@@ -18,20 +17,14 @@ export function PatternList() {
 
   return (
     <div className="mt-10 flex flex-col gap-10">
-      <p className="text-[13px] text-muted">
-        <EmergingTag /> — looking for its form
-      </p>
       {groups.map((group) => (
         <section key={group.section.slug} aria-labelledby={group.section.slug}>
-          <div className="flex items-center gap-2">
-            <h2
-              id={group.section.slug}
-              className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted"
-            >
-              {group.section.title}
-            </h2>
-            {group.section.emerging ? <EmergingTag /> : null}
-          </div>
+          <h2
+            id={group.section.slug}
+            className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted"
+          >
+            {group.section.title}
+          </h2>
           <dl className="mt-4 flex flex-col gap-3">
             {group.entries.map((entry) => (
               <div key={entry.slug} className="text-[15px] leading-relaxed">
@@ -42,7 +35,6 @@ export function PatternList() {
                   >
                     {entry.name}
                   </Link>
-                  {entry.emerging ? <EmergingTag className="ml-2" /> : null}
                 </dt>
                 <dd className="inline text-muted"> — {entry.summary}</dd>
               </div>
