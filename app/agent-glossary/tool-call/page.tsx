@@ -11,27 +11,26 @@ import { FavoriteQuote } from "@/components/favorite-quote";
 
 const entry = glossary.find((item) => item.slug === "tool-call")!;
 const TITLE = entry.term;
-const DESCRIPTION = entry.definition;
+const DESCRIPTION = entry.seoDescription;
 const canonical = entry.href;
 const thumbnailUrl = `${canonical}/thumbnail-og.png`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
 const imageUrl = "/agent-glossary/tool-call/tool-call.png";
 const imageAlt =
-  "Diagram of a tool call: the client sends an inference request to the LLM, and the LLM returns a tool call directive to the client.";
+  "Diagram of a tool call: the model generates a tool call with a name, get_weather, the argument city: Belgrade, and an ID, call_1.";
 
 export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
   description: DESCRIPTION,
   keywords: [
     "tool call",
+    "what is a tool call",
     "function call",
-    "tool definitions",
     "tool call output",
-    "function call output",
-    "agent autonomy",
+    "tool call arguments",
+    "tool call ID",
+    "context item",
     "AI agents",
-    "LLM",
-    "agent glossary",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
   creator: site.author.name,
@@ -80,7 +79,7 @@ export default function ToolCallPage() {
           "@context": "https://schema.org",
           "@type": "DefinedTerm",
           name: TITLE,
-          description: DESCRIPTION,
+          description: entry.definition,
           url: `${site.url}${canonical}`,
           image: `${site.url}${imageUrl}`,
           inDefinedTermSet: `${site.url}/agent-glossary`,
@@ -100,9 +99,7 @@ export default function ToolCallPage() {
 
         <div className="mt-10 text-[15px] leading-relaxed text-ink/80">
           <p className="mb-6">
-            A tool call or function call is a directive issued by a large
-            language model to execute a function with specific arguments, to
-            obtain information or perform an action.
+            A tool call is a context item in which the model asks to use a tool. It is also called a function call.
           </p>
 
           <figure className="my-10">
@@ -110,42 +107,47 @@ export default function ToolCallPage() {
               src={imageUrl}
               alt={imageAlt}
               width={1680}
-              height={532}
+              height={560}
               className="h-auto w-full rounded-lg"
             />
           </figure>
 
           <p className="mb-6">
-            The developer tells the model which functions it can request by
-            providing tool definitions. Each definition describes the
-            function&apos;s name, purpose, and parameters, including what each
-            parameter means.
+            A tool call has three parts:
+          </p>
+
+          <ul className="mb-6 list-disc space-y-2 pl-5">
+            <li>
+              <strong className="font-medium text-ink">Name</strong> — which <Link
+              href="/agent-glossary/tool"
+              className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
+            >
+              tool
+            </Link> to use.
+            </li>
+            <li>
+              <strong className="font-medium text-ink">Arguments</strong> — the information the tool needs, such as the name of a city.
+            </li>
+            <li>
+              <strong className="font-medium text-ink">ID</strong> — a label that connects the call with its output.
+            </li>
+          </ul>
+
+          <p className="mb-6">
+            A tool call is only a request. Nothing happens until the tool is run.
           </p>
 
           <p className="mb-6">
-            The model returns the function name, concrete arguments, and a call
-            ID identifying the call.
-          </p>
-
-          <p className="mb-6">
-            The client executes the tool locally or remotely. In the next
-            inference request, the developer provides the tool call output item
-            alongside the matching call ID, so the model can connect the result
-            to the original call and continue reasoning, request more tools, or
-            provide a final answer.
-          </p>
-
-          <p className="mb-6">
-            The model may request multiple function calls in one response or
-            across successive requests to complete a task.
+            What the tool returns is added to the context as a <strong className="font-medium text-ink">tool call output</strong>, with the same ID. The model then reads it and decides what to do next.
           </p>
 
           <p>
-            Tool calls are a key step toward{" "}
-            <strong className="font-medium text-ink">agent autonomy</strong>,
-            allowing agents to request actions such as using a computer,
-            browsing the internet, or executing other available functions as
-            needed to complete a task.
+            Read about the whole process in <Link
+              href="/agent-glossary/tool-calling"
+              className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
+            >
+              tool calling
+            </Link>.
           </p>
         </div>
 

@@ -11,7 +11,7 @@ import { FavoriteQuote } from "@/components/favorite-quote";
 
 const entry = glossary.find((item) => item.slug === "reasoning")!;
 const TITLE = entry.term;
-const DESCRIPTION = entry.definition;
+const DESCRIPTION = entry.seoDescription;
 const canonical = entry.href;
 const imageUrl = "/agent-glossary/reasoning/reasoning.png";
 const imageAlt =
@@ -23,12 +23,12 @@ export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
   description: DESCRIPTION,
   keywords: [
-    "reasoning",
+    "LLM reasoning",
     "reasoning models",
-    "reasoning items",
+    "what is LLM reasoning",
     "reasoning effort",
-    "tool call",
-    "LLM",
+    "reasoning tokens",
+    "reasoning items",
     "AI agents",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
@@ -78,7 +78,7 @@ export default function ReasoningPage() {
           "@context": "https://schema.org",
           "@type": "DefinedTerm",
           name: TITLE,
-          description: DESCRIPTION,
+          description: entry.definition,
           url: `${site.url}${canonical}`,
           image: `${site.url}${imageUrl}`,
           inDefinedTermSet: `${site.url}/agent-glossary`,

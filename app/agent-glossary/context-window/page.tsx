@@ -11,7 +11,7 @@ import { FavoriteQuote } from "@/components/favorite-quote";
 
 const entry = glossary.find((item) => item.slug === "context-window")!;
 const TITLE = entry.term;
-const DESCRIPTION = entry.definition;
+const DESCRIPTION = entry.seoDescription;
 const canonical = entry.href;
 const thumbnailUrl = `${canonical}/thumbnail-og.png`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
@@ -24,12 +24,14 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     "context window",
+    "what is a context window",
+    "LLM context window",
+    "context window limit",
     "tokens",
     "input tokens",
     "output tokens",
     "reasoning tokens",
-    "truncate context",
-    "LLM",
+    "context truncation",
     "AI agents",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
@@ -79,7 +81,7 @@ export default function ContextWindowPage() {
           "@context": "https://schema.org",
           "@type": "DefinedTerm",
           name: TITLE,
-          description: DESCRIPTION,
+          description: entry.definition,
           url: `${site.url}${canonical}`,
           inDefinedTermSet: `${site.url}/agent-glossary`,
         }}

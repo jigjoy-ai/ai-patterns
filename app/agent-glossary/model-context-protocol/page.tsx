@@ -11,7 +11,7 @@ import { FavoriteQuote } from "@/components/favorite-quote";
 
 const entry = glossary.find((item) => item.slug === "model-context-protocol")!;
 const TITLE = entry.term;
-const DESCRIPTION = entry.definition;
+const DESCRIPTION = entry.seoDescription;
 const canonical = entry.href;
 const thumbnailUrl = `${canonical}/thumbnail-og.png`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
@@ -29,10 +29,12 @@ export const metadata: Metadata = {
   keywords: [
     "Model Context Protocol",
     "MCP",
+    "what is MCP",
     "MCP server",
-    "tool calls",
+    "MCP tools",
+    "MCP client",
+    "AI agent tools",
     "AI agents",
-    "LLM",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
   creator: site.author.name,
@@ -81,7 +83,7 @@ export default function ModelContextProtocolPage() {
           "@context": "https://schema.org",
           "@type": "DefinedTerm",
           name: TITLE,
-          description: DESCRIPTION,
+          description: entry.definition,
           url: `${site.url}${canonical}`,
           image: `${site.url}${imageUrl}`,
           inDefinedTermSet: `${site.url}/agent-glossary`,

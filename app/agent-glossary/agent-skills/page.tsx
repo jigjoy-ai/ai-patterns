@@ -11,7 +11,7 @@ import { FavoriteQuote } from "@/components/favorite-quote";
 
 const entry = glossary.find((item) => item.slug === "agent-skills")!;
 const TITLE = entry.term;
-const DESCRIPTION = entry.definition;
+const DESCRIPTION = entry.seoDescription;
 const canonical = entry.href;
 const thumbnailUrl = `${canonical}/thumbnail-og.png`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
@@ -27,11 +27,12 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     "agent skills",
+    "what are agent skills",
     "SKILL.md",
+    "AI agent skills",
     "progressive disclosure",
     "agent harness",
     "AI agents",
-    "LLM",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
   creator: site.author.name,
@@ -80,7 +81,7 @@ export default function AgentSkillsPage() {
           "@context": "https://schema.org",
           "@type": "DefinedTerm",
           name: TITLE,
-          description: DESCRIPTION,
+          description: entry.definition,
           url: `${site.url}${canonical}`,
           image: `${site.url}${imageUrl}`,
           inDefinedTermSet: `${site.url}/agent-glossary`,

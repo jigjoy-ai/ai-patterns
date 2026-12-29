@@ -30,6 +30,13 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 
 [Browse the full glossary →](https://www.aipatterns.io/agent-glossary)
 
+### Fundamentals
+
+| Term | Definition |
+| --- | --- |
+| [Model](https://www.aipatterns.io/agent-glossary/model) | A trained AI system that generates content from the context it receives. |
+| [Tool](https://www.aipatterns.io/agent-glossary/tool) | A function a model can ask to use, such as searching the web or reading a file. |
+
 ### Agent Terms
 
 | Term | Definition |
@@ -40,19 +47,28 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 | [Agent Skills](https://www.aipatterns.io/agent-glossary/agent-skills) | An open format for giving agents specialized knowledge and steps to follow for specific tasks. |
 | [Model Context Protocol (MCP)](https://www.aipatterns.io/agent-glossary/model-context-protocol) | An open protocol that lets an agent discover tools, call them, and retrieve additional context from a server. |
 
-### LLM Fundamentals
+### Context Structure
 
 | Term | Definition |
 | --- | --- |
 | [Context](https://www.aipatterns.io/agent-glossary/context) | The information available to a model when generating a response. |
 | [Context Items](https://www.aipatterns.io/agent-glossary/context-items) | The individual pieces of information that make up a model's context. |
-| [Context Window](https://www.aipatterns.io/agent-glossary/context-window) | The maximum number of tokens a model can process during generation, including input and output. |
-| [Model](https://www.aipatterns.io/agent-glossary/model) | A trained AI system that generates content from the context it receives. |
-| [Assistant Message](https://www.aipatterns.io/agent-glossary/assistant-message) | A context item containing the model's final response to the user. |
-| [Reasoning](https://www.aipatterns.io/agent-glossary/reasoning) | A capability of reasoning models to work through a problem before producing an answer or requesting a tool call. |
-| [System Prompt](https://www.aipatterns.io/agent-glossary/system-prompt) | Additional context that describes how the agent should behave. |
-| [Tool Call](https://www.aipatterns.io/agent-glossary/tool-call) | A directive issued by a model to execute a function with specific arguments. |
-| [User Prompt](https://www.aipatterns.io/agent-glossary/user-prompt) | Input provided to a model by a user or an application. |
+| [Context Window](https://www.aipatterns.io/agent-glossary/context-window) | The most tokens a model can handle at once, counting both input and output. |
+| [Model Answer](https://www.aipatterns.io/agent-glossary/assistant-message) | The model's answer to the user. |
+| [Reasoning](https://www.aipatterns.io/agent-glossary/reasoning) | The thinking a model does before it answers or asks for a tool. |
+| [System Prompt](https://www.aipatterns.io/agent-glossary/system-prompt) | Instructions that tell the model how to behave. |
+| [Tool Call](https://www.aipatterns.io/agent-glossary/tool-call) | A context item in which the model asks to use a tool. |
+| [Code Execution](https://www.aipatterns.io/agent-glossary/code-execution) | A context item with a script the model wrote to call tools. |
+| [Code Execution Output](https://www.aipatterns.io/agent-glossary/code-execution-output) | A context item with what the script returned after it ran. |
+| [User Prompt](https://www.aipatterns.io/agent-glossary/user-prompt) | What a user or an application asks the model. |
+
+### Processes
+
+| Term | Definition |
+| --- | --- |
+| [Inference](https://www.aipatterns.io/agent-glossary/inference) | The process in which a model reads its context and generates a response. |
+| [Tool Calling](https://www.aipatterns.io/agent-glossary/tool-calling) | The process in which a model asks for a tool, the application runs it, and the output goes back to the model. |
+| [Code Mode](https://www.aipatterns.io/agent-glossary/code-mode) | The process in which a model writes a script that calls tools, instead of asking for each call one by one. |
 
 ## About us
 

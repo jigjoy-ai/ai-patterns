@@ -11,11 +11,11 @@ import { FavoriteQuote } from "@/components/favorite-quote";
 
 const entry = glossary.find((item) => item.slug === "system-prompt")!;
 const TITLE = entry.term;
-const DESCRIPTION = entry.definition;
+const DESCRIPTION = entry.seoDescription;
 const canonical = entry.href;
 const imageUrl = "/agent-glossary/system-prompt/system-prompt.png";
 const imageAlt =
-  "Diagram of a model's context with the system prompt highlighted among the other context items: user prompt, reasoning, tool call, tool result, code script, script result, and assistant message.";
+  "Diagram of a model's context with the system prompt highlighted among the other context items: user prompt, reasoning, tool call, tool call output, code execution, code execution output, and model answer.";
 const thumbnailUrl = `${canonical}/thumbnail-og.png`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
 
@@ -24,10 +24,11 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     "system prompt",
+    "what is a system prompt",
     "system message",
     "developer message",
-    "agent behavior",
-    "LLM",
+    "agent instructions",
+    "LLM instructions",
     "AI agents",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
@@ -77,7 +78,7 @@ export default function SystemPromptPage() {
           "@context": "https://schema.org",
           "@type": "DefinedTerm",
           name: TITLE,
-          description: DESCRIPTION,
+          description: entry.definition,
           url: `${site.url}${canonical}`,
           image: `${site.url}${imageUrl}`,
           inDefinedTermSet: `${site.url}/agent-glossary`,

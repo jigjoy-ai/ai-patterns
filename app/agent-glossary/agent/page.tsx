@@ -11,7 +11,7 @@ import { FavoriteQuote } from "@/components/favorite-quote";
 
 const entry = glossary.find((item) => item.slug === "agent")!;
 const TITLE = entry.term;
-const DESCRIPTION = entry.definition;
+const DESCRIPTION = entry.seoDescription;
 const canonical = entry.href;
 const imageUrl = "/agent-glossary/agent/agent.png";
 const imageAlt =
@@ -24,12 +24,14 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     "AI agent",
+    "what is an AI agent",
+    "LLM agent",
+    "autonomous agent",
     "agent loop",
     "human-in-the-loop",
-    "handoff",
+    "agent handoff",
     "agent memory",
     "AI agents",
-    "LLM",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
   creator: site.author.name,
@@ -78,7 +80,7 @@ export default function AgentPage() {
           "@context": "https://schema.org",
           "@type": "DefinedTerm",
           name: TITLE,
-          description: DESCRIPTION,
+          description: entry.definition,
           url: `${site.url}${canonical}`,
           image: `${site.url}${imageUrl}`,
           inDefinedTermSet: `${site.url}/agent-glossary`,
