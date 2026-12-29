@@ -32,8 +32,7 @@ const termsByTerm: Record<string, string[]> = {
   ],
   "assistant-message": ["user-prompt", "reasoning", "inference"],
   // Processes
-  inference: ["model", "context", "streaming-inference", "loop"],
-  "streaming-inference": ["inference", "context-items", "assistant-message"],
+  inference: ["model", "context", "reasoning", "loop"],
   "tool-calling": [
     "tool",
     "tool-call",

@@ -22,8 +22,8 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 | [DNA](https://www.aipatterns.io/design-patterns/dna) | Agent Behavior | Enables an agent to change its behavior at runtime. |
 | [Gearbox](https://www.aipatterns.io/design-patterns/gearbox) | Agent Control | Changes how an agent loop advances while it is running. |
 | [Backlog](https://www.aipatterns.io/design-patterns/backlog) | Agent Collaboration | Keeps an agent's instructions in a shared backlog, so people and other agents can see them, steer them, or take them over. Also known as Loop Backlog. |
-| [LLM Gateway](https://www.aipatterns.io/design-patterns/llm-gateway) | Model Inference | Provides a uniform interface for invoking language models from different providers. |
-| [Request Builder](https://www.aipatterns.io/design-patterns/request-builder) | Model Inference | Represents each model feature as a separate object that can be added to a request. |
+| [LLM Gateway](https://www.aipatterns.io/design-patterns/llm-gateway) | Process Execution | Provides a uniform interface for invoking language models from different providers. |
+| [Request Builder](https://www.aipatterns.io/design-patterns/request-builder) | Process Execution | Represents each model feature as a separate object that can be added to a request. |
 | [Skills over MCP](https://www.aipatterns.io/design-patterns/skills-over-mcp) | Agent Behavior | Publishes agent skills on an MCP server, so agents can discover and load them when needed. |
 
 ## Agent Glossary
@@ -61,7 +61,6 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 | Term | Definition |
 | --- | --- |
 | [Inference](https://www.aipatterns.io/agent-glossary/inference) | The process in which a model produces new context items, based on the existing context and the parameters we provide. |
-| [Streaming Inference](https://www.aipatterns.io/agent-glossary/streaming-inference) | The process in which a model streams its response through events, as it generates it. |
 | [Tool Calling](https://www.aipatterns.io/agent-glossary/tool-calling) | The process in which a model asks for a tool, the application runs it, and the output goes back to the model. |
 | [Programmatic Tool Calling](https://www.aipatterns.io/agent-glossary/programmatic-tool-calling) | The process in which a model writes a script that calls tools, instead of asking for each call one by one. |
 | [Loop](https://www.aipatterns.io/agent-glossary/loop) | A repeated cycle of inference, tool execution, and feedback through which an agent works toward a goal. |
