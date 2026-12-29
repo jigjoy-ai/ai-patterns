@@ -249,3 +249,111 @@ img:not(a img, button img, dialog img) {
   border-color: #4d4d57;
   background: #18181c;
 }
+
+/* Site search, modeled on Spotlight in macOS. */
+.site-search {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: min(20dvh, 12rem) 1rem 1rem;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.site-search::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+
+.site-search-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 42rem;
+  max-height: min(100%, 32rem);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 18px;
+  background: rgb(32 32 36 / 0.78);
+  backdrop-filter: blur(40px) saturate(1.6);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 32px 80px -16px rgb(0 0 0 / 0.8);
+}
+
+.site-search[open] .site-search-panel {
+  animation: site-search-in 140ms ease-out;
+}
+
+@keyframes site-search-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.site-search-input {
+  width: 100%;
+  min-width: 0;
+  height: 3.75rem;
+  background: transparent;
+  font-size: 1.375rem;
+  font-weight: 300;
+  color: var(--ink);
+}
+
+.site-search-input::placeholder {
+  color: rgb(255 255 255 / 0.38);
+}
+
+/* The open panel and its text cursor already show where the focus is. */
+.site-search-input:focus-visible {
+  outline: none;
+}
+
+.site-search-results {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+  padding: 0 0.5rem 0.5rem;
+}
+
+.site-search-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 10px;
+  padding: 0.45rem 0.75rem;
+  scroll-margin: 2rem 0 0.5rem;
+}
+
+.site-search-option[aria-selected="true"] {
+  background: rgb(255 255 255 / 0.13);
+}
+
+.site-search-detail {
+  color: #a3a3a0;
+}
+
+.site-search-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.875rem;
+  height: 1.875rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-search[open] .site-search-panel {
+    animation: none;
+  }
+}
