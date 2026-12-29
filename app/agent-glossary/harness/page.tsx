@@ -10,27 +10,67 @@ import { glossary } from "@/data/glossary";
 import { site } from "@/lib/site";
 import { FavoriteQuote } from "@/components/favorite-quote";
 
-const entry = glossary.find((item) => item.slug === "agent-loop")!;
+const entry = glossary.find((item) => item.slug === "harness")!;
 const TITLE = entry.term;
 const DESCRIPTION = entry.seoDescription;
 const canonical = entry.href;
 const thumbnailUrl = `${canonical}/thumbnail-og.png`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
-const imageUrl = "/agent-glossary/agent-loop/agent-loop.png";
+const imageUrl = "/agent-glossary/harness/agent-harness-domains.png";
 const imageAlt =
-  "Diagram of an agent loop: context preparation leads to model inference, which either returns an agent response when done or requests tool calls. Tool results are appended to the context for the next cycle.";
+  "Diagram of the agent harness domain. Agent Control, the core domain, is in the center. Around it are seven supporting subdomains: Agent Behavior, Agent Memory, Agent Collaboration, Model Inference, Environment and Execution, Agent Security, and Agent Recovery.";
+
+const subdomains = [
+  {
+    name: "Agent Control",
+    text: "decides what runs next, and whether it runs, waits, or stops.",
+  },
+  {
+    name: "Agent Behavior",
+    text: "shapes how the agent acts, through instructions, tools, and skills.",
+  },
+  {
+    name: "Agent Memory",
+    text: "keeps what the agent learned and finds it again when needed.",
+  },
+  {
+    name: "Agent Collaboration",
+    text: "lets agents and people communicate, share work, and hand it over.",
+  },
+  {
+    name: "Model Inference",
+    text: "connects to LLM providers, chooses the model, and streams its output.",
+  },
+  {
+    name: "Environment and Execution",
+    text: "is where the work runs: a local machine, the cloud, or a sandbox.",
+  },
+  {
+    name: "Agent Security",
+    text: "sets what the agent is allowed to do and access.",
+  },
+  {
+    name: "Agent Recovery",
+    text: "helps the agent continue after something fails.",
+  },
+];
+
+const linkClass =
+  "text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink";
 
 export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
   description: DESCRIPTION,
   keywords: [
+    "agent harness",
+    "what is an agent harness",
+    "AI agent harness",
+    "LLM harness",
     "agent loop",
-    "what is an agent loop",
-    "AI agent loop",
-    "agentic loop",
-    "inference",
-    "tool calling",
-    "tool execution",
+    "agent memory",
+    "agent harness architecture",
+    "agent control",
+    "core domain",
     "AI agents",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
@@ -72,7 +112,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AgentLoopPage() {
+export default function AgentHarnessPage() {
   return (
     <>
       <JsonLd
@@ -100,8 +140,8 @@ export default function AgentLoopPage() {
 
         <div className="mt-10 text-[15px] leading-relaxed text-ink/80">
           <p className="mb-6">
-            A loop, or <strong className="font-medium text-ink">agent loop</strong>, is a repeated cycle of inference, tool execution, and
-            feedback through which an agent works toward a goal.
+            A harness, or <strong className="font-medium text-ink">agent harness</strong>, is the software that runs and manages an agent,
+            including its loop, state, memory, and access to tools and skills.
           </p>
 
           <figure className="my-10">
@@ -109,33 +149,37 @@ export default function AgentLoopPage() {
               src={imageUrl}
               alt={imageAlt}
               width={1680}
-              height={700}
+              height={1120}
               className="h-auto w-full rounded-lg"
             />
           </figure>
 
           <p className="mb-6">
-            Each cycle starts with an inference request. The model consumes the
-            provided context and produces an answer or requests tool execution
-            through tool calls.
+            In Domain-Driven Design, a domain is the problem area that software
+            is built for. The agent harness is a domain, and it can be divided
+            into smaller parts, called subdomains:
           </p>
 
-          <p className="mb-6">
-            When tools are called, the application executes them and adds their
-            outputs to the context alongside the corresponding tool calls. This
-            feedback becomes available to the model in the next inference
-            request, allowing it to use the results and decide what to do next.
-          </p>
+          <ul className="mb-6 list-disc space-y-2 pl-5">
+            {subdomains.map(({ name, text }) => (
+              <li key={name}>
+                <strong className="font-medium text-ink">{name}</strong> {text}
+              </li>
+            ))}
+          </ul>
 
           <p>
-            The cycle continues until the model produces an answer without
-            further tool calls, or the application stops or pauses
-            execution—for example, when a limit is reached or human input is
-            required.
+            Agent Control is the core domain because it drives the{" "}
+            <Link href="/agent-glossary/loop" className={linkClass}>
+              agent loop
+            </Link>{" "}
+            and all the other parts meet there. The rest are supporting
+            subdomains: the harness needs them, but they work around the
+            decisions that Agent Control makes.
           </p>
         </div>
 
-        <RelatedLinks term="agent-loop" />
+        <RelatedLinks term="harness" />
 
         <p className="mt-16">
           <Link

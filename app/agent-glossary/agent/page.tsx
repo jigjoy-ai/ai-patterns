@@ -120,7 +120,7 @@ export default function AgentPage() {
             The process of making decisions iteratively by getting a response
             repeatedly from the model is called an{" "}
             <Link
-              href="/agent-glossary/agent-loop"
+              href="/agent-glossary/loop"
               className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
             >
               agent loop

@@ -8,15 +8,15 @@ const termsByTerm: Record<string, string[]> = {
   // Fundamentals
   model: ["inference", "reasoning", "context-window"],
   tool: ["tool-call", "tool-calling", "model-context-protocol"],
-  "model-context-protocol": ["tool", "tool-calling", "agent-skills"],
-  "agent-skills": ["agent-harness", "context", "model-context-protocol"],
-  agent: ["model", "tool", "agent-loop", "agent-harness"],
-  "agent-harness": ["agent", "agent-loop", "agent-skills"],
+  "model-context-protocol": ["tool", "tool-calling", "skills"],
+  skills: ["harness", "context", "model-context-protocol"],
+  agent: ["model", "tool", "loop", "harness"],
+  harness: ["agent", "loop", "skills"],
   // Context Structure
   context: ["context-items", "context-window", "inference"],
   "context-items": ["context", "context-window", "inference"],
   "context-window": ["context", "context-items", "programmatic-tool-calling"],
-  "system-prompt": ["user-prompt", "context", "agent-skills"],
+  "system-prompt": ["user-prompt", "context", "skills"],
   "user-prompt": ["system-prompt", "assistant-message", "context"],
   reasoning: ["model", "inference", "assistant-message"],
   "tool-call": ["tool", "tool-calling", "code-execution"],
@@ -32,19 +32,19 @@ const termsByTerm: Record<string, string[]> = {
   ],
   "assistant-message": ["user-prompt", "reasoning", "inference"],
   // Processes
-  inference: ["model", "context", "agent-loop"],
+  inference: ["model", "context", "loop"],
   "tool-calling": [
     "tool",
     "tool-call",
     "programmatic-tool-calling",
-    "agent-loop",
+    "loop",
   ],
   "programmatic-tool-calling": [
     "tool-calling",
     "code-execution",
     "code-execution-output",
   ],
-  "agent-loop": ["inference", "tool-calling", "agent-harness"],
+  loop: ["inference", "tool-calling", "harness"],
 };
 
 /**
@@ -52,13 +52,13 @@ const termsByTerm: Record<string, string[]> = {
  * list the pattern on their own pages.
  */
 const termsByPattern: Record<string, string[]> = {
-  gearbox: ["agent", "agent-loop", "agent-harness", "tool-call"],
-  backlog: ["agent", "agent-loop", "agent-harness", "tool-call"],
-  "loop-checkpoint": ["agent-loop", "tool-call"],
-  dna: ["agent", "agent-harness", "agent-skills"],
+  gearbox: ["agent", "loop", "harness", "tool-call"],
+  backlog: ["agent", "loop", "harness", "tool-call"],
+  "loop-checkpoint": ["loop", "tool-call"],
+  dna: ["agent", "harness", "skills"],
   "llm-gateway": ["model", "inference"],
   "request-builder": ["model", "inference"],
-  "skills-over-mcp": ["agent-skills", "model-context-protocol"],
+  "skills-over-mcp": ["skills", "model-context-protocol"],
 };
 
 // A mistyped slug stops the build instead of leaving a link out.

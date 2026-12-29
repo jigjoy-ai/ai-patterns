@@ -39,6 +39,22 @@ const nextConfig: NextConfig = {
         destination: "/agent-glossary/assistant-message",
         permanent: true,
       },
+      // The path also covers the images inside, such as link preview images.
+      {
+        source: "/agent-glossary/agent-skills/:path*",
+        destination: "/agent-glossary/skills/:path*",
+        permanent: true,
+      },
+      {
+        source: "/agent-glossary/agent-harness/:path*",
+        destination: "/agent-glossary/harness/:path*",
+        permanent: true,
+      },
+      {
+        source: "/agent-glossary/agent-loop/:path*",
+        destination: "/agent-glossary/loop/:path*",
+        permanent: true,
+      },
       {
         source: "/agent-glossary/code-mode",
         destination: "/agent-glossary/programmatic-tool-calling",

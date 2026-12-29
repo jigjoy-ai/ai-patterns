@@ -193,7 +193,7 @@ export default function SkillsOverMcpPage() {
           </p>
           <SectionHeading id="problem">Problem</SectionHeading>
           <p className="mt-4">
-            <Link href="/agent-glossary/agent-skills" className={textLink}>
+            <Link href="/agent-glossary/skills" className={textLink}>
               Agent skills
             </Link>{" "}
             are folders of files. To use a skill, each agent needs its own copy.
