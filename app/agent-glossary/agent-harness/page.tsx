@@ -139,7 +139,7 @@ export default function AgentHarnessPage() {
 
         <div className="mt-10 text-[15px] leading-relaxed text-ink/80">
           <p className="mb-6">
-            An agent harness is the software that runs and manages an agent,
+            A harness, or <strong className="font-medium text-ink">agent harness</strong>, is the software that runs and manages an agent,
             including its loop, state, memory, and access to tools and skills.
           </p>
 

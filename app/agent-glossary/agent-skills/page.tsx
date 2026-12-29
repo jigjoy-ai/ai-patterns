@@ -101,8 +101,8 @@ export default function AgentSkillsPage() {
 
         <div className="mt-10 text-[15px] leading-relaxed text-ink/80">
           <p className="mb-6">
-            Agent Skills is an open format for giving agents specialized
-            knowledge and steps to follow for specific tasks.
+            Skills, or <strong className="font-medium text-ink">Agent Skills</strong>, are an open format for giving agents
+            specialized knowledge and steps to follow for specific tasks.
           </p>
 
           <figure className="my-10">

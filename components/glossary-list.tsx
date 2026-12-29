@@ -5,9 +5,7 @@ export function GlossaryList() {
   const groups = glossarySections
     .map((section) => ({
       section,
-      entries: glossary
-        .filter((entry) => entry.section === section.slug)
-        .sort((a, b) => a.term.localeCompare(b.term)),
+      entries: glossary.filter((entry) => entry.section === section.slug),
     }))
     .filter((group) => group.entries.length > 0);
 

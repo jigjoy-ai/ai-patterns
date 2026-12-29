@@ -36,16 +36,10 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 | --- | --- |
 | [Model](https://www.aipatterns.io/agent-glossary/model) | A trained AI system that generates content from the context it receives. |
 | [Tool](https://www.aipatterns.io/agent-glossary/tool) | A function a model can ask to use, such as searching the web or reading a file. |
-
-### Agent Terms
-
-| Term | Definition |
-| --- | --- |
-| [Agent](https://www.aipatterns.io/agent-glossary/agent) | An artificial intelligence system that can understand a goal, make decisions, use tools, and take actions to accomplish a task with minimal human intervention. |
-| [Agent Loop](https://www.aipatterns.io/agent-glossary/agent-loop) | A repeated cycle of inference, tool execution, and feedback through which an agent works toward a goal. |
-| [Agent Harness](https://www.aipatterns.io/agent-glossary/agent-harness) | The software that runs and manages an agent, including its loop, state, memory, and access to tools and skills. |
-| [Agent Skills](https://www.aipatterns.io/agent-glossary/agent-skills) | An open format for giving agents specialized knowledge and steps to follow for specific tasks. |
 | [Model Context Protocol (MCP)](https://www.aipatterns.io/agent-glossary/model-context-protocol) | An open protocol that lets an agent discover tools, call them, and retrieve additional context from a server. |
+| [Skills](https://www.aipatterns.io/agent-glossary/agent-skills) | An open format for giving agents specialized knowledge and steps to follow for specific tasks. |
+| [Agent](https://www.aipatterns.io/agent-glossary/agent) | An artificial intelligence system that can understand a goal, make decisions, use tools, and take actions to accomplish a task with minimal human intervention. |
+| [Harness](https://www.aipatterns.io/agent-glossary/agent-harness) | The software that runs and manages an agent, including its loop, state, memory, and access to tools and skills. |
 
 ### Context Structure
 
@@ -54,13 +48,13 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 | [Context](https://www.aipatterns.io/agent-glossary/context) | The information available to a model when generating a response. |
 | [Context Items](https://www.aipatterns.io/agent-glossary/context-items) | The individual pieces of information that make up a model's context. |
 | [Context Window](https://www.aipatterns.io/agent-glossary/context-window) | The most tokens a model can handle at once, counting both input and output. |
-| [Model Answer](https://www.aipatterns.io/agent-glossary/assistant-message) | The model's answer to the user. |
-| [Reasoning](https://www.aipatterns.io/agent-glossary/reasoning) | The thinking a model does before it answers or asks for a tool. |
 | [System Prompt](https://www.aipatterns.io/agent-glossary/system-prompt) | Instructions that tell the model how to behave. |
+| [User Prompt](https://www.aipatterns.io/agent-glossary/user-prompt) | What a user or an application asks the model. |
+| [Reasoning](https://www.aipatterns.io/agent-glossary/reasoning) | The thinking a model does before it answers or asks for a tool. |
 | [Tool Call](https://www.aipatterns.io/agent-glossary/tool-call) | A context item in which the model asks to use a tool. |
 | [Code Execution](https://www.aipatterns.io/agent-glossary/code-execution) | A context item with a script the model wrote to call tools. |
 | [Code Execution Output](https://www.aipatterns.io/agent-glossary/code-execution-output) | A context item with what the script returned after it ran. |
-| [User Prompt](https://www.aipatterns.io/agent-glossary/user-prompt) | What a user or an application asks the model. |
+| [Model Answer](https://www.aipatterns.io/agent-glossary/assistant-message) | The model's answer to the user. |
 
 ### Processes
 
@@ -69,6 +63,7 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 | [Inference](https://www.aipatterns.io/agent-glossary/inference) | The process in which a model reads its context and generates a response. |
 | [Tool Calling](https://www.aipatterns.io/agent-glossary/tool-calling) | The process in which a model asks for a tool, the application runs it, and the output goes back to the model. |
 | [Programmatic Tool Calling](https://www.aipatterns.io/agent-glossary/programmatic-tool-calling) | The process in which a model writes a script that calls tools, instead of asking for each call one by one. |
+| [Loop](https://www.aipatterns.io/agent-glossary/agent-loop) | A repeated cycle of inference, tool execution, and feedback through which an agent works toward a goal. |
 
 ## About us
 
