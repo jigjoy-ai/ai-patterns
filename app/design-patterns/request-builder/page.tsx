@@ -6,6 +6,7 @@ import { CodeBlock } from "@/components/code-block";
 import { EmergingTag } from "@/components/emerging-tag";
 import { JsonLd } from "@/components/json-ld";
 import { NewsletterSignup } from "@/components/newsletter-signup";
+import { RelatedLinks } from "@/components/related-links";
 import { SiteFooter } from "@/components/site-footer";
 import { patterns } from "@/data/patterns";
 import { site } from "@/lib/site";
@@ -526,6 +527,8 @@ class WithoutThinking implements Capability<AnthropicRequest> {
             </li>
           </ul>
         </div>
+
+        <RelatedLinks pattern="request-builder" />
 
         <p className="mt-16">
           <Link href="/patterns" className={`text-[15px] ${textLink}`}>

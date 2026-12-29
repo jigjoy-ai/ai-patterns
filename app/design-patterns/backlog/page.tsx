@@ -6,6 +6,7 @@ import { CodeBlock } from "@/components/code-block";
 import { EmergingTag } from "@/components/emerging-tag";
 import { JsonLd } from "@/components/json-ld";
 import { NewsletterSignup } from "@/components/newsletter-signup";
+import { RelatedLinks } from "@/components/related-links";
 import { SiteFooter } from "@/components/site-footer";
 import { patterns } from "@/data/patterns";
 import { site } from "@/lib/site";
@@ -467,6 +468,8 @@ loop.done.at(-1) // the edit_file call, with its result`}
             as the Loop Breakpoint pattern.
           </p>
         </div>
+
+        <RelatedLinks pattern="backlog" />
 
         <p className="mt-16">
           <Link href="/patterns" className={`text-[15px] ${textLink}`}>

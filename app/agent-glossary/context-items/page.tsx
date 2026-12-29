@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { JsonLd } from "@/components/json-ld";
 import { NewsletterSignup } from "@/components/newsletter-signup";
+import { RelatedLinks } from "@/components/related-links";
 import { SiteFooter } from "@/components/site-footer";
 import { glossary } from "@/data/glossary";
 import { site } from "@/lib/site";
@@ -243,6 +244,8 @@ export default function ContextItemsPage() {
             })}
           </ul>
         </div>
+
+        <RelatedLinks term="context-items" />
 
         <p className="mt-16">
           <Link
