@@ -204,10 +204,21 @@ export const glossary: GlossaryEntry[] = [
     term: "Inference",
     seoTitle: "Inference",
     definition:
-      "The process in which a model reads its context and generates a response.",
+      "The process in which a model produces new context items, based on the existing context and the parameters we provide.",
     seoDescription:
-      "What is LLM inference? Learn how a model reads its context and generates a response, and how streaming shows that response as it is written.",
+      "What is LLM inference? Learn how a model uses the existing context and request parameters to produce new context items, such as answers and tool calls.",
     href: "/agent-glossary/inference",
+    section: "processes",
+  },
+  {
+    slug: "streaming-inference",
+    term: "Streaming Inference",
+    seoTitle: "Streaming Inference (LLM Streaming)",
+    definition:
+      "The process in which a model streams its response through events, as it generates it.",
+    seoDescription:
+      "What is streaming inference? Learn how an LLM streams its response through events with partial context items, and why text in a chat appears little by little.",
+    href: "/agent-glossary/streaming-inference",
     section: "processes",
   },
   {

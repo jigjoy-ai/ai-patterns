@@ -145,8 +145,15 @@ export default function ModelPage() {
             </li>
             <li>
               <strong className="font-medium text-ink">Streaming</strong>{" "}
-              delivers generated context items incrementally, before the entire
-              response is complete.
+              delivers the tokens of new context items through events, before
+              the entire response is complete. Read more about{" "}
+              <Link
+                href="/agent-glossary/streaming-inference"
+                className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
+              >
+                streaming inference
+              </Link>
+              .
             </li>
             <li>
               <strong className="font-medium text-ink">Structured output</strong>{" "}

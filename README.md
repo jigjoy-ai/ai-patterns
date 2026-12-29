@@ -60,7 +60,8 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 
 | Term | Definition |
 | --- | --- |
-| [Inference](https://www.aipatterns.io/agent-glossary/inference) | The process in which a model reads its context and generates a response. |
+| [Inference](https://www.aipatterns.io/agent-glossary/inference) | The process in which a model produces new context items, based on the existing context and the parameters we provide. |
+| [Streaming Inference](https://www.aipatterns.io/agent-glossary/streaming-inference) | The process in which a model streams its response through events, as it generates it. |
 | [Tool Calling](https://www.aipatterns.io/agent-glossary/tool-calling) | The process in which a model asks for a tool, the application runs it, and the output goes back to the model. |
 | [Programmatic Tool Calling](https://www.aipatterns.io/agent-glossary/programmatic-tool-calling) | The process in which a model writes a script that calls tools, instead of asking for each call one by one. |
 | [Loop](https://www.aipatterns.io/agent-glossary/loop) | A repeated cycle of inference, tool execution, and feedback through which an agent works toward a goal. |
