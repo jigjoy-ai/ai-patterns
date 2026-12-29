@@ -18,7 +18,7 @@ const thumbnailUrl = `${canonical}/thumbnail-og.png`;
 const thumbnailAlt = `${entry.term}, from the Agent Glossary`;
 const imageUrl = "/agent-glossary/inference/inference.png";
 const imageAlt =
-  "Diagram of inference: context goes into the model and a response comes out. Without streaming, the user waits and then gets the full response at once. With streaming, the response arrives in parts.";
+  "Diagram of inference: the context, with items such as the system prompt and user prompt, and the parameters, such as the model, tools, and reasoning effort, go into the model. The model produces new context items: reasoning, a tool call, or a model answer. They are added to the context.";
 
 export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
@@ -27,9 +27,10 @@ export const metadata: Metadata = {
     "LLM inference",
     "what is LLM inference",
     "inference request",
-    "LLM streaming",
-    "streaming responses",
+    "inference parameters",
+    "context items",
     "token generation",
+    "reasoning effort",
     "AI agents",
   ],
   authors: [{ name: site.author.name, url: site.author.url }],
@@ -99,7 +100,12 @@ export default function InferencePage() {
 
         <div className="mt-10 text-[15px] leading-relaxed text-ink/80">
           <p className="mb-6">
-            Inference is the process in which a model reads its context and generates a response.
+            Inference is the process in which a model produces new <Link
+              href="/agent-glossary/context-items"
+              className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
+            >
+              context items
+            </Link>, based on the existing context and the parameters we provide.
           </p>
 
           <figure className="my-10">
@@ -107,45 +113,68 @@ export default function InferencePage() {
               src={imageUrl}
               alt={imageAlt}
               width={1680}
-              height={686}
+              height={840}
               className="h-auto w-full rounded-lg"
             />
           </figure>
 
           <p className="mb-6">
-            An application sends the context to the model. This is called an <strong className="font-medium text-ink">inference request</strong>. The model reads the context and writes its response piece by piece. These small pieces are called <strong className="font-medium text-ink">tokens</strong>.
+            A model does not just generate text. It consumes context items and produces new ones.
           </p>
 
           <p className="mb-6">
-            The response can be an answer for the user, a request to use a tool, or both.
+            We give the model two things:
+          </p>
+
+          <ul className="mb-6 list-disc space-y-2 pl-5">
+            <li>
+              <strong className="font-medium text-ink">Context</strong> — what the model reads, such as the system prompt and the user prompt.
+            </li>
+            <li>
+              <strong className="font-medium text-ink">Parameters</strong> — how it should work, such as which model and tools to use, and how much reasoning effort to spend.
+            </li>
+          </ul>
+
+          <p className="mb-6">
+            The model produces <Link
+              href="/agent-glossary/reasoning"
+              className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
+            >
+              reasoning
+            </Link>, a <Link
+              href="/agent-glossary/tool-call"
+              className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
+            >
+              tool call
+            </Link>, a <Link
+              href="/agent-glossary/code-execution"
+              className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
+            >
+              code execution
+            </Link>, or a <Link
+              href="/agent-glossary/assistant-message"
+              className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
+            >
+              model answer
+            </Link>.
           </p>
 
           <p className="mb-6">
-            A model does not remember earlier requests by itself. Everything it needs to know has to be in the <Link
+            A model does not remember earlier requests. The new items are added to the <Link
               href="/agent-glossary/context"
               className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
             >
               context
-            </Link>.
-          </p>
-
-          <h2
-            id="streaming"
-            className="mt-12 mb-4 text-2xl leading-tight tracking-tight text-ink"
-          >
-            Streaming
-          </h2>
-
-          <p className="mb-6">
-            Without streaming, the application waits until the whole response is ready. With <strong className="font-medium text-ink">streaming</strong>, it receives the response in small parts while the model is still writing it.
-          </p>
-
-          <p className="mb-6">
-            This is why text in a chat appears little by little. Streaming does not make the model write faster. The user just sees the first words sooner.
+            </Link>, so the next inference can use them.
           </p>
 
           <p>
-            An application can also react early, for example by stopping a response that is going in the wrong direction.
+            To get the items while the model is still generating them, use <Link
+              href="/agent-glossary/streaming-inference"
+              className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
+            >
+              streaming inference
+            </Link>.
           </p>
         </div>
 
