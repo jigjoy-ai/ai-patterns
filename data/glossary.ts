@@ -172,7 +172,7 @@ export const glossary: GlossaryEntry[] = [
     definition:
       "The software that runs and manages an agent, including its loop, state, memory, and access to tools and skills.",
     seoDescription:
-      "What is an agent harness? Learn about the software around a model that runs its loop and manages state, memory, tools, and skills.",
+      "What is an agent harness? Learn its subdomains, from memory to security and recovery, and why Agent Control is the core domain.",
     href: "/agent-glossary/agent-harness",
     section: "agent-terms",
   },
@@ -232,14 +232,14 @@ export const glossary: GlossaryEntry[] = [
     section: "processes",
   },
   {
-    slug: "code-mode",
-    term: "Code Mode",
-    seoTitle: "Code Mode",
+    slug: "programmatic-tool-calling",
+    term: "Programmatic Tool Calling",
+    seoTitle: "Programmatic Tool Calling (Code Mode)",
     definition:
       "The process in which a model writes a script that calls tools, instead of asking for each call one by one.",
     seoDescription:
-      "What is Code Mode? Learn how programmatic tool calling lets a model write one script that calls many tools, and what it brings to AI agents.",
-    href: "/agent-glossary/code-mode",
+      "What is programmatic tool calling, also known as Code Mode? Learn how a model writes one script that calls many tools, its benefits, and its trade-offs.",
+    href: "/agent-glossary/programmatic-tool-calling",
     section: "processes",
   },
 ];

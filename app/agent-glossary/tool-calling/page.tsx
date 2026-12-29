@@ -151,11 +151,11 @@ export default function ToolCallingPage() {
 
           <p>
             In <Link
-              href="/agent-glossary/code-mode"
+              href="/agent-glossary/programmatic-tool-calling"
               className="text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
             >
-              Code Mode
-            </Link>, also called programmatic tool calling, the model writes a script that calls the tools, instead of asking for each call one by one.
+              programmatic tool calling
+            </Link>, also known as Code Mode, the model writes a script that calls the tools, instead of asking for each call one by one.
           </p>
         </div>
 

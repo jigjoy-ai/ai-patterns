@@ -68,7 +68,7 @@ The vision behind this project is in [**The Legacy of A Pattern Language**](http
 | --- | --- |
 | [Inference](https://www.aipatterns.io/agent-glossary/inference) | The process in which a model reads its context and generates a response. |
 | [Tool Calling](https://www.aipatterns.io/agent-glossary/tool-calling) | The process in which a model asks for a tool, the application runs it, and the output goes back to the model. |
-| [Code Mode](https://www.aipatterns.io/agent-glossary/code-mode) | The process in which a model writes a script that calls tools, instead of asking for each call one by one. |
+| [Programmatic Tool Calling](https://www.aipatterns.io/agent-glossary/programmatic-tool-calling) | The process in which a model writes a script that calls tools, instead of asking for each call one by one. |
 
 ## About us
 

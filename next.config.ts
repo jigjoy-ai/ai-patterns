@@ -40,6 +40,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/agent-glossary/code-mode",
+        destination: "/agent-glossary/programmatic-tool-calling",
+        permanent: true,
+      },
+      {
         source: "/blog/visualizing-hronika-architecture-with-eventcatalog",
         destination:
           "/blog/visualizing-software-architecture-with-eventcatalog",

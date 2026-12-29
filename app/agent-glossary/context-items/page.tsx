@@ -94,7 +94,7 @@ const items = [
   },
   {
     name: "Code Execution",
-    text: "The script the model writes to call tools and process their outputs. This approach is known as Code Mode or programmatic tool calling.",
+    text: "The script the model writes to call tools and process their outputs. This approach is known as programmatic tool calling, or Code Mode.",
   },
   {
     name: "Code Execution Output",
