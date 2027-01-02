@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { CodeBlock } from "@/components/code-block";
@@ -18,6 +19,16 @@ const canonical = entry.href;
 
 const textLink =
   "text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink";
+const thumbnailUrl = "/design-patterns/rule-of-two/thumbnail.png";
+const ogImageUrl = "/design-patterns/rule-of-two/thumbnail-og.png";
+const thumbnailAlt =
+  "A session already reads untrusted input and accesses sensitive systems, so it holds two of three properties. The next call, send_email, would take external action and add the third, so the Rule of Two stops it and asks a human for approval.";
+const flowImageUrl = "/design-patterns/rule-of-two/flow.png";
+const flowImageAlt =
+  "A tool call is checked: does it add a third property? If not, it is executed. If it does, a human approves it and it is executed, or rejects it and it is skipped.";
+const classDiagramUrl = "/design-patterns/rule-of-two/class-diagram.png";
+const classDiagramAlt =
+  "Class diagram of the Rule of Two pattern. RuleOfTwoGuard checks a ToolCall with check(call), which returns allow or skip. It holds a Session with the acquired properties, uses a PropertyClassifier to find the property a call would add, and asks an ApprovalGate for approval.";
 
 export const metadata: Metadata = {
   title: { absolute: entry.seoTitle },
@@ -48,12 +59,26 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_US",
     type: "article",
+    images: [
+      {
+        url: ogImageUrl,
+        width: 2400,
+        height: 1260,
+        alt: thumbnailAlt,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: entry.seoTitle,
     description: DESCRIPTION,
     creator: site.twitter,
+    images: [
+      {
+        url: ogImageUrl,
+        alt: thumbnailAlt,
+      },
+    ],
   },
 };
 
@@ -147,6 +172,17 @@ export default function RuleOfTwoPage() {
         <PatternLabels pattern="rule-of-two" />
         <p className="mt-6 text-[13px] text-muted italic">{DESCRIPTION}</p>
 
+        <figure className="mt-10">
+          <Image
+            src={thumbnailUrl}
+            alt={thumbnailAlt}
+            width={1680}
+            height={462}
+            priority
+            className="h-auto w-full rounded-lg"
+          />
+        </figure>
+
         <div className="mt-10 text-[15px] leading-relaxed text-ink/80">
           <SectionHeading id="intent" className="mt-0">
             Intent
@@ -206,6 +242,15 @@ export default function RuleOfTwoPage() {
             call would add the third, the harness stops and asks a human to
             approve it.
           </p>
+          <figure className="my-8">
+            <Image
+              src={flowImageUrl}
+              alt={flowImageAlt}
+              width={1680}
+              height={476}
+              className="h-auto w-full rounded-lg"
+            />
+          </figure>
           <p className="mt-4">
             The name comes from{" "}
             <a
@@ -218,6 +263,17 @@ export default function RuleOfTwoPage() {
             </a>
             , which states the rule but leaves implementation to the builder.
           </p>
+
+          <SectionHeading id="structure">Structure</SectionHeading>
+          <figure className="my-8">
+            <Image
+              src={classDiagramUrl}
+              alt={classDiagramAlt}
+              width={1680}
+              height={1010}
+              className="h-auto w-full rounded-lg"
+            />
+          </figure>
 
           <SectionHeading id="participants">Participants</SectionHeading>
           <Table
