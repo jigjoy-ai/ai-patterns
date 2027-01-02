@@ -10,7 +10,7 @@ export type PatternEntry = {
   summary: string;
   href: string;
   /** What kind of solution it is. */
-  type: "creational" | "structural" | "behavioral";
+  type: "creational" | "structural" | "behavioral" | "security";
   /** Which subdomain of the agent harness it belongs to. */
   domain: string;
 };
@@ -19,6 +19,7 @@ export const patternTypes: PatternGroup[] = [
   { slug: "creational", title: "Creational" },
   { slug: "structural", title: "Structural" },
   { slug: "behavioral", title: "Behavioral" },
+  { slug: "security", title: "Security" },
 ];
 
 /** The subdomains of the agent harness, in the same order as on its page. */
@@ -112,5 +113,15 @@ export const patterns: PatternEntry[] = [
     href: "/design-patterns/skills-over-mcp",
     type: "structural",
     domain: "agent-behavior",
+  },
+  {
+    slug: "rule-of-two",
+    name: "Rule of Two",
+    seoTitle: "Rule of Two Pattern for AI Agent Security",
+    summary:
+      "A security design pattern that limits an agent session to at most two of three dangerous properties, requiring human approval when all three are needed.",
+    href: "/design-patterns/rule-of-two",
+    type: "security",
+    domain: "agent-security",
   },
 ];

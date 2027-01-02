@@ -60,6 +60,7 @@ const termsByPattern: Record<string, string[]> = {
   "llm-gateway": ["model", "inference"],
   "request-builder": ["model", "inference"],
   "skills-over-mcp": ["skills", "model-context-protocol"],
+  "rule-of-two": ["agent", "harness", "tool-call"],
 };
 
 // A mistyped slug stops the build instead of leaving a link out.
